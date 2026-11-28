@@ -53,7 +53,7 @@ class StreamUrlResolver(
         val creds = source.stalkerCredentials(mac)
         val film = vod && episode == null && !movieId.isNullOrBlank()
         return stalkerAuth.withAuthRetry(creds) { session ->
-            val cmd = if (film) filmFileCmd(session, mac, creds.userAgent, movieId) ?: storedUrl else storedUrl
+            val cmd = if (film) filmFileCmd(source.id, session, mac, creds.userAgent, movieId) ?: storedUrl else storedUrl
             retryThrottled {
                 stalkerClient.createLink(
                     session.apiBase, mac, session.token, creds.userAgent, cmd,
@@ -90,18 +90,32 @@ class StreamUrlResolver(
      * cmd. Some portals never answer `create_link` for the catalogue cmd of a film that has files
      * (a 20 s timeout and nothing on screen), while others accept either. Null when the portal lists
      * none or the lookup fails for any reason but the session, so the catalogue cmd is tried as before.
+     *
+     * A portal that answers with other titles instead of files ([StalkerClient.VodFileLookup.listsOtherTitles])
+     * does so for every film, and each lookup costs it seconds, so it is not asked again for that
+     * source until the app restarts.
      */
-    private suspend fun filmFileCmd(session: StalkerSession, mac: String, userAgent: String?, movieId: String): String? =
-        try {
-            retryThrottled {
+    private suspend fun filmFileCmd(sourceId: Long, session: StalkerSession, mac: String, userAgent: String?, movieId: String): String? {
+        if (sourceId in sourcesWithoutFileLists) return null
+        return try {
+            val lookup = retryThrottled {
                 stalkerClient.getVodEpisodeFileCmd(session.apiBase, mac, session.token, userAgent, movieId, seasonId = "0", episodeId = "0")
             }
+            if (lookup.listsOtherTitles) {
+                android.util.Log.i(TAG, "film file lookup lists other titles sourceId=$sourceId — linking catalogue cmds from now on")
+                sourcesWithoutFileLists += sourceId
+            }
+            lookup.cmd
         } catch (e: StalkerClient.StalkerAuthException) {
             throw e
         } catch (e: java.io.IOException) {
             android.util.Log.w(TAG, "film file lookup failed movieId=$movieId — linking the catalogue cmd", e)
             null
         }
+    }
+
+    /** Sources whose film file lookup answers with other titles (see [filmFileCmd]). */
+    private val sourcesWithoutFileLists: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
      * An episode of a show from the film catalogue's three-level tree: list the episode's files for
@@ -116,7 +130,7 @@ class StreamUrlResolver(
             val cmd = retryThrottled {
                 stalkerClient.getVodEpisodeFileCmd(
                     session.apiBase, mac, session.token, creds.userAgent, ref.movieId, ref.seasonId, ref.episodeId,
-                )
+                ).cmd
             } ?: throw java.io.IOException("Portal listed no file for episode ${ref.episodeId}")
             retryThrottled { stalkerClient.createLink(session.apiBase, mac, session.token, creds.userAgent, cmd, type = "vod") }
         }

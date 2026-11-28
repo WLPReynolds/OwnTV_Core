@@ -142,6 +142,21 @@ class StreamUrlResolverTest {
         assertEquals(1, client.createLinkCalls)
     }
 
+    /** An Xtream-backed portal answers the file lookup with other titles: link the film's own cmd,
+     *  and do not ask that source again. */
+    @Test fun resolve_filmLookupListingOtherTitlesLinksItsOwnCmdAndIsNotAskedAgain() = runBlocking {
+        val client = RecordingClient().apply { vodEpisodeFile = null; vodEpisodeListsOtherTitles = true }
+        val r = resolver(client = client)
+        val source = stalkerSource("x").copy(id = 10)
+        r.resolve(source, "/media/340945.mpg", vod = true, movieId = "340945")
+        assertEquals("/media/340945.mpg", client.lastCmd)
+        r.resolve(source, "/media/777.mpg", vod = true, movieId = "777")
+        assertEquals("/media/777.mpg", client.lastCmd)
+        assertEquals("one lookup for the source, not one per film", 1, client.vodEpisodeFileCalls)
+        r.resolve(source.copy(id = 11), "/media/888.mpg", vod = true, movieId = "888")
+        assertEquals("another source is still asked", 2, client.vodEpisodeFileCalls)
+    }
+
     @Test fun resolve_filmWhoseFileLookupFailsLinksItsOwnCmd() = runBlocking {
         val client = RecordingClient().apply { vodEpisodeFileFails = true }
         val r = resolver(client = client)
@@ -456,6 +471,7 @@ class StreamUrlResolverTest {
         var lastVodEpisodeQuery: List<String>? = null
         var vodEpisodeFileFails = false
         var vodEpisodeFileCalls = 0
+        var vodEpisodeListsOtherTitles = false
 
         /** How many of the next portal calls answer HTTP 429, and the `Retry-After` they carry. */
         var throttledAnswers = 0
@@ -463,12 +479,12 @@ class StreamUrlResolverTest {
 
         override suspend fun getVodEpisodeFileCmd(
             apiBase: String, mac: String, token: String, userAgent: String?, movieId: String, seasonId: String, episodeId: String,
-        ): String? {
+        ): VodFileLookup {
             lastVodEpisodeQuery = listOf(movieId, seasonId, episodeId)
             vodEpisodeFileCalls++
             if (throttledAnswers > 0) { throttledAnswers--; throw StalkerHttpException(429, "HTTP 429", throttledRetryAfterMs) }
             if (vodEpisodeFileFails) throw java.net.SocketTimeoutException("timeout")
-            return vodEpisodeFile
+            return VodFileLookup(vodEpisodeFile, vodEpisodeListsOtherTitles)
         }
 
         var shortEpgEntries: List<ShortEpgEntry> = emptyList()
