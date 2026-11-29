@@ -13,6 +13,7 @@
 
 ### ✨ New features
 
+- **👆 Player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off**
 - **⏭️ Skip intro, recap, end credits and preview, from TheIntroDB**
 - **🎬 End credits start the next-episode countdown and count as watched**
 - **🔑 TheIntroDB settings: per-part choice, skip button timing, optional API key with daily quota, key from the phone**
