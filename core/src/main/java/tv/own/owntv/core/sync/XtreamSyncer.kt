@@ -229,13 +229,21 @@ internal class XtreamSyncer(
         val label = p.phase.name
         Log.i(TAG, "$label phase start sourceId=${s.id} fresh=$freshSource")
         progress.update(p.phase, 0)
-        val hashDeferred = if (!freshSource) support.asyncHashLoad(this, label, s.id) { p.adapter.loadHashes(s.id) } else null
+        val categoriesOnly = support.categoriesOnly(s)
+        val hashDeferred = if (!freshSource && !categoriesOnly) support.asyncHashLoad(this, label, s.id) { p.adapter.loadHashes(s.id) } else null
         val categoriesStart = SystemClock.elapsedRealtime()
         val cats = p.fetchCategories(SyncSupport.IgnoreByteProgress)
         Log.d(TAG, "$label categories fetched sourceId=${s.id} count=${cats.size} ms=${SystemClock.elapsedRealtime() - categoriesStart}")
         val refreshStart = SystemClock.elapsedRealtime()
         val categories = support.refreshCategories(s, p.type, cats, stats)
         Log.d(TAG, "$label categories refreshed sourceId=${s.id} mapped=${categories.idsByRemoteId.size} ms=${SystemClock.elapsedRealtime() - refreshStart}")
+        // "Download categories only": the lists are stored so they can be hidden before anything else
+        // is, and the phase ends here. Nothing is pruned, because nothing was read.
+        if (categoriesOnly) {
+            Log.i(TAG, "$label categories only sourceId=${s.id} categories=${cats.size}")
+            stats.processedCounts[p.countsKey] = 0
+            return@coroutineScope
+        }
         // Category remote ids the bulk list actually referenced, so a category it skipped entirely can
         // be asked for directly before anything is pruned.
         val bulkCategoryIds = HashSet<String>()

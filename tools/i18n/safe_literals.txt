@@ -3208,6 +3208,7 @@
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	catchup_offset_minutes
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	catchup_player
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	catchup_timezone
+1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	categories_only_sources
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	ch_nav_down_skip
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	ch_nav_enabled
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	ch_nav_up_skip
@@ -5140,6 +5141,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label bulk start sourceId=${s.id}
 1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label bulk truncated sourceId=${s.id} itemsBeforeCutoff=$truncatedAt — recovering per-category
 1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label categories fetched sourceId=${s.id} count=${cats.size} ms=${SystemClock.elapsedRealtime() - categoriesStart}
+1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label categories only sourceId=${s.id} categories=${cats.size}
 1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label categories refreshed sourceId=${s.id} mapped=${categories.idsByRemoteId.size} ms=${SystemClock.elapsedRealtime() - refreshStart}
 1	technical	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label fallback
 1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label fallback categories begin count=${categories.size} bulkPartial=$bulkPartial currentUnique=${total[0]}

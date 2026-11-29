@@ -589,6 +589,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val NAV_MENU_HIDDEN = stringSetPreferencesKey("nav_menu_hidden")
         /** Playlist ids whose refresh skips categories hidden in every profile (see [skipHiddenCategorySources]). */
         val SKIP_HIDDEN_CATEGORY_SOURCES = stringSetPreferencesKey("skip_hidden_category_sources")
+        /** Xtream playlist ids that download their category lists only (see [categoriesOnlySources]). */
+        val CATEGORIES_ONLY_SOURCES = stringSetPreferencesKey("categories_only_sources")
         // Stage navigation (TV): where the rail sits (NavStyle.name), what it shows (NavSize.name), its
         // length (NavLength.name), and how long the floating rail waits before hiding.
         val NAV_STYLE = stringPreferencesKey("nav_style")
@@ -1256,6 +1258,24 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             val now = prefs[Keys.SKIP_HIDDEN_CATEGORY_SOURCES].orEmpty()
             val next = if (skip) now + sourceId.toString() else now - sourceId.toString()
             if (next.isEmpty()) prefs.remove(Keys.SKIP_HIDDEN_CATEGORY_SOURCES) else prefs[Keys.SKIP_HIDDEN_CATEGORY_SOURCES] = next
+        }
+    }
+
+    /**
+     * Xtream playlists that, for now, download their category lists and nothing else: added that way so
+     * the categories can be hidden (Export lists → editor → Import edits) before any content takes up
+     * space. Every refresh of one, background ones included, stops after the categories until the user
+     * turns it off ("Download content now"). By playlist id, like [skipHiddenCategorySources], and not in
+     * the settings backup for the same reason.
+     */
+    val categoriesOnlySources: Flow<Set<Long>> =
+        prefsFlow { prefs -> prefs[Keys.CATEGORIES_ONLY_SOURCES].orEmpty().mapNotNullTo(HashSet()) { it.toLongOrNull() } }
+
+    suspend fun setCategoriesOnly(sourceId: Long, on: Boolean) {
+        context.dataStore.edit { prefs ->
+            val now = prefs[Keys.CATEGORIES_ONLY_SOURCES].orEmpty()
+            val next = if (on) now + sourceId.toString() else now - sourceId.toString()
+            if (next.isEmpty()) prefs.remove(Keys.CATEGORIES_ONLY_SOURCES) else prefs[Keys.CATEGORIES_ONLY_SOURCES] = next
         }
     }
 

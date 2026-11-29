@@ -151,6 +151,8 @@ class SourceImporter(
         preferHls: Boolean = false,
         makeDefault: Boolean = false,
         httpReferer: String = "",
+        /** Download the category lists only, and skip hidden categories once content is downloaded. */
+        categoriesOnly: Boolean = false,
     ) {
         val enabled = SyncContentTypes.fromChoices(live, movies, series)
         val priority = SyncContentTypes.priorityFromChoices(live, movies, series)
@@ -169,7 +171,13 @@ class SourceImporter(
                 syncLive = enabled.live, syncMovies = enabled.movies, syncSeries = enabled.series,
                 preferHls = preferHls,
                 httpReferer = httpReferer.trim().takeIf { it.isNotBlank() },
-            )
+            ).also { source ->
+                // Before its first sync, so not one item of it is downloaded.
+                if (categoriesOnly) {
+                    settings.setCategoriesOnly(source.id, true)
+                    settings.setSkipHiddenCategories(source.id, true)
+                }
+            }
         }
     }
 

@@ -107,6 +107,9 @@ internal class SyncSupport(
      * category map. New categories are not affected unless a profile hides them on arrival ("Hide new
      * categories"), as before.
      */
+    /** Whether [s] is set to download its category lists only (see [SettingsRepository.categoriesOnlySources]). */
+    suspend fun categoriesOnly(s: SourceEntity): Boolean = s.id in settings.categoriesOnlySources.first()
+
     suspend fun skippedCategories(s: SourceEntity, type: MediaType, idsByRemoteId: Map<String, Long>): SkippedCategories {
         if (s.id !in settings.skipHiddenCategorySources.first()) return SkippedCategories.NONE
         val profileIds = sourceDao.profileIdsForSource(s.id)
