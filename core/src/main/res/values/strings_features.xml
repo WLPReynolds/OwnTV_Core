@@ -23,6 +23,10 @@
     <string name="profiles_allow_downloads">Allow downloads</string>
     <!-- Translators: Description under the Allow downloads switch in the profile editor. -->
     <string name="profiles_allow_downloads_description">Off hides every Download button for this profile</string>
+    <!-- Translators: Switch in the profile editor: whether this profile keeps a watch history. -->
+    <string name="profiles_save_history">Save watch history</string>
+    <!-- Translators: Description under the Save watch history switch in the profile editor. -->
+    <string name="profiles_save_history_description">Off stops adding what this profile watches to History. Resume points are kept</string>
     <!-- Translators: Button in the profile editor to remove the PIN lock. -->
     <string name="profiles_remove_pin">Remove PIN lock</string>
     <!-- Translators: Status text indicating the profile has no PIN lock. -->

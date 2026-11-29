@@ -813,6 +813,20 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
     private fun downloadsAllowedKey(profileId: Long) = booleanPreferencesKey("$DOWNLOADS_ALLOWED_PREFIX$profileId")
 
+    /**
+     * Whether this profile keeps a watch history. Off stops new entries — channels, films and episodes
+     * the profile plays no longer land in History, the Home recent rows or the TV launcher's recent
+     * channels. Resume points are kept apart (playback_progress) and are not affected. What is already
+     * in History stays until the user clears it; rows a sync brings in follow Local sync's own switches.
+     */
+    fun historyEnabled(profileId: Long): Flow<Boolean> = prefsFlow { it[historyEnabledKey(profileId)] ?: true }
+
+    suspend fun setHistoryEnabled(profileId: Long, enabled: Boolean) {
+        context.dataStore.edit { it[historyEnabledKey(profileId)] = enabled }
+    }
+
+    private fun historyEnabledKey(profileId: Long) = booleanPreferencesKey("$HISTORY_ENABLED_PREFIX$profileId")
+
     // --- Home: per-profile row order / visibility / hero filters. ---
     private fun homeConfigKey(profileId: Long) = stringPreferencesKey("home_config_$profileId")
 
@@ -3700,6 +3714,27 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         }
     }
 
+    // --- Backup: per-profile "save watch history" (dynamic "history_enabled_<id>" keys) ---
+
+    /** Exports every profile's history switch as { "<profileId>": true/false }. */
+    suspend fun exportHistoryEnabled(): org.json.JSONObject {
+        val out = org.json.JSONObject()
+        context.dataStore.data.first().asMap().forEach { (k, v) ->
+            if (k.name.startsWith(HISTORY_ENABLED_PREFIX) && v is Boolean) out.put(k.name.removePrefix(HISTORY_ENABLED_PREFIX), v)
+        }
+        return out
+    }
+
+    /** Restores the switch only for profile ids in [existingProfileIds] (others are dropped safely). */
+    suspend fun importHistoryEnabled(o: org.json.JSONObject, existingProfileIds: Set<Long>) {
+        context.dataStore.edit { prefs ->
+            o.keys().forEach { key ->
+                val pid = key.toLongOrNull()?.takeIf { it in existingProfileIds } ?: return@forEach
+                prefs[historyEnabledKey(pid)] = o.optBoolean(key, true)
+            }
+        }
+    }
+
     // --- Backup: per-profile sports settings (dynamic "sports_config_<id>" keys) ---
 
     /** Exports all per-profile sports blobs as { "<profileId>": { ... } }. */
@@ -3950,6 +3985,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 /** Per-profile sports settings blob; the profile id follows. */
 internal const val SPORTS_CONFIG_PREFIX = "sports_config_"
 internal const val DOWNLOADS_ALLOWED_PREFIX = "downloads_allowed_"
+internal const val HISTORY_ENABLED_PREFIX = "history_enabled_"
 
 /** Per-profile preferred-language keys; the profile id follows. */
 internal const val PREF_AUDIO_LANG_PREFIX = "pref_audio_lang_"
