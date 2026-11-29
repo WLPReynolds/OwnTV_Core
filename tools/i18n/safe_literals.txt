@@ -637,6 +637,9 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	DROP INDEX IF EXISTS `$name`
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	DROP TRIGGER IF EXISTS `$triggerName`
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	Dropped ${indexSqls.size} indexes${if (triggerSql != null) " + FTS trigger" else ""} on $table for bulk insert
+1	log	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	FTS optimize $fts failed
+1	log	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	FTS optimize $fts ms=${SystemClock.elapsedRealtime() - startedAt}
+1	sql	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	INSERT INTO `$fts`(`$fts`) VALUES('optimize')
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	INSERT INTO `${state.ftsTable}`(`${state.ftsTable}`) VALUES('rebuild')
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	Restored $restoredIndexCount indexes${if (state.ftsTable != null) " + FTS" else ""} on ${state.table} ms=${SystemClock.elapsedRealtime() - start}
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	SELECT COUNT(*) FROM `$table`
@@ -649,6 +652,7 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	categories
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	channels_fts
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	epg_channels
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	episodes_fts
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	movies_fts
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	room_fts_content_sync_${it}_AFTER_INSERT
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/BulkInsertHelper.kt	series_fts

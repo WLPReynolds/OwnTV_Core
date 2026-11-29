@@ -117,6 +117,9 @@ class ImportFinalizer(
             val analyzeStartedAt = SystemClock.elapsedRealtime()
             bulkInsertHelper.analyzeTables("movies", "series", "channels", "categories")
             Log.d(TAG, "ensureContentIndexes analyze ms=${SystemClock.elapsedRealtime() - analyzeStartedAt}")
+
+            // After the stats: deletes leave the search indexes holding the removed rows' entries.
+            bulkInsertHelper.optimizeSearchIndexes()
         }.onSuccess {
             Log.i(TAG, "ensureContentIndexes end ms=${SystemClock.elapsedRealtime() - startedAt}")
         }.onFailure {

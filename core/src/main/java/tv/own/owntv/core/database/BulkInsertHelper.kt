@@ -72,6 +72,25 @@ class BulkInsertHelper(
         }
     }
 
+    /**
+     * Merge each search index into one segment. FTS4 doesn't remove a deleted row's entries: it adds a
+     * delete marker beside them, and both stay until a merge reaches the oldest segment, which its own
+     * small merges rarely do. A refresh that removes thousands of items therefore makes the index
+     * bigger, not smaller (seen after "don't download hidden categories": 19 MB to 31 MB). `optimize`
+     * rewrites it without them. An index already in one segment is left as it is, so after an
+     * ordinary refresh this costs next to nothing.
+     */
+    suspend fun optimizeSearchIndexes() {
+        db.useWriterConnection { connection ->
+            OPTIMIZABLE_FTS.forEach { fts ->
+                val startedAt = SystemClock.elapsedRealtime()
+                runCatching { connection.execSQL("INSERT INTO `$fts`(`$fts`) VALUES('optimize')") }
+                    .onSuccess { Log.i(TAG, "FTS optimize $fts ms=${SystemClock.elapsedRealtime() - startedAt}") }
+                    .onFailure { Log.w(TAG, "FTS optimize $fts failed", it) }
+            }
+        }
+    }
+
     suspend fun tableIsEmpty(table: String): Boolean {
         requireKnownTable(table)
         return db.useWriterConnection { connection ->
@@ -201,6 +220,8 @@ class BulkInsertHelper(
         // Deliberately wider than KNOWN_TABLES: these are analyzed but never bulk-dropped.
         private val KNOWN_ANALYZE_TABLES: Set<String> get() = KNOWN_TABLES + setOf("categories", "epg_channels")
         private val KNOWN_FTS = setOf("channels_fts", "movies_fts", "series_fts")
+        /** Every search index, episodes included (they go when their series is removed). */
+        private val OPTIMIZABLE_FTS = KNOWN_FTS + "episodes_fts"
 
         // One app-wide lock for bulk-mode state + index/FTS DDL — held only for the short state
         // transitions (and the last writer's restore), never across a sync's insert loop.
