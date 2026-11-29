@@ -80,7 +80,23 @@ class EpgAutoMatcher(
         val idsWithProgrammes = candidates.filter { it.hasProgrammes }
             .mapTo(HashSet()) { it.epgChannelId.trim().lowercase() }
         val hasProgrammesById = candidates.associate { it.epgChannelId to it.hasProgrammes }
-        val channels = channelDao.allForSources(playlistIds, maxChannels).let { all -> if (only == null) all else all.filter(only) }
+        // Narrowed to a category: the cap applies to that category's channels, not to the first
+        // [maxChannels] of the whole lineup. Capping first left a second playlist's channels out
+        // entirely once the first passed the cap ("All playlists" with a 20,865-channel playlist first:
+        // nothing of the other was ever scored, and the run reported everything as matched).
+        val channels = if (only == null) {
+            channelDao.allForSources(playlistIds, maxChannels)
+        } else {
+            buildList {
+                var offset = 0
+                while (size < maxChannels) {
+                    val page = channelDao.allForSourcesPage(playlistIds, SCAN_PAGE, offset)
+                    page.filterTo(this, only)
+                    if (page.size < SCAN_PAGE) break
+                    offset += SCAN_PAGE
+                }
+            }.take(maxChannels)
+        }
 
         return withContext(Dispatchers.Default) {
             val prepared = prepareWithProgrammesFirst(candidates)
@@ -187,6 +203,8 @@ class EpgAutoMatcher(
     private companion object {
         /** Upper bound on channels scanned in one run. Matches what both apps already used. */
         const val MAX_CHANNELS = 20_000
+        /** Rows read per page when a run is narrowed to a category (only the matching ones are kept). */
+        private const val SCAN_PAGE = 5_000
 
         /** Smallest slice scored between progress reports; the scorer only goes parallel from 400 names. */
         const val MIN_SLICE = 400

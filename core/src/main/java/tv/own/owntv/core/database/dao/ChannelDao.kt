@@ -88,6 +88,10 @@ interface ChannelDao {
     @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) ORDER BY sourceId ASC, sortOrder ASC, name ASC LIMIT :limit")
     suspend fun allForSources(sourceIds: List<Long>, limit: Int): List<ChannelEntity>
 
+    /** [allForSources] a page at a time, so a category-narrowed auto-match can scan past the cap. */
+    @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) ORDER BY sourceId ASC, sortOrder ASC, name ASC LIMIT :limit OFFSET :offset")
+    suspend fun allForSourcesPage(sourceIds: List<Long>, limit: Int, offset: Int): List<ChannelEntity>
+
     /** Distinct normalised (lower+trim) tvg-ids across ALL channels — the set of EPG ids the user's
      *  channels actually reference, used to filter the bulk EPG sync down from the whole feed. */
     @Query("SELECT DISTINCT LOWER(TRIM(epgChannelId)) FROM channels WHERE epgChannelId IS NOT NULL AND epgChannelId != ''")
