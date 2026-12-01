@@ -13,7 +13,6 @@
 
 ### ✨ New features
 
-- **👆 Player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off**
 - **⏭️ Skip intro, recap, end credits and preview, from TheIntroDB**
 - **🎬 End credits start the next-episode countdown and count as watched**
 - **🔑 TheIntroDB settings: per-part choice, skip button timing, optional API key with daily quota, key from the phone**
@@ -21,6 +20,7 @@
 - **⏱️ Skip button: "First 30 seconds" choice**
 - **❤️ Remote shortcuts "Add or remove favorite" and "Record or download"** (rebuilt from community PR #95 by @Pax24fr)
 - **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (ahXN00/OwnTV#393)**
+- **👆 Phone player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off** (community PR #101 by @Zokii0)
 
 ### 🐛 Fixes
 
