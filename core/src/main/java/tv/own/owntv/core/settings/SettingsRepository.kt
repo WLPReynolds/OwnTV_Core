@@ -816,10 +816,15 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     /**
      * Whether this profile keeps a watch history. Off stops new entries — channels, films and episodes
      * the profile plays no longer land in History, the Home recent rows or the TV launcher's recent
-     * channels. Resume points are kept apart (playback_progress) and are not affected. What is already
-     * in History stays until the user clears it; rows a sync brings in follow Local sync's own switches.
+     * channels — and hides Continue watching on Home and the TV launcher, which are built from resume
+     * points. The resume points themselves are still saved, so opening a title still offers Resume.
+     * What is already in History stays until the user clears it; rows a sync brings in follow Local
+     * sync's own switches.
      */
     fun historyEnabled(profileId: Long): Flow<Boolean> = prefsFlow { it[historyEnabledKey(profileId)] ?: true }
+
+    /** [historyEnabled] read once — the check every history write and Continue watching build makes. */
+    suspend fun savesHistory(profileId: Long): Boolean = historyEnabled(profileId).first()
 
     suspend fun setHistoryEnabled(profileId: Long, enabled: Boolean) {
         context.dataStore.edit { it[historyEnabledKey(profileId)] = enabled }
