@@ -20,6 +20,7 @@
 - **⏱️ Skip button: "First 30 seconds" choice**
 - **❤️ Remote shortcuts "Add or remove favorite" and "Record or download"** (rebuilt from community PR #95 by @Pax24fr)
 - **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (ahXN00/OwnTV#393)**
+- **🕐 "Save watch history" per profile: off keeps History and Continue watching empty of what it watches (ahXN00/OwnTV#401)** (community PR #100 by @Zokii0)
 
 ### 🐛 Fixes
 

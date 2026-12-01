@@ -76,6 +76,15 @@ class ProfileManager(
     }
 
     /**
+     * The profile editor's "Save watch history" switch. The TV launcher's Continue row is rebuilt at
+     * once, so switching it off clears that row now rather than at the next start.
+     */
+    suspend fun setHistoryEnabled(profileId: Long, enabled: Boolean) {
+        settings.setHistoryEnabled(profileId, enabled)
+        launcherIntegration.refreshProfile(profileId, allowBrowsableRequest = false)
+    }
+
+    /**
      * Give [profile] a picture of its own, taken from [source] — a file the user picked on this
      * device, or one a phone sent over the local network. Returns false when the file turned out not
      * to be a readable image, in which case nothing changes and the drawn tile stays.
