@@ -5480,7 +5480,7 @@ class OwnTVPlayer(
                     if (getPropertyString("pause") == "yes") return@mpvAsync    // paused audio is not stalled audio
                     val cfps = getPropertyString("container-fps")?.toDoubleOrNull() ?: 0.0
                     val vfps = getPropertyString("estimated-vf-fps")?.toDoubleOrNull() ?: 0.0
-                    val runaway = cfps > 1.0 && vfps > cfps * 1.5
+                    val runaway = SurroundRunaway.factor(cfps, vfps, getPropertyString("deinterlace-active") == "yes")
 
                     val nowAudioPts = getPropertyString("audio-pts")?.toDoubleOrNull()
                     val nowTimePos = getPropertyString("time-pos")?.toDoubleOrNull()
@@ -5492,7 +5492,7 @@ class OwnTVPlayer(
                         nowAudioPts != null && kotlin.math.abs(nowAudioPts - startAudioPts) < 0.25
 
                     val reason = when {
-                        runaway -> "audio drained ${"%.1f".format(vfps / cfps)}× too fast"
+                        runaway != null -> "audio drained ${"%.1f".format(runaway)}× too fast"
                         audioFrozen -> "audio output produced no sound"
                         else -> return@mpvAsync
                     }
