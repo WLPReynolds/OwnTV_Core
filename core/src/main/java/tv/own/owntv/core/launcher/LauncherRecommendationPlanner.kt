@@ -42,13 +42,14 @@ class LauncherRecommendationPlanner(
     }
 
     suspend fun buildContinuationItems(profileId: Long): List<LauncherContinuationItem> = withContext(Dispatchers.IO) {
-        // Continue watching is read from resume points, so a profile that keeps no watch history would
-        // otherwise still list what it watched here, on Home and on the TV launcher.
-        if (!settings.savesHistory(profileId)) return@withContext emptyList()
         val sources = sourcesForProfile(profileId)
         if (sources.isEmpty()) return@withContext emptyList()
-        val movieSourceIds = sources.filter { it.syncMovies }.map { it.id }.toSet()
-        val seriesSourceIds = sources.filter { it.syncSeries }.map { it.id }.toSet()
+        // Continue watching is read from resume points, so a section whose watch history is off would
+        // otherwise still list what was watched there, on Home and on the TV launcher.
+        val movieSourceIds = if (!settings.savesHistory(profileId, MediaType.MOVIE)) emptySet()
+            else sources.filter { it.syncMovies }.map { it.id }.toSet()
+        val seriesSourceIds = if (!settings.savesHistory(profileId, MediaType.SERIES)) emptySet()
+            else sources.filter { it.syncSeries }.map { it.id }.toSet()
         if (movieSourceIds.isEmpty() && seriesSourceIds.isEmpty()) return@withContext emptyList()
 
         val allProgress = progressDao.getAllOnce().filter { it.profileId == profileId }

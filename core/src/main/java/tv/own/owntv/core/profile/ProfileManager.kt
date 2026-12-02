@@ -76,11 +76,12 @@ class ProfileManager(
     }
 
     /**
-     * The profile editor's "Save watch history" switch. The TV launcher's Continue row is rebuilt at
-     * once, so switching it off clears that row now rather than at the next start.
+     * Settings › Watching & recording › Watch history: one switch per section ([type] is Live TV,
+     * Movies or Series). The TV launcher's rows are rebuilt at once, so switching one off clears its
+     * titles there now rather than at the next start.
      */
-    suspend fun setHistoryEnabled(profileId: Long, enabled: Boolean) {
-        settings.setHistoryEnabled(profileId, enabled)
+    suspend fun setHistoryEnabled(profileId: Long, type: tv.own.owntv.core.model.MediaType, enabled: Boolean) {
+        settings.setHistoryEnabled(profileId, type, enabled)
         launcherIntegration.refreshProfile(profileId, allowBrowsableRequest = false)
     }
 

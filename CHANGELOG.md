@@ -20,7 +20,7 @@
 - **⏱️ Skip button: "First 30 seconds" choice**
 - **❤️ Remote shortcuts "Add or remove favorite" and "Record or download"** (rebuilt from community PR #95 by @Pax24fr)
 - **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (ahXN00/OwnTV#393)**
-- **🕐 "Save watch history" per profile: off keeps History and Continue watching empty of what it watches (ahXN00/OwnTV#401)** (community PR #100 by @Zokii0)
+- **🕐 "Save watch history" for Live TV, Movies and Series, and "Allow downloads", in Settings › Watching & recording (ahXN00/OwnTV#401)** (community PR #100 by @Zokii0)
 - **👆 Phone player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off** (community PR #101 by @Zokii0)
 
 ### 🐛 Fixes

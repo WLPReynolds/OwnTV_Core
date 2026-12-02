@@ -819,23 +819,26 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     private fun downloadsAllowedKey(profileId: Long) = booleanPreferencesKey("$DOWNLOADS_ALLOWED_PREFIX$profileId")
 
     /**
-     * Whether this profile keeps a watch history. Off stops new entries — channels, films and episodes
-     * the profile plays no longer land in History, the Home recent rows or the TV launcher's recent
-     * channels — and hides Continue watching on Home and the TV launcher, which are built from resume
-     * points. The resume points themselves are still saved, so opening a title still offers Resume.
-     * What is already in History stays until the user clears it; rows a sync brings in follow Local
-     * sync's own switches.
+     * Whether this profile keeps a watch history for [type]'s section — Live TV, Movies or Series
+     * (an episode counts as Series). Off stops new History entries for that section and hides its
+     * titles from Continue watching on Home and the TV launcher, which are built from resume points;
+     * for Live TV it also keeps channels out of the recent-channels rows. The resume points themselves
+     * are still saved, so opening a title still offers Resume. What is already in History stays until
+     * the user clears it; rows a sync brings in follow Local sync's own switches.
      */
-    fun historyEnabled(profileId: Long): Flow<Boolean> = prefsFlow { it[historyEnabledKey(profileId)] ?: true }
+    fun historyEnabled(profileId: Long, type: tv.own.owntv.core.model.MediaType): Flow<Boolean> =
+        prefsFlow { it[historyEnabledKey(profileId, type)] ?: true }
 
     /** [historyEnabled] read once — the check every history write and Continue watching build makes. */
-    suspend fun savesHistory(profileId: Long): Boolean = historyEnabled(profileId).first()
+    suspend fun savesHistory(profileId: Long, type: tv.own.owntv.core.model.MediaType): Boolean =
+        historyEnabled(profileId, type).first()
 
-    suspend fun setHistoryEnabled(profileId: Long, enabled: Boolean) {
-        context.dataStore.edit { it[historyEnabledKey(profileId)] = enabled }
+    suspend fun setHistoryEnabled(profileId: Long, type: tv.own.owntv.core.model.MediaType, enabled: Boolean) {
+        context.dataStore.edit { it[historyEnabledKey(profileId, type)] = enabled }
     }
 
-    private fun historyEnabledKey(profileId: Long) = booleanPreferencesKey("$HISTORY_ENABLED_PREFIX$profileId")
+    private fun historyEnabledKey(profileId: Long, type: tv.own.owntv.core.model.MediaType) =
+        booleanPreferencesKey("$HISTORY_ENABLED_PREFIX${historySection(type)}_$profileId")
 
     // --- Home: per-profile row order / visibility / hero filters. ---
     private fun homeConfigKey(profileId: Long) = stringPreferencesKey("home_config_$profileId")
@@ -3759,21 +3762,29 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
     // --- Backup: per-profile "save watch history" (dynamic "history_enabled_<id>" keys) ---
 
-    /** Exports every profile's history switch as { "<profileId>": true/false }. */
+    /** Exports every profile's history switches as { "<profileId>": { "live": true, "movies": false, "series": true } }. */
     suspend fun exportHistoryEnabled(): org.json.JSONObject {
         val out = org.json.JSONObject()
         context.dataStore.data.first().asMap().forEach { (k, v) ->
-            if (k.name.startsWith(HISTORY_ENABLED_PREFIX) && v is Boolean) out.put(k.name.removePrefix(HISTORY_ENABLED_PREFIX), v)
+            if (!k.name.startsWith(HISTORY_ENABLED_PREFIX) || v !is Boolean) return@forEach
+            val (section, pid) = k.name.removePrefix(HISTORY_ENABLED_PREFIX).split('_', limit = 2).takeIf { it.size == 2 } ?: return@forEach
+            if (section !in HISTORY_SECTIONS) return@forEach
+            (out.optJSONObject(pid) ?: org.json.JSONObject().also { out.put(pid, it) }).put(section, v)
         }
         return out
     }
 
-    /** Restores the switch only for profile ids in [existingProfileIds] (others are dropped safely). */
+    /** Restores the switches only for profile ids in [existingProfileIds] (others are dropped safely). */
     suspend fun importHistoryEnabled(o: org.json.JSONObject, existingProfileIds: Set<Long>) {
         context.dataStore.edit { prefs ->
             o.keys().forEach { key ->
                 val pid = key.toLongOrNull()?.takeIf { it in existingProfileIds } ?: return@forEach
-                prefs[historyEnabledKey(pid)] = o.optBoolean(key, true)
+                val sections = o.optJSONObject(key) ?: return@forEach
+                HISTORY_SECTIONS.forEach { section ->
+                    if (sections.has(section)) {
+                        prefs[booleanPreferencesKey("$HISTORY_ENABLED_PREFIX${section}_$pid")] = sections.optBoolean(section, true)
+                    }
+                }
             }
         }
     }
@@ -4029,6 +4040,16 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 internal const val SPORTS_CONFIG_PREFIX = "sports_config_"
 internal const val DOWNLOADS_ALLOWED_PREFIX = "downloads_allowed_"
 internal const val HISTORY_ENABLED_PREFIX = "history_enabled_"
+
+/** The three History sections a profile can switch off, as stored and backed up. */
+internal val HISTORY_SECTIONS = listOf("live", "movies", "series")
+
+/** The History section [type] belongs to: an episode is Series. */
+internal fun historySection(type: tv.own.owntv.core.model.MediaType): String = when (type) {
+    tv.own.owntv.core.model.MediaType.LIVE -> "live"
+    tv.own.owntv.core.model.MediaType.MOVIE -> "movies"
+    tv.own.owntv.core.model.MediaType.SERIES, tv.own.owntv.core.model.MediaType.EPISODE -> "series"
+}
 
 /** Per-profile preferred-language keys; the profile id follows. */
 internal const val PREF_AUDIO_LANG_PREFIX = "pref_audio_lang_"
