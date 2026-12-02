@@ -95,6 +95,9 @@ data class MediaMeta(
     /** The film's or show's title art (TMDB logo), drawn in place of its name; null = the name as text.
      *  Arrives after the load starts — see [OwnTVPlayer.setTitleLogo]. */
     val titleLogoUrl: String? = null,
+    /** A catch-up programme's length from the guide. A raw TS archive has none of its own, and both
+     *  engines guess one from the bitrate (a 285 min programme read 1045 min), so this one wins. */
+    val programmeLengthMs: Long? = null,
 ) {
     /** What title art is keyed on: the show for an episode, so one logo covers the whole queue. */
     internal val artKey: String? get() = trackKey ?: contentKey
@@ -1856,7 +1859,7 @@ class OwnTVPlayer(
         }
         override fun onPositionDuration(positionMs: Long, durationMs: Long, bufferedMs: Long) {
             _position.value = positionMs
-            if (durationMs > 0) _duration.value = durationMs
+            if (durationMs > 0 && _currentMeta.value.programmeLengthMs == null) _duration.value = durationMs
             _bufferedMs.value = bufferedMs
         }
         override fun onFirstFrame() {
@@ -2963,6 +2966,8 @@ class OwnTVPlayer(
         vodEngineOverride: tv.own.owntv.core.player.EnginePreference? = null,
         /** v44 — see [MediaMeta.trackKey]; null keys the remembered tracks on [contentKey]. */
         trackKey: String? = null,
+        /** A catch-up programme's length from the guide; see [MediaMeta.programmeLengthMs]. */
+        programmeLengthMs: Long? = null,
     ) {
         this.vodEngineOverride = vodEngineOverride
         // The provider belongs to the load. A VOD load with none clears whatever the previous
@@ -2986,7 +2991,10 @@ class OwnTVPlayer(
         if (!muted) setVolume(defaultVolume) // …and at the default volume; loadUrl re-applies any per-item override
         loadUrl(
             url,
-            MediaMeta(title, subtitle, year, logoUrl, contentKey, seasonNumber, episodeNumber, rewindStartMs, trackKey),
+            MediaMeta(
+                title, subtitle, year, logoUrl, contentKey, seasonNumber, episodeNumber, rewindStartMs, trackKey,
+                programmeLengthMs = programmeLengthMs,
+            ),
             isLive,
             startPositionMs,
             muted,
@@ -3233,7 +3241,7 @@ class OwnTVPlayer(
             // from this load's own arguments closes that window. Same-item reloads (retry, engine
             // switch, reconnect) keep their live values — they pass resetRetries=false.
             _position.value = startPositionMs
-            _duration.value = 0L
+            _duration.value = meta.programmeLengthMs ?: 0L
             _bufferedMs.value = 0L
             // A/V-sync starts at the Settings default and unremembered, until applyRememberedPrefs
             // below says otherwise. Inside the new-item branch on purpose: a retry, a software
@@ -5097,7 +5105,7 @@ class OwnTVPlayer(
                 logLiveFirstPosition()
                 maybeRefineFilmCache()
             }
-            "duration" -> _duration.value = value * 1000
+            "duration" -> if (_currentMeta.value.programmeLengthMs == null) _duration.value = value * 1000
             // Seconds of demuxed data ahead of the playhead → an absolute media time, so the HUD's ghost
             // means the same thing on both engines.
             "demuxer-cache-duration" -> _bufferedMs.value = _position.value + value * 1000

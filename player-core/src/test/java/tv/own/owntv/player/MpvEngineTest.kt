@@ -193,6 +193,23 @@ class MpvEngineTest {
     }
 
     @Test
+    fun aCatchUpIsAsLongAsItsProgrammeNotAsMpvGuesses() {
+        // A raw TS archive has no length of its own: FFmpeg guesses one from the bitrate, and a 285 min
+        // programme showed 1045 min with 17 hours left on the scrub bar.
+        h.player.play(C1, isArchive = true, programmeLengthMs = 30 * 60_000L)
+        h.settle()
+        assertEquals(30 * 60_000L, h.player.duration.value)
+        h.opened(positionSecs = 0)
+        h.core.property("duration", 1045L * 60)
+        h.settle()
+        assertEquals("the programme's own length stays", 30 * 60_000L, h.player.duration.value)
+        // A film keeps the engine's length.
+        h.playFilm(F1)
+        h.opened(positionSecs = 0, durationSecs = 5400)
+        assertEquals(5_400_000L, h.player.duration.value)
+    }
+
+    @Test
     fun aCatchUpLosingFramesOnTheDirectPathStaysThere() {
         h.player.play(C1, isArchive = true)
         h.settle()
