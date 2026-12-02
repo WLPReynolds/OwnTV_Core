@@ -136,7 +136,8 @@ class MpvEngineTest {
     fun aCatchUpAfterAHardResetStillDecodesInHardware() {
         h.player.play(C1, isArchive = true)
         h.settle()
-        assertEquals("an archive opens on the copy path", "mediacodec-copy", h.core.props["hwdec"])
+        assertEquals("an archive opens on the direct hardware path", "mediacodec", h.core.props["hwdec"])
+        assertEquals("mediacodec_embed", h.core.props["vo"])
         // A dead programme (HTTP 404): END_FILE before FILE_LOADED, and mpv is rebuilt.
         h.core.endFile(MpvEndFileReason.ERROR, -13)
         h.settle()
@@ -145,7 +146,7 @@ class MpvEngineTest {
         h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
         h.recreateSurface()
         assertEquals(listOf(C2), h.core.loads)
-        assertEquals("the rebuilt core keeps the hardware decoder", "mediacodec-copy", h.core.props["hwdec"])
+        assertEquals("the rebuilt core keeps the hardware decoder", "mediacodec", h.core.props["hwdec"])
     }
 
     @Test
@@ -192,23 +193,17 @@ class MpvEngineTest {
     }
 
     @Test
-    fun aCatchUpLosingFramesOnTheCopyPathReopensOnceOnTheDirectPath() {
+    fun aCatchUpLosingFramesOnTheDirectPathStaysThere() {
         h.player.play(C1, isArchive = true)
         h.settle()
         h.opened(positionSecs = 0)
-        h.core.props["hwdec-current"] = "mediacodec-copy"
+        h.core.props["hwdec-current"] = "mediacodec"
         h.core.props["container-fps"] = 25.0
-        // Five frames in every twenty-five lost, as the copy path did on an Android 11 TV.
-        playFor(seconds = 40, dropsPerSecond = 5) { h.core.loads.size > 1 }
-        assertEquals("reopened once, from the start", listOf(C1, C1), h.core.loads)
-        assertEquals("on the direct hardware path", "mediacodec", h.core.props["hwdec"])
-        assertEquals("mediacodec_embed", h.core.props["vo"])
-        // Still losing frames there: nowhere better to go, so it stays.
-        h.opened(positionSecs = 0)
-        h.core.props["frame-drop-count"] = 0
-        h.core.props["container-fps"] = 25.0
+        // The direct hardware path has nowhere better to go.
         playFor(seconds = 60, dropsPerSecond = 5)
-        assertEquals(listOf(C1, C1), h.core.loads)
+        assertEquals(listOf(C1), h.core.loads)
+        assertEquals(0, h.core.stops)
+        assertEquals("mediacodec", h.core.props["hwdec"])
     }
 
     @Test
@@ -216,11 +211,11 @@ class MpvEngineTest {
         h.player.play(C1, isArchive = true)
         h.settle()
         h.opened(positionSecs = 0)
-        h.core.props["hwdec-current"] = "mediacodec-copy"
+        h.core.props["hwdec-current"] = "mediacodec"
         h.core.props["container-fps"] = 50.0
         playFor(seconds = 60, dropsPerSecond = 1)
         assertEquals(listOf(C1), h.core.loads)
-        assertEquals("mediacodec-copy", h.core.props["hwdec"])
+        assertEquals("mediacodec", h.core.props["hwdec"])
     }
 
     @Test
@@ -228,7 +223,15 @@ class MpvEngineTest {
         h.player.play(C1, isArchive = true)
         h.settle()
         h.opened(positionSecs = 0)
+        // The direct decoder never engaged, so the programme reopens in software...
         h.core.props["hwdec-current"] = "no"
+        h.advance(OwnTVPlayer.DECODE_CHECK_MS + 500)
+        assertEquals("reopened in software, from the start", listOf(C1, C1), h.core.loads)
+        assertEquals("no", h.core.props["hwdec"])
+        // ...where it loses too many frames.
+        h.opened(positionSecs = 0)
+        h.core.props["hwdec-current"] = "no"
+        h.core.props["frame-drop-count"] = 0
         h.core.props["container-fps"] = 25.0
         playFor(seconds = 30, dropsPerSecond = 5) { h.core.stops > 0 }
         assertEquals("mpv let go of the programme", 1, h.core.stops)
