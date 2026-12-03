@@ -5519,6 +5519,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt	no data in ${firstPieceTimeoutMs}ms
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt	not buffering: $why
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt	not buffering: ${space / (1024 * 1024)} MB free
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt	swept left-over buffers: ${freed / (1024 * 1024)} MB
 1	technical	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftRules.kt	ENETUNREACH
 1	url	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	127.0.0.1
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	Cache-Control: no-cache Connection: close

@@ -119,7 +119,7 @@ class TimeshiftManager(
             }
         }
         val folder = root()
-        val space = withContext(Dispatchers.IO) { folder.mkdirs(); folder.usableSpace }
+        val space = withContext(Dispatchers.IO) { folder.mkdirs(); sweepOrphans(folder); folder.usableSpace }
         if (!TimeshiftRules.canStart(space)) {
             android.util.Log.i(TAG, "not buffering: ${space / (1024 * 1024)} MB free")
             return null
@@ -177,6 +177,26 @@ class TimeshiftManager(
             listOfNotNull(active, parked).also { active = null; parked = null }
         }
         all.forEach { closeBuffer(it) }
+        // Left-overs from earlier runs too: with timeshift off nothing would ever reach them.
+        scope.launch { sweepOrphans(root()) }
+    }
+
+    /**
+     * Delete buffer folders that belong to no buffer of this run: a run that ended without closing its
+     * buffers (the app stopped in standby, a crash, a kill) leaves them behind, and nothing else removes
+     * them — they piled up to 486 MB on a television. A folder written to in the last minute is left
+     * alone, so a buffer being created at this moment is never caught.
+     */
+    private fun sweepOrphans(folder: File) {
+        val live = synchronized(lock) { setOfNotNull(active?.session?.token, parked?.session?.token) }
+        val now = System.currentTimeMillis()
+        var freed = 0L
+        folder.listFiles()?.forEach { f ->
+            if (f.name in live || now - f.lastModified() < ORPHAN_MIN_AGE_MS) return@forEach
+            val bytes = f.walkBottomUp().filter { it.isFile }.sumOf { it.length() }
+            if (runCatching { f.deleteRecursively() }.getOrDefault(false)) freed += bytes
+        }
+        if (freed > 0) android.util.Log.i(TAG, "swept left-over buffers: ${freed / (1024 * 1024)} MB")
     }
 
     // --- Internals ---------------------------------------------------------------------------------
@@ -302,5 +322,7 @@ class TimeshiftManager(
         /** No player reading this long = nobody is watching; a handover between engines takes ≈1 s. */
         const val IDLE_PARK_MS = 4_000L
         const val FIRST_PIECE_SLICE_MS = 250L
+        /** A buffer folder touched more recently than this is never treated as a left-over. */
+        const val ORPHAN_MIN_AGE_MS = 60_000L
     }
 }
