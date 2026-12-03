@@ -4237,6 +4237,35 @@ class OwnTVPlayer(
             } else null
             stop()
         }
+        shutDownCore()
+    }
+
+    /**
+     * Backgrounded: destroy the mpv core as well as stopping it. A stopped core keeps its libraries'
+     * state, fonts and caches in native memory — most of the ~42 MB the app held while cached on a 2 GB
+     * television. The next load recreates it ([ensureInit]), as after [hardReset]; the destroy is queued
+     * behind the stop above on the command thread, so that drains first.
+     */
+    private fun shutDownCore() {
+        if (!initialized) return
+        val old = mpv
+        mpv = null
+        initialized = false
+        surfaceAttached = false
+        mpvHasSurface = false
+        loadGeneration++
+        pendingUrl = null
+        // The destroyed core owes these END_FILEs; the next one must not inherit them (see hardReset).
+        pendingStopEndFiles.reset()
+        mpvExecutor.execute {
+            runCatching {
+                old?.removeObserver(this)
+                old?.destroy()
+            }
+            android.util.Log.i(TAG, "backgrounded: mpv core destroyed")
+        }
+        // A fresh core needs a fresh surface binding, as after hardReset.
+        _surfaceResetToken.value++
     }
 
     /** Paired with [onAppBackgrounded]: restore a VOD that was freed while the app was in the background

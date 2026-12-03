@@ -1957,6 +1957,25 @@ class LivePreviewEngine(
     fun onAppBackgrounded() {
         currentUrl?.let { backgroundRestore = tunedRequest(it) }
         stop()
+        releasePlayerForBackground()
+    }
+
+    /**
+     * Backgrounded: after [stop], the ExoPlayer itself goes too, as [releaseDecoderForUhd] does for a 4K
+     * channel. A stopped player still holds its renderers and buffers in a process the television keeps
+     * cached — on a 2 GB set, memory another app then has to win back. The next [play] rebuilds it
+     * (`player ?: build()`), and the surface is recreated for it.
+     */
+    private fun releasePlayerForBackground() {
+        if (player == null) return
+        sawUhd = false
+        LiveDiagnosticsLog.event("backgrounded — player released")
+        player?.run { removeListener(listener); release() }
+        player = null
+        videoRenderer = null
+        surface = null
+        awaitingFreshSurface = true
+        recreateSurface()
     }
 
     /** Foregrounded: re-tune the live channel that was freed while backgrounded (at the live edge), so it
