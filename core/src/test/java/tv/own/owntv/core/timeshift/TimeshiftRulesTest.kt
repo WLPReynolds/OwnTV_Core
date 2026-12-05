@@ -28,6 +28,18 @@ class TimeshiftRulesTest {
     }
 
     @Test
+    fun `drops to the storage limit inside the window, so a UHD stream keeps fewer minutes`() {
+        // Ten 1-minute pieces of 100 MB (a UHD rate) inside a 60-minute window, limit 500 MB: five go.
+        val durations = List(10) { 60_000L }
+        val sizes = List(10) { 100 * mb }
+        assertEquals(5, TimeshiftRules.piecesToDrop(durations, sizes, windowMs = 60 * 60_000L, usableBytes = 50 * gb, maxBytes = 500 * mb))
+        // The same ten minutes at an SD rate (20 MB a minute) are well inside it: nothing goes.
+        assertEquals(0, TimeshiftRules.piecesToDrop(durations, List(10) { 20 * mb }, windowMs = 60 * 60_000L, usableBytes = 50 * gb, maxBytes = 500 * mb))
+        assertEquals(500, TimeshiftRules.limitMbOf(123))
+        assertEquals(250, TimeshiftRules.limitMbOf(250))
+    }
+
+    @Test
     fun `never drops the newest pieces, whatever the space`() {
         val durations = List(5) { 60_000L }
         val sizes = List(5) { 100 * mb }

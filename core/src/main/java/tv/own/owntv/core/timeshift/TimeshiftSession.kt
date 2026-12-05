@@ -152,13 +152,14 @@ class TimeshiftSession(
     }
 
     /** Drop what the window and the storage floor no longer allow. Returns how many pieces went. */
-    fun trim(windowMs: Long, usableBytes: Long = dir.usableSpace): Int = synchronized(lock) {
+    fun trim(windowMs: Long, usableBytes: Long = dir.usableSpace, maxBytes: Long = Long.MAX_VALUE): Int = synchronized(lock) {
         val list = pieces.toList()
         val drop = TimeshiftRules.piecesToDrop(
             durationsMs = list.map { durationOfLocked(it) },
             sizes = list.map { it.bytes },
             windowMs = windowMs,
             usableBytes = usableBytes,
+            maxBytes = maxBytes,
         )
         repeat(drop) { pieces.removeFirst().file.delete() }
         drop
@@ -170,6 +171,9 @@ class TimeshiftSession(
         if (piece.complete) piece.durationMs else (clock() - piece.arrivedAtMs).coerceAtLeast(0)
 
     val isEmpty: Boolean get() = synchronized(lock) { pieces.isEmpty() }
+
+    /** What the saved pieces take on disk. */
+    val totalBytes: Long get() = synchronized(lock) { pieces.sumOf { it.bytes } }
 
     /** The piece a player at the live edge starts from — the one being written. */
     fun livePieceIndex(): Long? = synchronized(lock) { pieces.lastOrNull()?.index }

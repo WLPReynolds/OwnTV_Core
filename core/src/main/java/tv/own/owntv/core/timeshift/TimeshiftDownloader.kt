@@ -42,6 +42,8 @@ class TimeshiftDownloader(
     private val request: Target,
     private val windowMs: () -> Long,
     private val log: (String) -> Unit = {},
+    /** The most this buffer may hold on disk (the user's limit less any parked copy); asked at each trim. */
+    private val maxBytes: () -> Long = { Long.MAX_VALUE },
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     /** Where and how to connect. [url] is asked again on every reconnect (a Stalker link is single-use). */
@@ -159,7 +161,7 @@ class TimeshiftDownloader(
         }
         override fun cut(durationMs: Long) {
             if (open) session.endPiece(durationMs)
-            session.trim(windowMs())
+            session.trim(windowMs(), maxBytes = maxBytes())
             session.beginPiece()
         }
     }
@@ -281,7 +283,7 @@ class TimeshiftDownloader(
                 }
             }
             session.endPiece(durationMs)
-            session.trim(windowMs())
+            session.trim(windowMs(), maxBytes = maxBytes())
             true
         }
 

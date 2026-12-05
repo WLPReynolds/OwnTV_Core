@@ -41,6 +41,19 @@ class TimeshiftManager(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lock = Any()
 
+    /**
+     * Settings → Timeshift storage limit, in bytes, for the saved copies together. Set by the caller
+     * before each [open], so a change in Settings applies from the next channel tuned.
+     */
+    @Volatile var limitBytes: Long = TimeshiftRules.DEFAULT_LIMIT_MB * 1024L * 1024L
+
+    /** The recording buffer's share of [limitBytes]: what a parked copy already takes comes off it. */
+    private fun limitFor(buffer: Buffer): Long {
+        val other = synchronized(lock) { listOfNotNull(active, parked).filter { it !== buffer } }
+        val taken = other.sumOf { it.session.totalBytes }
+        return (limitBytes - taken).coerceAtLeast(0L)
+    }
+
     private inner class Buffer(
         val session: TimeshiftSession,
         var target: TimeshiftDownloader.Target,
@@ -211,6 +224,7 @@ class TimeshiftManager(
             windowMs = { buffer.windowMs },
             log = { android.util.Log.i(TAG, it) },
             clock = clock,
+            maxBytes = { limitFor(buffer) },
         )
         buffer.download = scope.launch {
             val outcome = downloader.run()

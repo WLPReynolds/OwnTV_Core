@@ -22,6 +22,17 @@ object TimeshiftRules {
     fun windowMinutesOf(stored: Int): Int =
         stored.takeIf { it in WINDOW_CHOICES_MINUTES } ?: DEFAULT_WINDOW_MINUTES
 
+    /**
+     * Settings → the most storage the saved copies may use together (the channel on screen and the one
+     * just left), in MB. A limit in bytes, not minutes, so it follows the stream: a UHD channel keeps a few
+     * minutes, an HD one most of the window. The 1 GB free floor alone let a 2 GB-RAM television with
+     * little flash reach its own low-storage warning (800 MB of buffer on a UHD channel).
+     */
+    val LIMIT_CHOICES_MB = listOf(250, 500, 1000)
+    const val DEFAULT_LIMIT_MB = 500
+
+    fun limitMbOf(stored: Int): Int = stored.takeIf { it in LIMIT_CHOICES_MB } ?: DEFAULT_LIMIT_MB
+
     /** Enough room to start a buffer on this device. */
     fun canStart(usableBytes: Long): Boolean = usableBytes >= FREE_FLOOR_BYTES + START_MARGIN_BYTES
 
@@ -30,7 +41,8 @@ object TimeshiftRules {
      *
      * [durationsMs] and [sizes] run oldest first and include the piece being written. A piece goes when
      * the window without it would still cover [windowMs] — so the buffer holds *at least* the window,
-     * never less — or while the device is under [floorBytes] free. The newest [keepNewest] always stay.
+     * never less — while the device is under [floorBytes] free, or while the pieces together exceed
+     * [maxBytes]. The newest [keepNewest] always stay.
      */
     fun piecesToDrop(
         durationsMs: List<Long>,
@@ -39,17 +51,21 @@ object TimeshiftRules {
         usableBytes: Long,
         floorBytes: Long = FREE_FLOOR_BYTES,
         keepNewest: Int = KEEP_NEWEST,
+        maxBytes: Long = Long.MAX_VALUE,
     ): Int {
         var span = durationsMs.sum()
         var free = usableBytes
+        var total = sizes.sum()
         var drop = 0
         val limit = (durationsMs.size - keepNewest).coerceAtLeast(0)
         while (drop < limit) {
             val overWindow = span - durationsMs[drop] >= windowMs
             val underFloor = free < floorBytes
-            if (!overWindow && !underFloor) break
+            val overSize = total > maxBytes
+            if (!overWindow && !underFloor && !overSize) break
             span -= durationsMs[drop]
             free += sizes[drop]
+            total -= sizes[drop]
             drop++
         }
         return drop

@@ -78,6 +78,8 @@ class LiveTuneController(
         val timeshift: TimeshiftManager? get() = null
         /** Settings → the window in minutes while local timeshift is on; null while it is off. */
         suspend fun timeshiftWindowMinutes(): Int? = null
+        /** Settings → Timeshift storage limit, MB, for the saved copies together. */
+        suspend fun timeshiftLimitMb(): Int = tv.own.owntv.core.timeshift.TimeshiftRules.DEFAULT_LIMIT_MB
         /** Settings → what coming back to a kept copy does ("Continue where you left off?"). */
         suspend fun timeshiftResumeMode(): SettingsRepository.ResumeMode = SettingsRepository.ResumeMode.ASK
         /** Settings → Maximum video quality, for the variant a buffer saves; null for none. */
@@ -451,6 +453,7 @@ class LiveTuneController(
             clearTimeshift()
             return false
         }
+        manager.limitBytes = host.timeshiftLimitMb() * 1024L * 1024L
         if (engines.exoUrl != null && !TimeshiftServer.isLocal(engines.exoUrl)) stopExoEngine()
         if (engines.mpvHasStream) engines.mpvStopAndAwaitRelease()
         val stalker = host.needsResolve(source)
@@ -1028,6 +1031,8 @@ class LiveTuneController(
 
         override suspend fun timeshiftWindowMinutes(): Int? =
             if (settings.timeshiftEnabled.first()) settings.timeshiftWindowMinutes.first() else null
+
+        override suspend fun timeshiftLimitMb(): Int = settings.timeshiftLimitMb.first()
 
         override suspend fun timeshiftResumeMode(): SettingsRepository.ResumeMode = settings.timeshiftResumeMode.first()
 

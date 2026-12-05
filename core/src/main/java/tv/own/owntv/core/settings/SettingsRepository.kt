@@ -460,6 +460,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val LIVE_LEFT_RIGHT_REWINDS = booleanPreferencesKey("live_left_right_rewinds")
         val TIMESHIFT_ENABLED = booleanPreferencesKey("timeshift_enabled")
         val TIMESHIFT_WINDOW_MINUTES = intPreferencesKey("timeshift_window_minutes")
+        val TIMESHIFT_LIMIT_MB = intPreferencesKey("timeshift_limit_mb")
         val TIMESHIFT_RESUME_MODE = stringPreferencesKey("timeshift_resume_mode")
         val SURROUND_SOUND = booleanPreferencesKey("surround_sound")
         val SURROUND_MODE = stringPreferencesKey("surround_mode")
@@ -1783,6 +1784,14 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
     suspend fun setTimeshiftWindowMinutes(minutes: Int) {
         context.dataStore.edit { it[Keys.TIMESHIFT_WINDOW_MINUTES] = TimeshiftRules.windowMinutesOf(minutes) }
+    }
+
+    /** Settings → Timeshift storage limit, MB, for the saved copies together (see [TimeshiftRules.LIMIT_CHOICES_MB]). */
+    val timeshiftLimitMb: Flow<Int> =
+        prefsFlow { TimeshiftRules.limitMbOf(it[Keys.TIMESHIFT_LIMIT_MB] ?: TimeshiftRules.DEFAULT_LIMIT_MB) }
+
+    suspend fun setTimeshiftLimitMb(mb: Int) {
+        context.dataStore.edit { it[Keys.TIMESHIFT_LIMIT_MB] = TimeshiftRules.limitMbOf(mb) }
     }
 
     /** Which section a stream belongs to when deciding whether it goes to an external player. */
@@ -3288,8 +3297,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.AFR_PAUSE_SECS, Keys.VOD_BUFFER_SECS, Keys.VOD_NETWORK_TIMEOUT_SECS, Keys.VOD_RECONNECTS,
             // The two quality limits; the readers accept only their own choices.
             Keys.MAX_VIDEO_HEIGHT, Keys.MOBILE_DATA_MAX_VIDEO_HEIGHT,
-            // The saved-copy length; the reader accepts only its own choices.
-            Keys.TIMESHIFT_WINDOW_MINUTES)
+            // The saved-copy length and storage limit; the readers accept only their own choices.
+            Keys.TIMESHIFT_WINDOW_MINUTES, Keys.TIMESHIFT_LIMIT_MB)
         val bools = listOf(
             Keys.GUIDE_SHOW_EMPTY, Keys.GUIDE_PREVIEW,
             Keys.LIVE_PREVIEW, Keys.LIVE_PREVIEW_AUDIO, Keys.GUIDE_PREVIEW_ON_OK, Keys.LIVE_PREVIEW_ON_OK, Keys.HERO_PREVIEW, Keys.PREFER_SDR, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE, Keys.AFR_MATCH_RESOLUTION, Keys.AUTO_FRAME_RATE_PROMPTED, Keys.ANDROID_TV_HOME, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P,
