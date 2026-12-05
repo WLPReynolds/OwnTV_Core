@@ -184,6 +184,14 @@ class TimeshiftManager(
         active?.let { it.download != null && it.target.sourceId == sourceId } == true
     }
 
+    /**
+     * Delete what an earlier run left: Exit ends the process, and standby can, before any buffer is
+     * closed, and until now only the next [open] swept them. Called once, shortly after the app starts.
+     */
+    fun sweepLeftovers() {
+        scope.launch { sweepOrphans(root()) }
+    }
+
     /** Everything stops and is deleted — timeshift was switched off. */
     fun closeAll() {
         val all = synchronized(lock) {
