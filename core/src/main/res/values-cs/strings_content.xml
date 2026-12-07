@@ -437,7 +437,7 @@
     <plurals name="files_add_selected">
         <item quantity="one">Přidat <xliff:g id="count">%1$d</xliff:g> složku</item>
         <item quantity="few">Přidat <xliff:g id="count">%1$d</xliff:g> složky</item>
-        <item quantity="many">Přidat <xliff:g id="count">%1$d</xliff:g> složky</item>
+        <item quantity="many">Přidat <xliff:g id="count">%1$d</xliff:g> složek</item>
         <item quantity="other">Přidat <xliff:g id="count">%1$d</xliff:g> složek</item>
     </plurals>
 </resources>

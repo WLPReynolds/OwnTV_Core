@@ -6,7 +6,7 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> трек</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> трека</item>
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> треков</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> трека</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> треков</item>
     </plurals>
     <string name="files_music_empty_library">На этом сервере пока нет музыки.</string>
     <string name="files_music_empty_played">Здесь появятся треки, которые вы слушаете.</string>

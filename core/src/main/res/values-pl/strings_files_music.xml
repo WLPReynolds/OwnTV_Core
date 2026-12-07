@@ -6,7 +6,7 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> utwór</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> utwory</item>
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> utworów</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> utworu</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> utworów</item>
     </plurals>
     <string name="files_music_empty_library">Na tym serwerze nie ma jeszcze muzyki.</string>
     <string name="files_music_empty_played">Tu pojawią się odtwarzane utwory.</string>

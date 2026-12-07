@@ -5,7 +5,7 @@
     <plurals name="files_music_song_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> skladba</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> skladby</item>
-        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> skladby</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> skladeb</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> skladeb</item>
     </plurals>
     <string name="files_music_empty_library">Na tomto serveru zatím není žádná hudba.</string>

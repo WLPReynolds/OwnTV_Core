@@ -438,6 +438,6 @@
         <item quantity="one">Додати <xliff:g id="count">%1$d</xliff:g> папку</item>
         <item quantity="few">Додати <xliff:g id="count">%1$d</xliff:g> папки</item>
         <item quantity="many">Додати <xliff:g id="count">%1$d</xliff:g> папок</item>
-        <item quantity="other">Додати <xliff:g id="count">%1$d</xliff:g> папки</item>
+        <item quantity="other">Додати <xliff:g id="count">%1$d</xliff:g> папок</item>
     </plurals>
 </resources>

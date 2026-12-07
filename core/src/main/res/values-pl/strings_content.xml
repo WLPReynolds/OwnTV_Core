@@ -438,6 +438,6 @@
         <item quantity="one">Dodaj <xliff:g id="count">%1$d</xliff:g> folder</item>
         <item quantity="few">Dodaj <xliff:g id="count">%1$d</xliff:g> foldery</item>
         <item quantity="many">Dodaj <xliff:g id="count">%1$d</xliff:g> folderów</item>
-        <item quantity="other">Dodaj <xliff:g id="count">%1$d</xliff:g> folderu</item>
+        <item quantity="other">Dodaj <xliff:g id="count">%1$d</xliff:g> folderów</item>
     </plurals>
 </resources>
