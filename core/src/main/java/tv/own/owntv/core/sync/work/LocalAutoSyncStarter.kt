@@ -73,7 +73,7 @@ class LocalAutoSyncStarter(
             override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
                 // With an always-on VPN the default network is the VPN, which carries only
                 // TRANSPORT_VPN — so also accept it when a non-VPN Wi-Fi/Ethernet network is
-                // connected underneath (#408). The server's isLocal() check still limits callers to the LAN.
+                // connected underneath. The server's isLocal() check still limits callers to the LAN.
                 val lan = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
                     caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) ||
                     (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && hasPhysicalLan(manager))
