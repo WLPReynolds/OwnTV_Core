@@ -162,61 +162,62 @@ interface ChannelDao {
     // alone (by the categoryId index) instead of reading every channel of the playlists and filtering:
     // quick even on a 50,000-channel playlist, and no category falls outside the row limit. Each comes
     // in the two forms above — only channels with guide data, or every channel (Show › Channels without
-    // guide) — with the same guide-data test and order.
+    // guide) — with the same guide-data test and order. [key] is the search text through
+    // [tv.own.owntv.core.database.entity.nameKeyOf], as for the two above.
 
     /** [channelsWithGuide] for one provider folder. */
     @Query(
         "SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND categoryId = :categoryId " +
             "AND epgChannelId IS NOT NULL AND epgChannelId != '' " +
-            "AND (:query = '' OR name LIKE '%' || :query || '%') " +
+            "AND (:key = '' OR nameKey LIKE '%' || :key || '%') " +
             "AND LOWER(TRIM(epgChannelId)) IN (" +
             "  SELECT DISTINCT epgChannelId FROM epg_programmes WHERE sourceId IN (:sourceIds)" +
             ") ORDER BY number ASC, name ASC LIMIT :limit",
     )
-    suspend fun channelsWithGuideInCategory(sourceIds: List<Long>, categoryId: Long, query: String, limit: Int): List<ChannelEntity>
+    suspend fun channelsWithGuideInCategory(sourceIds: List<Long>, categoryId: Long, key: String, limit: Int): List<ChannelEntity>
 
     /** [channelsForGuide] for one provider folder. */
     @Query(
         "SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND categoryId = :categoryId " +
-            "AND (:query = '' OR name LIKE '%' || :query || '%') ORDER BY number ASC, name ASC LIMIT :limit",
+            "AND (:key = '' OR nameKey LIKE '%' || :key || '%') ORDER BY number ASC, name ASC LIMIT :limit",
     )
-    suspend fun channelsForGuideInCategory(sourceIds: List<Long>, categoryId: Long, query: String, limit: Int): List<ChannelEntity>
+    suspend fun channelsForGuideInCategory(sourceIds: List<Long>, categoryId: Long, key: String, limit: Int): List<ChannelEntity>
 
     /** [channelsWithGuide] for a set of channels (Favourites, History, a custom category). Callers chunk [ids]. */
     @Query(
         "SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND id IN (:ids) " +
             "AND epgChannelId IS NOT NULL AND epgChannelId != '' " +
-            "AND (:query = '' OR name LIKE '%' || :query || '%') " +
+            "AND (:key = '' OR nameKey LIKE '%' || :key || '%') " +
             "AND LOWER(TRIM(epgChannelId)) IN (" +
             "  SELECT DISTINCT epgChannelId FROM epg_programmes WHERE sourceId IN (:sourceIds)" +
             ") ORDER BY number ASC, name ASC",
     )
-    suspend fun channelsWithGuideByIds(sourceIds: List<Long>, ids: List<Long>, query: String): List<ChannelEntity>
+    suspend fun channelsWithGuideByIds(sourceIds: List<Long>, ids: List<Long>, key: String): List<ChannelEntity>
 
     /** [channelsForGuide] for a set of channels (Favourites, History, a custom category). Callers chunk [ids]. */
     @Query(
         "SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND id IN (:ids) " +
-            "AND (:query = '' OR name LIKE '%' || :query || '%') ORDER BY number ASC, name ASC",
+            "AND (:key = '' OR nameKey LIKE '%' || :key || '%') ORDER BY number ASC, name ASC",
     )
-    suspend fun channelsForGuideByIds(sourceIds: List<Long>, ids: List<Long>, query: String): List<ChannelEntity>
+    suspend fun channelsForGuideByIds(sourceIds: List<Long>, ids: List<Long>, key: String): List<ChannelEntity>
 
     /** [channelsWithGuide] for the Catch-up list. */
     @Query(
         "SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND catchup = 1 " +
             "AND epgChannelId IS NOT NULL AND epgChannelId != '' " +
-            "AND (:query = '' OR name LIKE '%' || :query || '%') " +
+            "AND (:key = '' OR nameKey LIKE '%' || :key || '%') " +
             "AND LOWER(TRIM(epgChannelId)) IN (" +
             "  SELECT DISTINCT epgChannelId FROM epg_programmes WHERE sourceId IN (:sourceIds)" +
             ") ORDER BY number ASC, name ASC LIMIT :limit",
     )
-    suspend fun channelsWithGuideCatchup(sourceIds: List<Long>, query: String, limit: Int): List<ChannelEntity>
+    suspend fun channelsWithGuideCatchup(sourceIds: List<Long>, key: String, limit: Int): List<ChannelEntity>
 
     /** [channelsForGuide] for the Catch-up list. */
     @Query(
         "SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND catchup = 1 " +
-            "AND (:query = '' OR name LIKE '%' || :query || '%') ORDER BY number ASC, name ASC LIMIT :limit",
+            "AND (:key = '' OR nameKey LIKE '%' || :key || '%') ORDER BY number ASC, name ASC LIMIT :limit",
     )
-    suspend fun channelsForGuideCatchup(sourceIds: List<Long>, query: String, limit: Int): List<ChannelEntity>
+    suspend fun channelsForGuideCatchup(sourceIds: List<Long>, key: String, limit: Int): List<ChannelEntity>
 
     /** Channels matching these remoteIds (Xtream stream ids) — to resolve smart-matched channels in bulk
      *  without loading the whole channel table. */

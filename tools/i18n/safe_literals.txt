@@ -1125,11 +1125,9 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	WHERE categories.sourceId IN (:sourceIds) AND categories.mediaType = :type
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	) ORDER BY number ASC, name ASC
 3	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	) ORDER BY number ASC, name ASC LIMIT :limit
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (:key = '' OR nameKey LIKE '%' || :key || '%')
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (:key = '' OR nameKey LIKE '%' || :key || '%') ORDER BY number ASC, name ASC LIMIT :limit
-3	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (:query = '' OR name LIKE '%' || :query || '%')
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (:query = '' OR name LIKE '%' || :query || '%') ORDER BY number ASC, name ASC
-2	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (:query = '' OR name LIKE '%' || :query || '%') ORDER BY number ASC, name ASC LIMIT :limit
+4	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (:key = '' OR nameKey LIKE '%' || :key || '%')
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (:key = '' OR nameKey LIKE '%' || :key || '%') ORDER BY number ASC, name ASC
+3	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (:key = '' OR nameKey LIKE '%' || :key || '%') ORDER BY number ASC, name ASC LIMIT :limit
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (categoryId IS NULL OR categoryId NOT IN (:excluded))
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND (categoryId IS NULL OR categoryId NOT IN (:excludedCategoryIds))
 4	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	AND LOWER(TRIM(epgChannelId)) IN (
