@@ -29,7 +29,7 @@
     <string name="setup_get_started">开始使用</string>
     <string name="setup_display_size_title">调整到看着舒服的大小</string>
     <string name="setup_before_you_start">开始之前</string>
-    <string name="setup_disclaimer">OwnTV 仅是一款媒体播放器。其中不包含任何频道、播放列表或内容。你有责任自行添加具有合法访问权限的 Xtream、M3U 或 Stalker 源。</string>
+    <string name="setup_disclaimer">OwnTV 仅是一款媒体播放器。其中不包含任何频道、播放列表或内容。你有责任自行添加具有合法访问权限的 Xtream、M3U、Stalker 或 Jellyfin 源。</string>
     <string name="setup_i_understand">我明白了</string>
     <string name="setup_set_up_owntv">设置 OwnTV</string>
     <string name="setup_setup_choice_description">你可以从头开始，也可以从备份文件或另一台设备恢复用户档案、播放列表和收藏夹。</string>
@@ -91,7 +91,7 @@
     <string name="setup_edit_source">编辑源</string>
     <string name="setup_edit_from_phone">从其他设备编辑</string>
     <string name="setup_edit_source_description">更新此源的详细信息，或更改其自动刷新设置。</string>
-    <string name="setup_byo_source_description">OwnTV 是一款播放器——请自行添加 Xtream、M3U 或 Stalker 源。</string>
+    <string name="setup_byo_source_description">OwnTV 是一款播放器——请自行添加 Xtream、M3U、Stalker 或 Jellyfin 源。</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -221,9 +221,11 @@
     <string name="setup_prefer_hls_live_tv">直播电视优先使用 HLS</string>
     <string name="setup_hide_new_categories">默认隐藏新分类</string>
     <string name="setup_hide_new_categories_description">适用于整个用户档案：以后同步时出现的新分类默认隐藏。可随时在“自定义”中查看。</string>
-    <string name="setup_prefer_hls_description">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。回看始终使用 MPEG-TS。</string>
-    <string name="setup_prefer_hls_description_supported">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。回看始终使用 MPEG-TS。你的提供商报告支持 HLS。</string>
-    <string name="setup_prefer_hls_description_unsupported">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。回看始终使用 MPEG-TS。你的提供商未报告支持 HLS——你仍可以尝试。</string>
+    <string name="setup_prefer_hls_description">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。</string>
+    <string name="setup_prefer_hls_description_supported">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。你的提供商报告支持 HLS。</string>
+    <string name="setup_prefer_hls_description_unsupported">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。你的提供商未报告支持 HLS——你仍可以尝试。</string>
+    <string name="setup_prefer_hls_catchup">回看优先使用 HLS</string>
+    <string name="setup_prefer_hls_catchup_description">以 HLS (.m3u8) 而非 MPEG-TS 请求回看节目。若 HLS 失败，则回退到 MPEG-TS。只有部分提供商以 HLS 提供回看。</string>
     <string name="setup_hls_test_support">测试 HLS 支持</string>
     <string name="setup_hls_testing">正在测试 HLS……</string>
     <string name="setup_hls_test_failed">测试失败：<xliff:g id="reason">%1$s</xliff:g></string>

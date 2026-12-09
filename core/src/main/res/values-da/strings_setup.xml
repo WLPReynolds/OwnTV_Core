@@ -29,7 +29,7 @@
     <string name="setup_get_started">Kom i gang</string>
     <string name="setup_display_size_title">Gør det behageligt at læse</string>
     <string name="setup_before_you_start">Før du går i gang</string>
-    <string name="setup_disclaimer">OwnTV er udelukkende en medieafspiller. Den indeholder ingen kanaler, afspilningslister eller noget indhold. Du er selv ansvarlig for at tilføje dine egne Xtream-, M3U- eller Stalker-kilder, som du har lovlig adgang til.</string>
+    <string name="setup_disclaimer">OwnTV er udelukkende en medieafspiller. Den indeholder ingen kanaler, afspilningslister eller noget indhold. Du er selv ansvarlig for at tilføje dine egne Xtream-, M3U-, Stalker- eller Jellyfin-kilder, som du har lovlig adgang til.</string>
     <string name="setup_i_understand">Jeg forstår</string>
     <string name="setup_set_up_owntv">Konfigurer OwnTV</string>
     <string name="setup_setup_choice_description">Begynd på en frisk, eller gendan dine profiler, afspilningslister og favoritter fra en sikkerhedskopi eller en anden enhed.</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">Rediger kilde</string>
     <string name="setup_edit_from_phone">Rediger fra en anden enhed</string>
     <string name="setup_edit_source_description">Opdater oplysningerne om denne kilde, eller skift indstillingen for automatisk opdatering.</string>
-    <string name="setup_byo_source_description">OwnTV er en afspiller — tilføj din egen Xtream-, M3U- eller Stalker-kilde.</string>
+    <string name="setup_byo_source_description">OwnTV er en afspiller — tilføj din egen Xtream-, M3U-, Stalker- eller Jellyfin-kilde.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -224,9 +224,11 @@
     <string name="setup_prefer_hls_live_tv">Foretræk HLS til Live-tv</string>
     <string name="setup_hide_new_categories">Skjul som standard nye kategorier</string>
     <string name="setup_hide_new_categories_description">Gælder hele profilen: Kategorier, der vises ved fremtidige synkroniseringer, er skjult fra starten. Du kan altid se dem under Tilpas.</string>
-    <string name="setup_prefer_hls_description">Prioriter HLS (.m3u8) frem for MPEG-TS til live-tv. Falder tilbage til MPEG-TS, hvis HLS fejler. Catch-up bruger altid MPEG-TS.</string>
-    <string name="setup_prefer_hls_description_supported">Prioriter HLS (.m3u8) frem for MPEG-TS til live-tv. Falder tilbage til MPEG-TS, hvis HLS fejler. Catch-up bruger altid MPEG-TS. Din udbyder angiver HLS-understøttelse.</string>
-    <string name="setup_prefer_hls_description_unsupported">Prioriter HLS (.m3u8) frem for MPEG-TS til live-tv. Falder tilbage til MPEG-TS, hvis HLS fejler. Catch-up bruger altid MPEG-TS. Din udbyder angiver ikke HLS-understøttelse — du kan stadig prøve det.</string>
+    <string name="setup_prefer_hls_description">Prioriter HLS (.m3u8) frem for MPEG-TS til live-tv. Falder tilbage til MPEG-TS, hvis HLS fejler.</string>
+    <string name="setup_prefer_hls_description_supported">Prioriter HLS (.m3u8) frem for MPEG-TS til live-tv. Falder tilbage til MPEG-TS, hvis HLS fejler. Din udbyder angiver HLS-understøttelse.</string>
+    <string name="setup_prefer_hls_description_unsupported">Prioriter HLS (.m3u8) frem for MPEG-TS til live-tv. Falder tilbage til MPEG-TS, hvis HLS fejler. Din udbyder angiver ikke HLS-understøttelse — du kan stadig prøve det.</string>
+    <string name="setup_prefer_hls_catchup">Foretræk HLS til catch-up</string>
+    <string name="setup_prefer_hls_catchup_description">Hent catch-up-programmer som HLS (.m3u8) i stedet for MPEG-TS. Falder tilbage til MPEG-TS, hvis HLS fejler. Kun nogle udbydere tilbyder catch-up som HLS.</string>
     <string name="setup_hls_test_support">Test HLS-understøttelse</string>
     <string name="setup_hls_testing">Tester HLS…</string>
     <string name="setup_hls_test_failed">Testen mislykkedes: <xliff:g id="reason">%1$s</xliff:g></string>

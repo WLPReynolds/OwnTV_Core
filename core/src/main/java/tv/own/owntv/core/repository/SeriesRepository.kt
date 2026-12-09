@@ -3,6 +3,7 @@ package tv.own.owntv.core.repository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import tv.own.owntv.core.content.EpisodeStills
 import tv.own.owntv.core.database.dao.SeriesDao
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.entity.EpisodeEntity
@@ -48,6 +49,8 @@ class SeriesRepository(
     private val userData: tv.own.owntv.core.backup.UserDataResolver,
     private val stalkerClient: StalkerClient,
     private val stalkerAuth: StalkerAuthManager,
+    private val jellyfinEpisodes: tv.own.owntv.core.jellyfin.JellyfinEpisodes,
+    private val jellyfinProgress: tv.own.owntv.core.jellyfin.JellyfinProgress,
 ) {
     /**
      * Returns true if episodes are available (cached or freshly fetched). Xtream + Stalker.
@@ -63,6 +66,20 @@ class SeriesRepository(
         val hasCache = cachedCount > 0
         val stored = if (hasCache) EpisodeLoad.Ready else EpisodeLoad.Empty
         val source = sourceDao.getById(series.sourceId) ?: return@withContext stored
+        if (source.type == SourceType.JELLYFIN) {
+            // Opening a show brings its resume points from the server, even when its episodes are fresh.
+            jellyfinProgress.refreshTitle(tv.own.owntv.core.model.MediaType.SERIES, series.id)
+            val syncedAt = seriesDao.getSeriesById(series.id)?.episodesSyncedAt ?: series.episodesSyncedAt
+            if (!shouldRefreshEpisodes(cachedCount, syncedAt, System.currentTimeMillis())) return@withContext stored
+            return@withContext try {
+                jellyfinEpisodes.refresh(source, series)
+                if (seriesDao.episodeCount(series.id) > 0) EpisodeLoad.Ready else EpisodeLoad.Empty
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (hasCache) EpisodeLoad.Ready else EpisodeLoad.Failed(episodeLoadFailure(e))
+            }
+        }
 
         // M3U is not affected and deliberately doesn't take this path: its episodes come from
         // the playlist during the sync itself, and `M3uSyncer.flushSeries` folds the episode list
@@ -97,6 +114,19 @@ class SeriesRepository(
     }
 
     /**
+     * Loads the episodes of the shows that synced history or resume records are waiting on (see
+     * [tv.own.owntv.core.backup.UserDataResolver.showsWithPendingEpisodes]); each load resolves the
+     * records as it lands. One show at a time and a handful at most: this runs after a sync from
+     * another device, and a provider is not asked for a whole library on its behalf.
+     */
+    suspend fun loadEpisodesForPendingRecords() {
+        for (id in userData.showsWithPendingEpisodes(MAX_PENDING_SHOWS)) {
+            val show = seriesDao.getSeriesById(id) ?: continue
+            loadEpisodes(show)
+        }
+    }
+
+    /**
      * Writes a fetched list over the stored one, preserving the row id of every episode that
      * survives — see [planEpisodeMerge]. Rebuilding the rows wholesale would detach watch history,
      * resume positions and next-episode autoplay on every single refresh.
@@ -118,7 +148,7 @@ class SeriesRepository(
 
     private suspend fun fetchXtreamEpisodes(series: SeriesEntity, source: SourceEntity, remoteId: String): List<EpisodeEntity> {
         val info = xtream.getSeriesInfo(source, remoteId)
-        return info.episodes.map { e ->
+        val rows = info.episodes.map { e ->
             EpisodeEntity(
                 seriesId = series.id,
                 seasonId = null,
@@ -129,9 +159,14 @@ class SeriesRepository(
                 containerExt = e.containerExt,
                 remoteId = e.id,
                 airDateMs = e.airDateMs,
+                imageUrl = e.imageUrl,
             )
         }
+        return EpisodeStills.keepOwn(rows, series.showArt())
     }
+
+    /** The show's own pictures, which a panel's episode picture must differ from to count as a still. */
+    private fun SeriesEntity.showArt(): Set<String> = setOfNotNull(posterUrl, backdropUrl)
 
     /**
      * Stalker: the show's seasons come from paged `get_ordered_list&movie_id=<remoteId>`,
@@ -267,6 +302,7 @@ class SeriesRepository(
                         streamUrl = StalkerClient.vodEpisodeRef(remoteId, season.id, ep.id),
                         containerExt = null,
                         remoteId = ep.id,
+                        imageUrl = ep.imageUrl,
                     )
                 )
             }
@@ -275,7 +311,7 @@ class SeriesRepository(
             TAG,
             "stalker vod tree episodes seriesId=${series.id} remoteId=$remoteId seasons=${seasons.size} episodes=${episodes.size}",
         )
-        return episodes
+        return EpisodeStills.keepOwn(episodes, series.showArt())
     }
 
     /**
@@ -287,6 +323,9 @@ class SeriesRepository(
 
     private companion object {
         const val TAG = "SeriesRepository"
+
+        /** Shows loaded after one sync for the records waiting on them. */
+        const val MAX_PENDING_SHOWS = 8
 
         /** Safety cap on season paging (a show never has hundreds of season pages). */
         const val MAX_SEASON_PAGES = 20

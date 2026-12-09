@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Цифры переключают каналы</string>
     <string name="settings_player_number_keys_tune_description">Ввод номера канала в плеере прямого эфира</string>
     <string name="settings_help_player_number_keys_tune">Введите номер канала на пульте в полноэкранном плеере прямого эфира, чтобы перейти на этот канал. Выключите, чтобы оставить цифровые кнопки для команд пульта. Для ввода номера также нужно включить «Номера каналов» в настройках прямого эфира.</string>
+    <string name="settings_player_dpad_up_down">Вверх/вниз на D-pad</string>
+    <string name="settings_player_dpad_up_down_description">Что делают «Вверх» и «Вниз» в плеере эфира</string>
+    <string name="settings_help_player_dpad_up_down">В полноэкранном плеере эфира кнопки «Вверх» и «Вниз» переключают канал. Выберите «Управление и недавно просмотренные», чтобы «Вниз» показывала управление, а «Вверх» открывала недавно просмотренные каналы, или «Выкл.», чтобы обе кнопки ничего не делали. CH+ и CH− всегда переключают канал.</string>
+    <string name="settings_player_dpad_zap">Переключить канал</string>
+    <string name="settings_player_dpad_controls_history">Управление и недавно просмотренные</string>
     <string name="settings_player_ok_channel_list">Список каналов</string>
     <string name="settings_player_ok_guide">Телегид</string>
     <string name="settings_player_ok_programme_info">Сведения о передаче</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Листать к концу</string>
     <string name="settings_remote_action_jump_first">К первому элементу</string>
     <string name="settings_remote_action_jump_last">К последнему элементу</string>
+    <string name="settings_remote_action_toggle_favorite">Добавить в избранное или удалить</string>
+    <string name="settings_remote_action_record_or_download">Записать или скачать</string>
     <string name="settings_large_skips_warning">При больших значениях короткие списки могут проскакивать слишком быстро, а на маломощных телевизорах навигация может казаться дёрганой.</string>
     <string name="settings_weather">Погода</string>
     <string name="settings_show_weather">Показывать погоду</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Минута</string>
     <string name="settings_allowance_hour">Час</string>
     <string name="settings_allowance_day">Сутки</string>
+    <string name="settings_allowance_unlimited">Без суточного лимита</string>
     <plurals name="settings_allowance_value">
         <item quantity="one">осталось <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
         <item quantity="few">осталось <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
@@ -1217,6 +1225,16 @@
     <string name="settings_data_saver">Экономия трафика</string>
     <string name="settings_data_saver_description">Не воспроизводить через мобильный интернет</string>
     <string name="settings_gesture_sensitivity">Чувствительность жестов</string>
+    <string name="settings_swipe_sideways_live">Смахивание влево или вправо в прямом эфире</string>
+    <string name="settings_swipe_sideways_live_description">Перемотка по архиву или переход на предыдущий или следующий канал</string>
+    <string name="settings_swipe_sideways_seek">Перемотка назад и вперёд</string>
+    <string name="settings_swipe_sideways_channel">Предыдущий или следующий канал</string>
+    <string name="settings_swipe_down">Смахивание вниз</string>
+    <string name="settings_swipe_down_description">Уменьшить плеер или открыть список каналов в прямом эфире</string>
+    <string name="settings_swipe_down_mini_player">Мини-плеер</string>
+    <string name="settings_swipe_down_channels">Список каналов</string>
+    <string name="settings_swipe_levels">Яркость и громкость смахиванием</string>
+    <string name="settings_swipe_levels_description">Смахивайте у левого края для яркости и у правого — для громкости</string>
     <string name="settings_downloads_wifi_only">Загружать только по Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Дождаться Wi-Fi вместо мобильного интернета</string>
     <string name="settings_mini_player_style_description">Как воспроизведение следует за вами при просмотре списков</string>
@@ -1588,7 +1606,7 @@
     <string name="settings_line_measured_stats">Текущие FPS, битрейт и пропуски кадров</string>
     <string name="settings_line_logging">Полный журнал для отчётов об ошибках</string>
     <string name="settings_help_profiles">У каждого зрителя свои избранное, история, места продолжения и строки на главной. Детский режим показывает только разрешённые категории; PIN-код не даёт другим открыть профиль.</string>
-    <string name="settings_help_playlists">Добавьте плейлист по ссылке, входу Xtream, порталу Stalker или из файла, синхронизируйте заново или удалите.</string>
+    <string name="settings_help_playlists">Добавьте плейлист по ссылке, входу Xtream, порталу Stalker, серверу Jellyfin или из файла, синхронизируйте заново или удалите.</string>
     <string name="settings_help_epg_sources">Добавьте источник телегида XMLTV по ссылке, обновите или удалите его. Источники заполняют телегид и строки передач в прямом эфире.</string>
     <string name="settings_help_guide_days">Сколько дней передач телегид хранит вперёд. Чем меньше дней, тем быстрее обновление и меньше база данных.</string>
     <string name="settings_help_catchup_timezone">Архив воспроизводит передачи из хранилища провайдера. В автоматическом режиме используется часовой пояс, который сообщает провайдер, а если он его не сообщает, часы телевизора; выберите фиксированное смещение UTC, если архив всё равно начинается не вовремя. Здесь же выбирается плеер для архива.</string>
@@ -1711,9 +1729,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Заполните форму в браузере на другом устройстве</string>
     <string name="settings_add_type_here">Ввести здесь</string>
-    <string name="settings_line_add_type_here">Xtream, M3U или Stalker с пульта</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker или Jellyfin с пульта</string>
     <string name="settings_help_add_from_phone">Откройте адрес или отсканируйте код в браузере любого устройства в той же сети Wi-Fi — телефона, компьютера или другого телевизора, — заполните там плейлист и отправьте его сюда. Гораздо быстрее, чем набирать адрес пультом.</string>
-    <string name="settings_help_add_type_here">Введите пультом данные Xtream, адрес M3U или портал Stalker, затем начните импорт на панели.</string>
     <string name="settings_remote_waiting">Ожидание другого устройства</string>
     <string name="settings_remote_nothing_yet">Пока ничего не получено</string>
     <string name="settings_remote_new_pin">Новый PIN</string>
@@ -1725,7 +1742,7 @@
     <string name="settings_help_edit_from_phone">Открывает этот плейлист в браузере на телефоне, планшете или компьютере в той же сети Wi-Fi. Пароли, MAC-адреса и адреса плейлистов M3U там никогда не показываются: оставьте их пустыми, чтобы сохранить. То, что вы отправите, заполнит этот экран, и ничего не изменится, пока вы не нажмёте «Сохранить».</string>
     <string name="settings_key_stop_back">Остановить и назад</string>
     <string name="settings_source_type">Тип</string>
-    <string name="settings_line_source_type">Xtream, M3U или портал Stalker</string>
+    <string name="settings_line_source_type">Xtream, M3U, портал Stalker или Jellyfin</string>
     <string name="settings_choose_local_file">Выбрать локальный файл…</string>
     <string name="settings_line_local_file">.m3u или .m3u8 на этом телевизоре</string>
     <string name="settings_form_optional">Необязательно</string>
@@ -1800,7 +1817,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Часовой пояс</string>
     <string name="settings_help_add_from_phone_mobile">Откройте адрес или отсканируйте код в браузере любого устройства в той же сети Wi-Fi — компьютера, планшета или телевизора, — заполните там плейлист и отправьте его сюда. Гораздо быстрее, чем вводить URL на телефоне.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U или Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker или Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u или .m3u8 на этом телефоне</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> источник</item>
@@ -1818,7 +1835,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Удерживайте строку: Переименовать · Переместить · Скрыть · или начните диапазон, чтобы изменить сразу несколько.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Введите номер, чтобы переключить канал</string>
-    <string name="settings_line_playlists_mobile">Добавить, синхронизировать заново или удалить M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Добавить, синхронизировать заново или удалить M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Окрашивает кнопки, выделения и панели повсюду</string>
     <string name="settings_line_glass_bg_mobile">Матовые панели и листы, фоновое изображение</string>
     <string name="settings_line_popup_size_mobile">Масштабировать листы и меню, не меняя текст</string>
@@ -1854,4 +1871,34 @@
         <item quantity="many">архив на <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">архив на <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Пропуск заставки и титров</string>
+    <string name="settings_skip_intro">Заставка</string>
+    <string name="settings_skip_recap">Пересказ</string>
+    <string name="settings_skip_credits">Финальные титры</string>
+    <string name="settings_skip_preview">Анонс</string>
+    <string name="settings_line_skip_part">Выкл., кнопка или автоматический пропуск</string>
+    <string name="settings_skip_part_description">Что происходит, когда идёт эта часть. Время берётся из TheIntroDB, им делятся зрители, для фильмов и серий, сопоставленных с данными о фильмах и сериалах.</string>
+    <string name="settings_skip_mode_button">Показывать кнопку</string>
+    <string name="settings_skip_mode_auto">Пропускать автоматически</string>
+    <string name="settings_skip_button_show">Кнопка пропуска</string>
+    <string name="settings_line_skip_button_show">Сколько кнопка остаётся на экране</string>
+    <string name="settings_skip_button_start">Первые 10 секунд</string>
+    <string name="settings_skip_button_start_30">Первые 30 секунд</string>
+    <string name="settings_skip_button_whole">Всю часть</string>
+    <string name="settings_theintrodb_account">Аккаунт TheIntroDB</string>
+    <string name="settings_line_theintrodb">Необязательный ключ для большего числа запросов</string>
+    <string name="settings_theintrodb_api_key">API-ключ TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">Не обязателен: время работает и без ключа. Чтобы использовать свой, войдите на theintrodb.org, откройте «Docs» и скопируйте «Your API Key».</string>
+    <string name="settings_theintrodb_check">Проверить ключ</string>
+    <string name="settings_theintrodb_connected">Подключено · отправлено: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Без ключа · бесплатный лимит этой сети</string>
+    <string name="settings_theintrodb_invalid">Ключ не принят</string>
+    <string name="settings_theintrodb_unreachable">Не удалось связаться с TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">Ключ TheIntroDB получен</string>
+    <string name="settings_theintrodb_attribution">Время для пропуска предоставляют TheIntroDB и его сообщество. Этот продукт не одобрен TheIntroDB.</string>
+    <string name="settings_heading_metadata">Метаданные</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Пропуск заставки, пересказа и титров</string>
+    <string name="settings_theintrodb_contribute">В TheIntroDB есть не все фильмы и сериалы: время добавляют зрители. Если чего-то не хватает, вы можете добавить сами — войдите на theintrodb.org и отправьте время, и кнопка пропуска появится у всех.</string>
 </resources>

@@ -49,6 +49,8 @@
     <string name="content_media_press_back">Tryck på Tillbaka för att stänga</string>
     <string name="content_add_favourite">Lägg till som favorit</string>
     <string name="content_remove_favourite">Ta bort från favoriter</string>
+    <string name="content_favourite_added_named">Tillagd som favorit: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Borttagen från favoriter: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Markera som sedd</string>
     <string name="content_mark_unwatched">Markera som osedd</string>
     <string name="content_move">Flytta</string>
@@ -120,6 +122,7 @@
     <string name="content_no_epg">Ingen EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Tv-arkiv</string>
+    <string name="content_channel_archive">Arkiv</string>
     <string name="content_play_external_short">Spela upp i extern spelare</string>
     <string name="content_rename">Byt namn</string>
     <string name="content_rename_channel">Byt namn på kanal</string>
@@ -217,7 +220,7 @@
     <string name="content_epg_filter_hides_all">Det aktuella filtret döljer alla kanaler. Ändra sorteringen för att se guiden.</string>
     <string name="content_epg_add_playlist">Lägg till en spellista för att se programguiden.</string>
     <string name="content_epg_no_channels_query">Inga kanaler i programguiden hittades för ”<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Programguidedata har sparats, men kanal-id:na matchar inte kanalernas EPG-id:n — det här EPG-flödet kan tillhöra en annan leverantörs kanalutbud.</string>
+    <string name="content_epg_mismatched_ids">Programguidedata har sparats, men kanal-id:na matchar inte kanalernas EPG-id:n. Använd ”Matcha EPG automatiskt” och matcha sedan varje kanal som fortfarande saknar guide med ”Matcha EPG” i dess meny.</string>
     <string name="content_epg_catchup_unavailable">Tv-arkiv är inte tillgängligt för den här kanalen.</string>
     <string name="content_epg_matched_no_programmes">Matchad — men den här kanalen i programguiden har ännu inga aktuella program i EPG-flödet.</string>
     <string name="content_epg_add_playlist_first">Lägg till en spellista först.</string>
@@ -377,4 +380,30 @@
     <string name="content_season_specials">Specialavsnitt</string>
     <string name="content_poster_size">Storlek på omslagsbilder</string>
     <string name="content_vod_more_in">Mer i <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Kontrollera TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB har tider för: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB känner till titeln men har inga tider än.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB har inte den här titeln än.</string>
+    <string name="theintrodb_check_no_tmdb">Titeln är inte kopplad till TMDB, så TheIntroDB kan inte kontrolleras. ”Ange TMDB-namn” kan rätta det.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB-id <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Filer</string>
+    <string name="files_empty">Det finns inga videor eller ljudfiler i den här mappen.</string>
+    <string name="files_folder_unavailable">Det gick inte att öppna mappen.</string>
+    <string name="files_modified">Ändringsdatum</string>
+    <string name="files_sort_ascending">Stigande</string>
+    <string name="files_sort_descending">Fallande</string>
+    <string name="files_delete_failed">Det gick inte att ta bort filen.</string>
+    <string name="files_manage">Hantera mappar</string>
+    <string name="files_places_none">Inga mappar har lagts till än. Filer visar enhetens lagring och översta nivån på varje server.</string>
+    <string name="files_add_folder">Lägg till mapp</string>
+    <string name="files_add_this_folder">Lägg till den här mappen</string>
+    <string name="files_folder_added">Tillagd</string>
+    <string name="files_add_jellyfin">Lägg till Jellyfin-server</string>
+    <string name="files_no_subfolders">Inga mappar här.</string>
+    <string name="files_select_all">Markera alla</string>
+    <string name="files_select_none">Rensa markering</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Lägg till <xliff:g id="count">%1$d</xliff:g> mapp</item>
+        <item quantity="other">Lägg till <xliff:g id="count">%1$d</xliff:g> mappar</item>
+    </plurals>
 </resources>

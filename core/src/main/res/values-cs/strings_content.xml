@@ -55,6 +55,8 @@
     <string name="content_media_press_back">Stisknutím tlačítka Zpět zavřete</string>
     <string name="content_add_favourite">Přidat k oblíbeným</string>
     <string name="content_remove_favourite">Odebrat z oblíbených</string>
+    <string name="content_favourite_added_named">Přidáno k oblíbeným: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Odebráno z oblíbených: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Označit jako zhlédnuté</string>
     <string name="content_mark_unwatched">Označit jako nezhlédnuté</string>
     <string name="content_move">Přesunout</string>
@@ -136,6 +138,7 @@
     <string name="content_no_epg">Bez EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">TV archiv</string>
+    <string name="content_channel_archive">Archiv</string>
     <string name="content_play_external_short">Přehrát v externím přehrávači</string>
     <string name="content_rename">Přejmenovat</string>
     <string name="content_rename_channel">Přejmenovat kanál</string>
@@ -233,7 +236,7 @@
     <string name="content_epg_filter_hides_all">Aktuální filtr skrývá všechny kanály. Změňte řazení, abyste zobrazili program.</string>
     <string name="content_epg_add_playlist">Přidejte playlist, abyste mohli zobrazit TV program.</string>
     <string name="content_epg_no_channels_query">Pro „<xliff:g id="query">%1$s</xliff:g>“ nebyly nalezeny žádné kanály EPG.</string>
-    <string name="content_epg_mismatched_ids">Data TV programu jsou uložena, ale jejich ID kanálů neodpovídají ID EPG vašich kanálů — tento zdroj EPG může patřit k nabídce jiného poskytovatele.</string>
+    <string name="content_epg_mismatched_ids">Data TV programu jsou uložena, ale jejich ID kanálů neodpovídají ID EPG vašich kanálů. Použijte „Automaticky spárovat EPG“ a kanály, které stále nemají program, spárujte volbou „Spárovat EPG“ v jejich nabídce.</string>
     <string name="content_epg_catchup_unavailable">TV archiv není pro tento kanál dostupný.</string>
     <string name="content_epg_matched_no_programmes">Spárováno — tento kanál EPG však ve zdroji EPG zatím nemá žádné aktuální pořady.</string>
     <string name="content_epg_add_playlist_first">Nejprve přidejte playlist.</string>
@@ -409,4 +412,32 @@
     <string name="content_season_specials">Speciály</string>
     <string name="content_poster_size">Velikost plakátů</string>
     <string name="content_vod_more_in">Další v kategorii <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Zkontrolovat TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB má časy pro: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB tento titul zná, ale zatím pro něj nemá časy.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB tento titul zatím nemá.</string>
+    <string name="theintrodb_check_no_tmdb">Tento titul není spárován s TMDB, takže TheIntroDB nelze zkontrolovat. Opravit to může „Nastavit název TMDB“.</string>
+    <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Soubory</string>
+    <string name="files_empty">V této složce nejsou žádná videa ani zvukové soubory.</string>
+    <string name="files_folder_unavailable">Tuto složku se nepodařilo otevřít.</string>
+    <string name="files_modified">Datum změny</string>
+    <string name="files_sort_ascending">Vzestupně</string>
+    <string name="files_sort_descending">Sestupně</string>
+    <string name="files_delete_failed">Tento soubor se nepodařilo smazat.</string>
+    <string name="files_manage">Spravovat složky</string>
+    <string name="files_places_none">Zatím nejsou přidány žádné složky. Soubory zobrazují úložiště tohoto zařízení a nejvyšší úroveň každého serveru.</string>
+    <string name="files_add_folder">Přidat složku</string>
+    <string name="files_add_this_folder">Přidat tuto složku</string>
+    <string name="files_folder_added">Přidáno</string>
+    <string name="files_add_jellyfin">Přidat server Jellyfin</string>
+    <string name="files_no_subfolders">Nejsou zde žádné složky.</string>
+    <string name="files_select_all">Vybrat vše</string>
+    <string name="files_select_none">Zrušit výběr</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Přidat <xliff:g id="count">%1$d</xliff:g> složku</item>
+        <item quantity="few">Přidat <xliff:g id="count">%1$d</xliff:g> složky</item>
+        <item quantity="many">Přidat <xliff:g id="count">%1$d</xliff:g> složek</item>
+        <item quantity="other">Přidat <xliff:g id="count">%1$d</xliff:g> složek</item>
+    </plurals>
 </resources>

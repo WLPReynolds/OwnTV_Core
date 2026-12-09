@@ -46,6 +46,8 @@
     <string name="content_media_press_back">닫으려면 뒤로 버튼을 누르세요</string>
     <string name="content_add_favourite">즐겨찾기에 추가</string>
     <string name="content_remove_favourite">즐겨찾기에서 삭제</string>
+    <string name="content_favourite_added_named">즐겨찾기에 추가됨: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">즐겨찾기에서 삭제됨: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">시청함으로 표시</string>
     <string name="content_mark_unwatched">시청하지 않음으로 표시</string>
     <string name="content_move">이동</string>
@@ -112,6 +114,7 @@
     <string name="content_no_epg">EPG 없음</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">다시보기</string>
+    <string name="content_channel_archive">아카이브</string>
     <string name="content_play_external_short">외부 플레이어에서 재생</string>
     <string name="content_rename">이름 변경</string>
     <string name="content_rename_channel">채널 이름 변경</string>
@@ -209,7 +212,7 @@
     <string name="content_epg_filter_hides_all">현재 필터가 모든 채널을 숨기고 있습니다. 정렬을 바꾸면 편성표가 표시됩니다.</string>
     <string name="content_epg_add_playlist">편성표를 보려면 플레이리스트를 추가하세요.</string>
     <string name="content_epg_no_channels_query">“<xliff:g id="query">%1$s</xliff:g>”에 대한 편성표 채널을 찾지 못했습니다.</string>
-    <string name="content_epg_mismatched_ids">편성표 데이터는 저장되어 있지만 해당 채널 ID가 채널의 EPG ID와 일치하지 않습니다. 이 EPG 피드는 다른 제공업체의 채널 구성용일 수 있습니다.</string>
+    <string name="content_epg_mismatched_ids">편성표 데이터는 저장되어 있지만 해당 채널 ID가 채널의 EPG ID와 일치하지 않습니다. “EPG 자동 연결”을 사용한 다음, 아직 편성표가 없는 채널은 해당 채널 메뉴의 “EPG 연결”로 연결하세요.</string>
     <string name="content_epg_catchup_unavailable">이 채널에서는 다시보기를 사용할 수 없습니다.</string>
     <string name="content_epg_matched_no_programmes">연결되었지만 이 편성표 채널의 EPG 피드에는 아직 현재 프로그램이 없습니다.</string>
     <string name="content_epg_add_playlist_first">먼저 플레이리스트를 추가하세요.</string>
@@ -361,4 +364,29 @@
     <string name="content_season_specials">스페셜</string>
     <string name="content_poster_size">포스터 크기</string>
     <string name="content_vod_more_in"><xliff:g id="category">%1$s</xliff:g>의 다른 작품</string>
+    <string name="content_check_theintrodb">TheIntroDB 확인</string>
+    <string name="theintrodb_check_found">TheIntroDB에 시간이 있음: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB가 이 작품을 알고 있지만 아직 시간이 없습니다.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB에 아직 이 작품이 없습니다.</string>
+    <string name="theintrodb_check_no_tmdb">이 작품은 TMDB와 매칭되지 않아 TheIntroDB를 확인할 수 없습니다. \'TMDB 이름 설정\'으로 고칠 수 있습니다.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">파일</string>
+    <string name="files_empty">이 폴더에 동영상이나 오디오 파일이 없습니다.</string>
+    <string name="files_folder_unavailable">이 폴더를 열 수 없습니다.</string>
+    <string name="files_modified">수정 날짜</string>
+    <string name="files_sort_ascending">오름차순</string>
+    <string name="files_sort_descending">내림차순</string>
+    <string name="files_delete_failed">이 파일을 삭제할 수 없습니다.</string>
+    <string name="files_manage">폴더 관리</string>
+    <string name="files_places_none">아직 추가된 폴더가 없습니다. 파일에는 이 기기의 저장공간과 각 서버의 최상위 폴더가 표시됩니다.</string>
+    <string name="files_add_folder">폴더 추가</string>
+    <string name="files_add_this_folder">이 폴더 추가</string>
+    <string name="files_folder_added">추가됨</string>
+    <string name="files_add_jellyfin">Jellyfin 서버 추가</string>
+    <string name="files_no_subfolders">여기에는 폴더가 없습니다.</string>
+    <string name="files_select_all">모두 선택</string>
+    <string name="files_select_none">선택 해제</string>
+    <plurals name="files_add_selected">
+        <item quantity="other">폴더 <xliff:g id="count">%1$d</xliff:g>개 추가</item>
+    </plurals>
 </resources>

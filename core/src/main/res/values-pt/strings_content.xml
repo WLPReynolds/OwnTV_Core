@@ -52,6 +52,8 @@
     <string name="content_media_press_back">Pressione Voltar para fechar</string>
     <string name="content_add_favourite">Adicionar aos favoritos</string>
     <string name="content_remove_favourite">Remover dos favoritos</string>
+    <string name="content_favourite_added_named">Adicionado aos favoritos: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Removido dos favoritos: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Marcar como assistido</string>
     <string name="content_mark_unwatched">Marcar como não assistido</string>
     <string name="content_move">Mover</string>
@@ -128,6 +130,7 @@
     <string name="content_no_epg">Sem EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Programação retroativa</string>
+    <string name="content_channel_archive">Arquivo</string>
     <string name="content_play_external_short">Reproduzir no reprodutor externo</string>
     <string name="content_rename">Renomear</string>
     <string name="content_rename_channel">Renomear canal</string>
@@ -225,7 +228,7 @@
     <string name="content_epg_filter_hides_all">Todos os canais estão ocultos pelo filtro atual. Altere a ordenação para ver o guia.</string>
     <string name="content_epg_add_playlist">Adicione uma lista de reprodução para ver o guia.</string>
     <string name="content_epg_no_channels_query">Nenhum canal do guia encontrado para “<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Os dados do guia estão armazenados, mas os IDs dos canais não correspondem aos IDs de EPG dos seus canais — este feed de EPG pode pertencer à grade de outro provedor.</string>
+    <string name="content_epg_mismatched_ids">Os dados do guia estão armazenados, mas os IDs dos canais não correspondem aos IDs de EPG dos seus canais. Use “Associar EPG automaticamente” e depois associe cada canal que ainda estiver sem guia com “Associar EPG” no menu dele.</string>
     <string name="content_epg_catchup_unavailable">A programação retroativa não está disponível para este canal.</string>
     <string name="content_epg_matched_no_programmes">Associação concluída — mas este canal do guia ainda não tem programas atuais no feed de EPG.</string>
     <string name="content_epg_add_playlist_first">Primeiro, adicione uma lista de reprodução.</string>
@@ -393,4 +396,31 @@
     <string name="content_season_specials">Especiais</string>
     <string name="content_poster_size">Tamanho dos pôsteres</string>
     <string name="content_vod_more_in">Mais em <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Verificar TheIntroDB</string>
+    <string name="theintrodb_check_found">O TheIntroDB tem tempos de: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">O TheIntroDB conhece este título, mas ainda não tem tempos.</string>
+    <string name="theintrodb_check_unlisted">O TheIntroDB ainda não lista este título.</string>
+    <string name="theintrodb_check_no_tmdb">Este título não está associado ao TMDB, então o TheIntroDB não pode ser verificado. “Definir nome do TMDB” pode corrigir isso.</string>
+    <string name="theintrodb_check_tmdb_id">ID do TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Arquivos</string>
+    <string name="files_empty">Não há vídeos nem arquivos de áudio nesta pasta.</string>
+    <string name="files_folder_unavailable">Não foi possível abrir esta pasta.</string>
+    <string name="files_modified">Data de modificação</string>
+    <string name="files_sort_ascending">Crescente</string>
+    <string name="files_sort_descending">Decrescente</string>
+    <string name="files_delete_failed">Não foi possível excluir este arquivo.</string>
+    <string name="files_manage">Gerenciar pastas</string>
+    <string name="files_places_none">Nenhuma pasta adicionada ainda. Arquivos mostra o armazenamento deste dispositivo e o nível superior de cada servidor.</string>
+    <string name="files_add_folder">Adicionar pasta</string>
+    <string name="files_add_this_folder">Adicionar esta pasta</string>
+    <string name="files_folder_added">Adicionada</string>
+    <string name="files_add_jellyfin">Adicionar servidor Jellyfin</string>
+    <string name="files_no_subfolders">Nenhuma pasta aqui.</string>
+    <string name="files_select_all">Selecionar tudo</string>
+    <string name="files_select_none">Limpar seleção</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Adicionar <xliff:g id="count">%1$d</xliff:g> pasta</item>
+        <item quantity="many">Adicionar <xliff:g id="count">%1$d</xliff:g> pastas</item>
+        <item quantity="other">Adicionar <xliff:g id="count">%1$d</xliff:g> pastas</item>
+    </plurals>
 </resources>

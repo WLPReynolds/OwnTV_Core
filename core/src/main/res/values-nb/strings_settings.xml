@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Talltaster bytter kanal</string>
     <string name="settings_player_number_keys_tune_description">Skriv et kanalnummer i direktespilleren</string>
     <string name="settings_help_player_number_keys_tune">Skriv et kanalnummer på fjernkontrollen i direktespilleren i fullskjerm for å hoppe til den kanalen. Slå av for å holde talltastene frie til fjernkontrollsnarveiene dine. Å skrive et nummer krever også at Kanalnumre er på i innstillingene for Direkte-TV.</string>
+    <string name="settings_player_dpad_up_down">D-pad opp/ned</string>
+    <string name="settings_player_dpad_up_down_description">Hva Opp og Ned gjør i direktespilleren</string>
+    <string name="settings_help_player_dpad_up_down">I direktespilleren i fullskjerm bytter Opp og Ned kanal. Velg Kontroller og nylig sett for å vise kontrollene med Ned og åpne kanalene du nylig har sett med Opp, eller Av, slik at ingen av knappene gjør noe. CH+ og CH− bytter alltid kanal.</string>
+    <string name="settings_player_dpad_zap">Bytt kanal</string>
+    <string name="settings_player_dpad_controls_history">Kontroller og nylig sett</string>
     <string name="settings_player_ok_channel_list">Kanalliste</string>
     <string name="settings_player_ok_guide">Guide</string>
     <string name="settings_player_ok_programme_info">Programinfo</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Bla mot siste elementer</string>
     <string name="settings_remote_action_jump_first">Gå til første element</string>
     <string name="settings_remote_action_jump_last">Gå til siste element</string>
+    <string name="settings_remote_action_toggle_favorite">Legg til eller fjern favoritt</string>
+    <string name="settings_remote_action_record_or_download">Ta opp eller last ned</string>
     <string name="settings_large_skips_warning">Store hopp går forbi korte lister og kan oppleves rykkete på enklere TV-er.</string>
     <string name="settings_weather">Vær</string>
     <string name="settings_show_weather">Vis været</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Minutt</string>
     <string name="settings_allowance_hour">Time</string>
     <string name="settings_allowance_day">Dag</string>
+    <string name="settings_allowance_unlimited">Ingen daglig grense</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> igjen</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> igjen</item>
@@ -1175,6 +1183,16 @@
     <string name="settings_data_saver">Datasparing</string>
     <string name="settings_data_saver_description">Ikke strøm over mobildata</string>
     <string name="settings_gesture_sensitivity">Følsomhet for bevegelser</string>
+    <string name="settings_swipe_sideways_live">Sveip til venstre eller høyre i Direkte-TV</string>
+    <string name="settings_swipe_sideways_live_description">Spol i arkivet, eller bytt til forrige eller neste kanal</string>
+    <string name="settings_swipe_sideways_seek">Spol tilbake og fram</string>
+    <string name="settings_swipe_sideways_channel">Forrige eller neste kanal</string>
+    <string name="settings_swipe_down">Sveip ned</string>
+    <string name="settings_swipe_down_description">Forminsk avspilleren, eller åpne kanallisten i Direkte-TV</string>
+    <string name="settings_swipe_down_mini_player">Miniavspiller</string>
+    <string name="settings_swipe_down_channels">Kanalliste</string>
+    <string name="settings_swipe_levels">Lysstyrke og lydstyrke med sveip</string>
+    <string name="settings_swipe_levels_description">Sveip langs venstre kant for lysstyrke og høyre kant for lydstyrke</string>
     <string name="settings_downloads_wifi_only">Last ned bare over Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Vent på Wi-Fi i stedet for å bruke mobildata</string>
     <string name="settings_mini_player_style_description">Hvordan avspillingen følger deg mens du ser deg rundt</string>
@@ -1532,7 +1550,7 @@
     <string name="settings_line_measured_stats">Direkte fps, bithastighet og tapte bilder</string>
     <string name="settings_line_logging">Et fullt spor for feilrapporter</string>
     <string name="settings_help_profiles">Hver seer har egne favoritter, seerhistorikk, gjenopptakspunkter og rader på Hjem. Barnemodus viser bare kategoriene du tillater; en PIN-kode hindrer andre i å åpne profilen.</string>
-    <string name="settings_help_playlists">Legg til en spilleliste fra en lenke, en Xtream-pålogging, en Stalker-portal eller en fil, synkroniser den på nytt eller fjern den.</string>
+    <string name="settings_help_playlists">Legg til en spilleliste fra en lenke, en Xtream-pålogging, en Stalker-portal, en Jellyfin-server eller en fil, synkroniser den på nytt eller fjern den.</string>
     <string name="settings_help_epg_sources">Legg til en XMLTV-guidekilde via lenken, oppdater den eller fjern den. Kildene fyller TV-guiden og programlinjene i direkte-TV.</string>
     <string name="settings_help_guide_days">Hvor mange dager med programmer guiden lagrer framover. Færre dager gir raskere oppdatering og mindre database.</string>
     <string name="settings_help_catchup_timezone">Catch-up spiller programmer fra leverandørens arkiv. Automatisk bruker tidssonen leverandøren oppgir, eller TV-ens egen klokke hvis den ikke oppgir noen; velg en fast UTC-forskyvning hvis catch-up fortsatt starter på feil tidspunkt. Her velger du også hvilken spiller catch-up bruker.</string>
@@ -1643,9 +1661,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Fyll ut skjemaet i en nettleser på en annen enhet</string>
     <string name="settings_add_type_here">Skriv her</string>
-    <string name="settings_line_add_type_here">Xtream, M3U eller Stalker med fjernkontrollen</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker eller Jellyfin med fjernkontrollen</string>
     <string name="settings_help_add_from_phone">Åpne adressen eller skann koden i en nettleser på en hvilken som helst enhet på samme Wi-Fi – telefon, datamaskin eller en annen TV – fyll ut spillelisten der og send den hit. Mye raskere enn å skrive en URL med fjernkontrollen.</string>
-    <string name="settings_help_add_type_here">Skriv en Xtream-pålogging, en M3U-adresse eller en Stalker-portal med fjernkontrollen, og start importen fra panelet.</string>
     <string name="settings_remote_waiting">Venter på den andre enheten</string>
     <string name="settings_remote_nothing_yet">Ingenting mottatt ennå</string>
     <string name="settings_remote_new_pin">Ny PIN-kode</string>
@@ -1657,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Åpner denne spillelisten i en nettleser på en telefon, et nettbrett eller en datamaskin på samme wifi. Passord, MAC-adresser og adresser til M3U-spillelister vises aldri der: la dem stå tomme for å beholde dem. Det du sender, fyller denne skjermen, og ingenting endres før du trykker på Lagre.</string>
     <string name="settings_key_stop_back">Stopp og gå tilbake</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream, M3U eller Stalker-portal</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portal eller Jellyfin</string>
     <string name="settings_choose_local_file">Velg en lokal fil…</string>
     <string name="settings_line_local_file">.m3u eller .m3u8 på denne TV-en</string>
     <string name="settings_form_optional">Valgfritt</string>
@@ -1728,7 +1745,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Tidssone</string>
     <string name="settings_help_add_from_phone_mobile">Åpne adressen eller skann koden i en nettleser på en hvilken som helst enhet på samme Wi-Fi – datamaskin, nettbrett eller TV – fyll ut spillelisten der, og send den hit. Mye raskere enn å skrive en URL på en telefon.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U eller Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker eller Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u eller .m3u8 på denne telefonen</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kilde</item>
@@ -1742,7 +1759,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Hold på en rad: Gi nytt navn · Flytt · Skjul · eller start et utvalg for å endre mange samtidig.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Tast et nummer for å bytte kanal</string>
-    <string name="settings_line_playlists_mobile">Legg til, synkroniser på nytt eller fjern M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Legg til, synkroniser på nytt eller fjern M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Farger knapper, markeringer og linjer overalt</string>
     <string name="settings_line_glass_bg_mobile">Frostede linjer og paneler, bakgrunnsbilde</string>
     <string name="settings_line_popup_size_mobile">Skaler paneler og menyer uten å endre teksten</string>
@@ -1774,4 +1791,34 @@
         <item quantity="one">catch-up på <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">catch-up på <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Hopp over intro og rulletekst</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Sammendrag</string>
+    <string name="settings_skip_credits">Rulletekst</string>
+    <string name="settings_skip_preview">Forhåndsvisning</string>
+    <string name="settings_line_skip_part">Av, en knapp eller hopp over automatisk</string>
+    <string name="settings_skip_part_description">Hva som skjer når denne delen spilles. Tidene kommer fra TheIntroDB, delt av seere, for filmer og episoder som er koblet med film- og seriedetaljer.</string>
+    <string name="settings_skip_mode_button">Vis en knapp</string>
+    <string name="settings_skip_mode_auto">Hopp over automatisk</string>
+    <string name="settings_skip_button_show">Hopp over-knapp</string>
+    <string name="settings_line_skip_button_show">Hvor lenge knappen blir på skjermen</string>
+    <string name="settings_skip_button_start">Første 10 sekunder</string>
+    <string name="settings_skip_button_start_30">Første 30 sekunder</string>
+    <string name="settings_skip_button_whole">Hele delen</string>
+    <string name="settings_theintrodb_account">TheIntroDB-konto</string>
+    <string name="settings_line_theintrodb">Valgfri nøkkel for flere oppslag</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API-nøkkel</string>
+    <string name="settings_theintrodb_key_steps">Ikke nødvendig: tidene virker uten nøkkel. For å bruke din egen, logg inn på theintrodb.org, åpne «Docs» og kopier «Your API Key».</string>
+    <string name="settings_theintrodb_check">Sjekk nøkkel</string>
+    <string name="settings_theintrodb_connected">Tilkoblet · innsendinger: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Ingen nøkkel · gratiskvoten for dette nettverket</string>
+    <string name="settings_theintrodb_invalid">Nøkkelen ble ikke godtatt</string>
+    <string name="settings_theintrodb_unreachable">Kunne ikke nå TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-nøkkel mottatt</string>
+    <string name="settings_theintrodb_attribution">Tidene leveres av TheIntroDB og fellesskapet. Dette produktet er ikke godkjent av TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Hopp over intro, sammendrag og rulletekst</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB har ikke alle filmer og serier: tidene legges inn av seere. Mangler en, kan du legge den inn selv – logg inn på theintrodb.org og send inn tidene, så får alle hopp over-knappen.</string>
 </resources>

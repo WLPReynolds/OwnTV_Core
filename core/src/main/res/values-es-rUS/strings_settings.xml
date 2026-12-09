@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Los números cambian de canal</string>
     <string name="settings_player_number_keys_tune_description">Escribir un número de canal en el reproductor en vivo</string>
     <string name="settings_help_player_number_keys_tune">Escribe un número de canal con el control remoto en el reproductor en vivo a pantalla completa para ir a ese canal. Desactívalo para dejar los botones numéricos libres para tus atajos del control remoto. Escribir un número también requiere Números de canal activado en la configuración de TV en vivo.</string>
+    <string name="settings_player_dpad_up_down">Arriba/Abajo del control direccional</string>
+    <string name="settings_player_dpad_up_down_description">Qué hacen Arriba y Abajo en el reproductor en vivo</string>
+    <string name="settings_help_player_dpad_up_down">En el reproductor en vivo a pantalla completa, Arriba y Abajo cambian de canal. Elige Controles y vistos recientemente para mostrar los controles con Abajo y abrir los canales vistos recientemente con Arriba, o Desactivado para que ningún botón haga nada. CH+ y CH− siempre cambian de canal.</string>
+    <string name="settings_player_dpad_zap">Cambiar de canal</string>
+    <string name="settings_player_dpad_controls_history">Controles y vistos recientemente</string>
     <string name="settings_player_ok_channel_list">Lista de canales</string>
     <string name="settings_player_ok_guide">Guía</string>
     <string name="settings_player_ok_programme_info">Información del programa</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Página hacia los últimos</string>
     <string name="settings_remote_action_jump_first">Ir al primer elemento</string>
     <string name="settings_remote_action_jump_last">Ir al último elemento</string>
+    <string name="settings_remote_action_toggle_favorite">Agregar o quitar de Favoritos</string>
+    <string name="settings_remote_action_record_or_download">Grabar o descargar</string>
     <string name="settings_large_skips_warning">Los saltos grandes se pasan del final de las listas cortas y pueden sentirse bruscos en televisores de gama baja.</string>
     <string name="settings_weather">Clima</string>
     <string name="settings_show_weather">Mostrar el clima</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Minuto</string>
     <string name="settings_allowance_hour">Hora</string>
     <string name="settings_allowance_day">Día</string>
+    <string name="settings_allowance_unlimited">Sin límite diario</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> restantes</item>
         <item quantity="many"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> restantes</item>
@@ -1196,6 +1204,16 @@
     <string name="settings_data_saver">Ahorro de datos</string>
     <string name="settings_data_saver_description">No reproducir con datos celulares</string>
     <string name="settings_gesture_sensitivity">Sensibilidad de los gestos</string>
+    <string name="settings_swipe_sideways_live">Deslizar a izquierda o derecha en TV en vivo</string>
+    <string name="settings_swipe_sideways_live_description">Retroceder en TV en diferido o pasar al canal anterior o siguiente</string>
+    <string name="settings_swipe_sideways_seek">Retroceder y avanzar</string>
+    <string name="settings_swipe_sideways_channel">Canal anterior o siguiente</string>
+    <string name="settings_swipe_down">Deslizar hacia abajo</string>
+    <string name="settings_swipe_down_description">Reducir el reproductor o abrir la lista de canales en TV en vivo</string>
+    <string name="settings_swipe_down_mini_player">Minirreproductor</string>
+    <string name="settings_swipe_down_channels">Lista de canales</string>
+    <string name="settings_swipe_levels">Brillo y volumen al deslizar</string>
+    <string name="settings_swipe_levels_description">Desliza en el borde izquierdo para el brillo y en el derecho para el volumen</string>
     <string name="settings_downloads_wifi_only">Descargar solo con Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Esperar al Wi-Fi en vez de usar datos celulares</string>
     <string name="settings_mini_player_style_description">Cómo te sigue la reproducción mientras navegas</string>
@@ -1560,7 +1578,7 @@
     <string name="settings_line_measured_stats">FPS, tasa de bits y cuadros perdidos en vivo</string>
     <string name="settings_line_logging">Un registro completo para informes de errores</string>
     <string name="settings_help_profiles">Cada espectador tiene sus propios favoritos, historial, puntos de reanudación y filas de Inicio. El modo infantil muestra solo las categorías que permitas; un PIN impide que otros abran el perfil.</string>
-    <string name="settings_help_playlists">Agrega una lista desde un enlace, un inicio de sesión de Xtream, un portal Stalker o un archivo, vuelve a sincronizarla o elimínala.</string>
+    <string name="settings_help_playlists">Agrega una lista desde un enlace, un inicio de sesión de Xtream, un portal Stalker, un servidor Jellyfin o un archivo, vuelve a sincronizarla o elimínala.</string>
     <string name="settings_help_epg_sources">Agrega una fuente de guía XMLTV por su enlace, actualízala o elimínala. Las fuentes llenan la guía de TV y las líneas de programa de TV en vivo.</string>
     <string name="settings_help_guide_days">Cuántos días de programas guarda la guía por adelantado. Menos días hacen que la guía se actualice más rápido y que la base de datos ocupe menos.</string>
     <string name="settings_help_catchup_timezone">El catch-up reproduce programas del archivo de tu proveedor. Automático usa la zona horaria que indica tu proveedor o, si no indica ninguna, el reloj del propio televisor; elige un desfase UTC fijo si el catch-up sigue empezando a la hora equivocada. Aquí también eliges qué reproductor usa.</string>
@@ -1677,9 +1695,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Llena el formulario en el navegador de otro dispositivo</string>
     <string name="settings_add_type_here">Escribir aquí</string>
-    <string name="settings_line_add_type_here">Xtream, M3U o Stalker con el control</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker o Jellyfin con el control</string>
     <string name="settings_help_add_from_phone">Abre la dirección o escanea el código en el navegador de cualquier dispositivo en la misma Wi-Fi —un celular, una computadora u otra TV—, llena ahí tu lista y envíala aquí. Mucho más rápido que escribir una URL con el control.</string>
-    <string name="settings_help_add_type_here">Escribe un acceso Xtream, una dirección M3U o un portal Stalker con el control y empieza la importación desde el panel.</string>
     <string name="settings_remote_waiting">Esperando el otro dispositivo</string>
     <string name="settings_remote_nothing_yet">Todavía no se recibió nada</string>
     <string name="settings_remote_new_pin">Nuevo PIN</string>
@@ -1691,7 +1708,7 @@
     <string name="settings_help_edit_from_phone">Abre esta lista en un navegador de un teléfono, tableta o computadora en la misma red Wi-Fi. Las contraseñas, las direcciones MAC y las direcciones de listas M3U nunca se muestran allí: déjalas vacías para conservarlas. Lo que envíes completa esta pantalla, y nada cambia hasta que presiones Guardar.</string>
     <string name="settings_key_stop_back">Detener y volver</string>
     <string name="settings_source_type">Tipo</string>
-    <string name="settings_line_source_type">Xtream, M3U o portal Stalker</string>
+    <string name="settings_line_source_type">Xtream, M3U, portal Stalker o Jellyfin</string>
     <string name="settings_choose_local_file">Elegir un archivo local…</string>
     <string name="settings_line_local_file">.m3u o .m3u8 en esta TV</string>
     <string name="settings_form_optional">Opcional</string>
@@ -1764,7 +1781,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Zona horaria</string>
     <string name="settings_help_add_from_phone_mobile">Abre la dirección o escanea el código en el navegador de cualquier dispositivo en la misma Wi-Fi —una computadora, una tablet o una TV—, llena ahí tu lista y envíala aquí. Mucho más rápido que escribir una URL en el celular.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U o Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker o Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u o .m3u8 en este teléfono</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> fuente</item>
@@ -1780,7 +1797,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Mantén presionada una fila: Cambiar nombre · Mover · Ocultar · o empieza un rango para cambiar varias a la vez.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Escribe un número para cambiar de canal</string>
-    <string name="settings_line_playlists_mobile">Agregar, resincronizar o quitar M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Agregar, resincronizar o quitar M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Tiñe botones, resaltados y barras en toda la app</string>
     <string name="settings_line_glass_bg_mobile">Barras y paneles esmerilados, imagen de fondo</string>
     <string name="settings_line_popup_size_mobile">Escala paneles y menús sin cambiar su texto</string>
@@ -1814,4 +1831,34 @@
         <item quantity="many">catch-up en <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">catch-up en <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Omitir intro y créditos</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Resumen</string>
+    <string name="settings_skip_credits">Créditos finales</string>
+    <string name="settings_skip_preview">Avance</string>
+    <string name="settings_line_skip_part">Desactivado, un botón u omitir automáticamente</string>
+    <string name="settings_skip_part_description">Qué pasa cuando se reproduce esta parte. Los tiempos vienen de TheIntroDB, compartidos por espectadores, para películas y episodios asociados con los detalles de películas y series.</string>
+    <string name="settings_skip_mode_button">Mostrar un botón</string>
+    <string name="settings_skip_mode_auto">Omitir automáticamente</string>
+    <string name="settings_skip_button_show">Botón Omitir</string>
+    <string name="settings_line_skip_button_show">Cuánto tiempo se ve el botón</string>
+    <string name="settings_skip_button_start">Primeros 10 segundos</string>
+    <string name="settings_skip_button_start_30">Primeros 30 segundos</string>
+    <string name="settings_skip_button_whole">Toda la parte</string>
+    <string name="settings_theintrodb_account">Cuenta de TheIntroDB</string>
+    <string name="settings_line_theintrodb">Clave opcional para más consultas</string>
+    <string name="settings_theintrodb_api_key">Clave API de TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">No es necesaria: los tiempos funcionan sin clave. Para usar la tuya, inicia sesión en theintrodb.org, abre “Docs” y copia “Your API Key”.</string>
+    <string name="settings_theintrodb_check">Verificar clave</string>
+    <string name="settings_theintrodb_connected">Conectado · aportes: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Sin clave · la cuota gratuita de esta red</string>
+    <string name="settings_theintrodb_invalid">Clave no aceptada</string>
+    <string name="settings_theintrodb_unreachable">No se pudo conectar con TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">Clave de TheIntroDB recibida</string>
+    <string name="settings_theintrodb_attribution">Los tiempos para omitir los proporcionan TheIntroDB y su comunidad. Este producto no está respaldado por TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadatos</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Omitir intro, resumen y créditos</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB no tiene todas las películas y series: los tiempos los agregan los espectadores. Si falta alguno, puedes agregarlo tú: inicia sesión en theintrodb.org y envía los tiempos, y todos tendrán el botón Omitir.</string>
 </resources>

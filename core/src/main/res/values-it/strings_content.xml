@@ -52,6 +52,8 @@
     <string name="content_media_press_back">Premi Indietro per chiudere</string>
     <string name="content_add_favourite">Aggiungi ai preferiti</string>
     <string name="content_remove_favourite">Rimuovi dai preferiti</string>
+    <string name="content_favourite_added_named">Aggiunto ai preferiti: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Rimosso dai preferiti: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Segna come visto</string>
     <string name="content_mark_unwatched">Segna come non visto</string>
     <string name="content_move">Sposta</string>
@@ -128,6 +130,7 @@
     <string name="content_no_epg">EPG non disponibile</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Visione in differita</string>
+    <string name="content_channel_archive">Archivio</string>
     <string name="content_play_external_short">Riproduci in un player esterno</string>
     <string name="content_rename">Rinomina</string>
     <string name="content_rename_channel">Rinomina canale</string>
@@ -225,7 +228,7 @@
     <string name="content_epg_filter_hides_all">Il filtro attuale nasconde tutti i canali. Cambia l’ordinamento per vedere la guida.</string>
     <string name="content_epg_add_playlist">Aggiungi una playlist per visualizzare la guida.</string>
     <string name="content_epg_no_channels_query">Nessun canale della guida trovato per “<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">I dati della guida sono memorizzati, ma gli ID dei relativi canali non corrispondono agli ID EPG dei tuoi canali — questo flusso EPG potrebbe appartenere all\'offerta di canali di un altro fornitore.</string>
+    <string name="content_epg_mismatched_ids">I dati della guida sono memorizzati, ma gli ID dei relativi canali non corrispondono agli ID EPG dei tuoi canali. Usa “Associa automaticamente EPG”, poi associa ogni canale ancora senza guida con “Associa EPG” nel suo menu.</string>
     <string name="content_epg_catchup_unavailable">La visione in differita non è disponibile per questo canale.</string>
     <string name="content_epg_matched_no_programmes">Associazione effettuata — ma questo canale della guida non ha ancora programmi correnti nel flusso EPG.</string>
     <string name="content_epg_add_playlist_first">Aggiungi prima una playlist.</string>
@@ -393,4 +396,31 @@
     <string name="content_season_specials">Speciali</string>
     <string name="content_poster_size">Dimensione locandine</string>
     <string name="content_vod_more_in">Altro in <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Controlla TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB ha i tempi per: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB conosce questo titolo ma non ha ancora tempi.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB non elenca ancora questo titolo.</string>
+    <string name="theintrodb_check_no_tmdb">Questo titolo non è associato a TMDB, quindi TheIntroDB non può essere controllato. “Imposta nome TMDB” può correggerlo.</string>
+    <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">File</string>
+    <string name="files_empty">Questa cartella non contiene video o file audio.</string>
+    <string name="files_folder_unavailable">Impossibile aprire questa cartella.</string>
+    <string name="files_modified">Data di modifica</string>
+    <string name="files_sort_ascending">Crescente</string>
+    <string name="files_sort_descending">Decrescente</string>
+    <string name="files_delete_failed">Impossibile eliminare questo file.</string>
+    <string name="files_manage">Gestisci cartelle</string>
+    <string name="files_places_none">Nessuna cartella aggiunta. File mostra la memoria di questo dispositivo e il livello principale di ogni server.</string>
+    <string name="files_add_folder">Aggiungi cartella</string>
+    <string name="files_add_this_folder">Aggiungi questa cartella</string>
+    <string name="files_folder_added">Aggiunta</string>
+    <string name="files_add_jellyfin">Aggiungi server Jellyfin</string>
+    <string name="files_no_subfolders">Nessuna cartella qui.</string>
+    <string name="files_select_all">Seleziona tutto</string>
+    <string name="files_select_none">Cancella selezione</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Aggiungi <xliff:g id="count">%1$d</xliff:g> cartella</item>
+        <item quantity="many">Aggiungi <xliff:g id="count">%1$d</xliff:g> cartelle</item>
+        <item quantity="other">Aggiungi <xliff:g id="count">%1$d</xliff:g> cartelle</item>
+    </plurals>
 </resources>

@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">숫자 키로 채널 변경</string>
     <string name="settings_player_number_keys_tune_description">실시간 플레이어에서 채널 번호 입력</string>
     <string name="settings_help_player_number_keys_tune">전체 화면 실시간 플레이어에서 리모컨으로 채널 번호를 입력하면 그 채널로 이동합니다. 끄면 숫자 버튼을 리모컨 바로가기용으로 남겨 둡니다. 번호를 입력하려면 실시간 TV 설정의 채널 번호도 켜져 있어야 합니다.</string>
+    <string name="settings_player_dpad_up_down">방향키 위/아래</string>
+    <string name="settings_player_dpad_up_down_description">라이브 플레이어에서 위와 아래의 동작</string>
+    <string name="settings_help_player_dpad_up_down">전체 화면 라이브 플레이어에서 위와 아래는 채널을 바꿉니다. 컨트롤 및 최근 시청을 선택하면 아래로 컨트롤을 표시하고 위로 최근 시청한 채널을 엽니다. 꺼짐을 선택하면 두 버튼 모두 아무 동작도 하지 않습니다. CH+와 CH−는 항상 채널을 바꿉니다.</string>
+    <string name="settings_player_dpad_zap">채널 변경</string>
+    <string name="settings_player_dpad_controls_history">컨트롤 및 최근 시청</string>
     <string name="settings_player_ok_channel_list">채널 목록</string>
     <string name="settings_player_ok_guide">편성표</string>
     <string name="settings_player_ok_programme_info">프로그램 정보</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">마지막 항목 방향으로 페이지</string>
     <string name="settings_remote_action_jump_first">첫 항목으로 이동</string>
     <string name="settings_remote_action_jump_last">마지막 항목으로 이동</string>
+    <string name="settings_remote_action_toggle_favorite">즐겨찾기 추가/삭제</string>
+    <string name="settings_remote_action_record_or_download">녹화 또는 다운로드</string>
     <string name="settings_large_skips_warning">건너뛸 항목 수가 크면 짧은 목록을 지나칠 수 있고 사양이 낮은 TV에서는 움직임이 불안정하게 느껴질 수 있습니다.</string>
     <string name="settings_weather">날씨</string>
     <string name="settings_show_weather">날씨 표시</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">분</string>
     <string name="settings_allowance_hour">시간</string>
     <string name="settings_allowance_day">일</string>
+    <string name="settings_allowance_unlimited">일일 한도 없음</string>
     <plurals name="settings_allowance_value">
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> 남음</item>
     </plurals>
@@ -1154,6 +1162,16 @@
     <string name="settings_data_saver">데이터 절약</string>
     <string name="settings_data_saver_description">모바일 데이터로는 재생하지 않습니다</string>
     <string name="settings_gesture_sensitivity">제스처 민감도</string>
+    <string name="settings_swipe_sideways_live">실시간 TV에서 좌우로 스와이프</string>
+    <string name="settings_swipe_sideways_live_description">다시보기에서 되감거나 이전 또는 다음 채널로 전환합니다</string>
+    <string name="settings_swipe_sideways_seek">되감기 및 빨리 감기</string>
+    <string name="settings_swipe_sideways_channel">이전 또는 다음 채널</string>
+    <string name="settings_swipe_down">아래로 스와이프</string>
+    <string name="settings_swipe_down_description">플레이어를 축소하거나 실시간 TV에서 채널 목록을 엽니다</string>
+    <string name="settings_swipe_down_mini_player">미니 플레이어</string>
+    <string name="settings_swipe_down_channels">채널 목록</string>
+    <string name="settings_swipe_levels">밝기 및 볼륨 스와이프</string>
+    <string name="settings_swipe_levels_description">왼쪽 가장자리를 스와이프하면 밝기, 오른쪽 가장자리는 볼륨이 조절됩니다</string>
     <string name="settings_downloads_wifi_only">Wi-Fi에서만 다운로드</string>
     <string name="settings_downloads_wifi_only_description">모바일 데이터 대신 Wi-Fi를 기다립니다</string>
     <string name="settings_mini_player_style_description">목록을 둘러볼 때 재생이 따라오는 방식</string>
@@ -1504,7 +1522,7 @@
     <string name="settings_line_measured_stats">실시간 fps, 비트레이트, 드롭 프레임</string>
     <string name="settings_line_logging">버그 신고용 전체 기록</string>
     <string name="settings_help_profiles">시청자마다 즐겨찾기, 시청 기록, 이어 보기 위치, 홈 행을 따로 가집니다. 키즈 모드는 허용한 카테고리만 보여 주고, PIN을 설정하면 다른 사람이 프로필을 열 수 없습니다.</string>
-    <string name="settings_help_playlists">링크, Xtream 로그인, Stalker 포털 또는 파일로 재생목록을 추가하고, 다시 동기화하거나 삭제합니다.</string>
+    <string name="settings_help_playlists">링크, Xtream 로그인, Stalker 포털, Jellyfin 서버 또는 파일로 재생목록을 추가하고, 다시 동기화하거나 삭제합니다.</string>
     <string name="settings_help_epg_sources">링크로 XMLTV 가이드 피드를 추가하고 새로 고치거나 삭제합니다. 피드는 TV 가이드와 실시간 TV의 프로그램 줄을 채웁니다.</string>
     <string name="settings_help_guide_days">가이드가 앞으로 며칠분의 프로그램을 보관할지 정합니다. 일수가 적을수록 가이드 새로 고침이 빠르고 데이터베이스가 작아집니다.</string>
     <string name="settings_help_catchup_timezone">다시보기는 제공자의 아카이브에서 프로그램을 재생합니다. 자동은 제공자가 알려 주는 시간대를 사용하고, 알려 주지 않으면 TV 자체 시계를 따릅니다. 그래도 다시보기가 잘못된 시간에 시작되면 고정 UTC 오프셋을 선택하세요. 다시보기에 쓸 플레이어도 여기서 고릅니다.</string>
@@ -1609,9 +1627,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">다른 기기의 브라우저에서 양식 작성</string>
     <string name="settings_add_type_here">여기서 입력</string>
-    <string name="settings_line_add_type_here">리모컨으로 Xtream, M3U 또는 Stalker 입력</string>
+    <string name="settings_line_add_type_here">리모컨으로 Xtream, M3U, Stalker 또는 Jellyfin 입력</string>
     <string name="settings_help_add_from_phone">같은 Wi-Fi에 있는 아무 기기(휴대폰, 컴퓨터 또는 다른 TV)의 브라우저에서 주소를 열거나 코드를 스캔하고, 재생목록을 작성해 이곳으로 보내세요. 리모컨으로 URL을 입력하는 것보다 훨씬 빠릅니다.</string>
-    <string name="settings_help_add_type_here">리모컨으로 Xtream 로그인, M3U 주소 또는 Stalker 포털을 입력한 뒤 패널에서 가져오기를 시작하세요.</string>
     <string name="settings_remote_waiting">다른 기기를 기다리는 중</string>
     <string name="settings_remote_nothing_yet">아직 받은 것이 없습니다</string>
     <string name="settings_remote_new_pin">새 PIN</string>
@@ -1623,7 +1640,7 @@
     <string name="settings_help_edit_from_phone">같은 Wi-Fi에 있는 휴대전화, 태블릿 또는 컴퓨터의 브라우저에서 이 재생목록을 엽니다. 비밀번호, MAC 주소, M3U 재생목록 주소는 그곳에 표시되지 않습니다. 비워 두면 유지됩니다. 보낸 내용이 이 화면에 채워지며, 저장을 누르기 전에는 아무것도 바뀌지 않습니다.</string>
     <string name="settings_key_stop_back">중지하고 돌아가기</string>
     <string name="settings_source_type">유형</string>
-    <string name="settings_line_source_type">Xtream, M3U 또는 Stalker 포털</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker 포털 또는 Jellyfin</string>
     <string name="settings_choose_local_file">로컬 파일 선택…</string>
     <string name="settings_line_local_file">이 TV의 .m3u 또는 .m3u8</string>
     <string name="settings_form_optional">선택 사항</string>
@@ -1692,7 +1709,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">시간대</string>
     <string name="settings_help_add_from_phone_mobile">같은 Wi-Fi에 있는 아무 기기(컴퓨터, 태블릿 또는 TV)의 브라우저에서 주소를 열거나 코드를 스캔하고, 재생목록을 작성해 이곳으로 보내세요. 휴대폰으로 URL을 입력하는 것보다 훨씬 빠릅니다.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U 또는 Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker 또는 Jellyfin</string>
     <string name="setup_local_file_hint_mobile">이 휴대폰의 .m3u 또는 .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="other">소스 <xliff:g id="count">%1$d</xliff:g>개</item>
@@ -1704,7 +1721,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">행을 길게 누르기: 이름 변경 · 이동 · 숨기기 · 또는 범위를 시작해 여러 개를 한 번에 변경</string>
     <string name="settings_line_quick_channel_numbers_mobile">번호를 입력해 채널 전환</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker 추가, 다시 동기화 또는 삭제</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin 추가, 다시 동기화 또는 삭제</string>
     <string name="settings_line_accent_mobile">모든 곳의 버튼, 강조, 바에 색을 입힘</string>
     <string name="settings_line_glass_bg_mobile">반투명 바와 시트, 배경 사진</string>
     <string name="settings_line_popup_size_mobile">글자는 그대로 두고 시트와 메뉴 크기 조절</string>
@@ -1734,4 +1751,34 @@
     <plurals name="settings_epg_line_catchup">
         <item quantity="other"><xliff:g id="count">%1$s</xliff:g>개 채널 다시보기</item>
     </plurals>
+    <string name="settings_skip_group">인트로 및 크레딧 건너뛰기</string>
+    <string name="settings_skip_intro">인트로</string>
+    <string name="settings_skip_recap">요약</string>
+    <string name="settings_skip_credits">엔딩 크레딧</string>
+    <string name="settings_skip_preview">예고</string>
+    <string name="settings_line_skip_part">끄기, 버튼 또는 자동 건너뛰기</string>
+    <string name="settings_skip_part_description">이 부분이 재생될 때의 동작입니다. 시간은 시청자가 공유하는 TheIntroDB에서 가져오며, 영화 및 시리즈 정보로 매칭된 영화와 에피소드에 적용됩니다.</string>
+    <string name="settings_skip_mode_button">버튼 표시</string>
+    <string name="settings_skip_mode_auto">자동으로 건너뛰기</string>
+    <string name="settings_skip_button_show">건너뛰기 버튼</string>
+    <string name="settings_line_skip_button_show">버튼이 화면에 표시되는 시간</string>
+    <string name="settings_skip_button_start">처음 10초</string>
+    <string name="settings_skip_button_start_30">처음 30초</string>
+    <string name="settings_skip_button_whole">전체 구간</string>
+    <string name="settings_theintrodb_account">TheIntroDB 계정</string>
+    <string name="settings_line_theintrodb">더 많은 조회를 위한 선택 키</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API 키</string>
+    <string name="settings_theintrodb_key_steps">필요하지 않습니다. 키 없이도 작동합니다. 직접 키를 쓰려면 theintrodb.org에 로그인하고 “Docs”를 연 다음 “Your API Key”를 복사하세요.</string>
+    <string name="settings_theintrodb_check">키 확인</string>
+    <string name="settings_theintrodb_connected">연결됨 · 제출: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">키 없음 · 이 네트워크의 무료 한도</string>
+    <string name="settings_theintrodb_invalid">키가 거부되었습니다</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB에 연결할 수 없습니다</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB 키를 받았습니다</string>
+    <string name="settings_theintrodb_attribution">건너뛰기 시간은 TheIntroDB와 커뮤니티가 제공합니다. 이 제품은 TheIntroDB의 보증을 받지 않았습니다.</string>
+    <string name="settings_heading_metadata">메타데이터</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">인트로, 요약, 크레딧 건너뛰기</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB에 모든 영화와 시리즈가 있는 것은 아닙니다. 시간은 시청자가 추가합니다. 빠진 작품은 직접 추가할 수 있습니다. theintrodb.org에 로그인해 시간을 제출하면 모두가 건너뛰기 버튼을 쓸 수 있습니다.</string>
 </resources>

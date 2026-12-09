@@ -82,7 +82,8 @@ class LiveTuneControllerTimeshiftTest {
         override var mpvHasStream = false
         var exoWatch: CompletableDeferred<String?>? = null
 
-        override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) { exoUrl = url; log += "exo:$url" }
+        var exoRequest: LiveRequest? = null
+        override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) { exoUrl = url; exoRequest = request; log += "exo:$url" }
         override fun exoSetMuted(muted: Boolean) { log += if (muted) "exo-mute" else "exo-unmute" }
         override fun exoStop() { exoUrl = null }
         override fun exoReleaseUhdDecoder() {}
@@ -90,13 +91,13 @@ class LiveTuneControllerTimeshiftTest {
         override suspend fun watchExo(
             channelName: String,
             stillOurs: () -> Boolean,
-            handOver: suspend (String) -> Unit,
+            handOver: suspend (HandOver) -> Unit,
             onOpened: () -> Unit,
             postponeDeadline: (Long) -> Unit,
             log: (String) -> Unit,
         ) {
             val reason = CompletableDeferred<String?>().also { exoWatch = it }.await()
-            if (reason == null) onOpened() else if (stillOurs()) handOver(reason)
+            if (reason == null) onOpened() else if (stillOurs()) handOver(HandOver(reason))
         }
         override fun mpvPlay(url: String, request: LiveRequest) { mpvHasStream = true; log += "mpv:$url" }
         override fun mpvStop() { mpvHasStream = false }
@@ -105,6 +106,7 @@ class LiveTuneControllerTimeshiftTest {
         override suspend fun awaitMpvOutcome(timeoutMs: Long): MpvOutcome? = withTimeoutOrNull(timeoutMs) {
             CompletableDeferred<MpvOutcome>().await()
         }
+        override suspend fun awaitMpvFailure(): String = CompletableDeferred<String>().await()
         override fun setReconnectProvider(provider: ReconnectUrlProvider?) {}
     }
 
@@ -147,6 +149,8 @@ class LiveTuneControllerTimeshiftTest {
         val exo = engines.log.first { it.startsWith("exo:") }.removePrefix("exo:")
         assertTrue("ExoPlayer is given the copy, at the live edge: $exo", TimeshiftServer.isLocal(exo) && exo.contains("/live."))
         assertNotNull(c.localTimeshift.value)
+        // A zoom or volume chosen on the copy is the channel's, never its loopback address's.
+        assertEquals(channel(1).streamUrl, engines.exoRequest?.meta?.contentKey)
 
         // ExoPlayer fails: mpv is handed the same copy, never the provider.
         engines.exoWatch!!.complete("decoder error")
@@ -263,6 +267,34 @@ class LiveTuneControllerTimeshiftTest {
         awaitGiveUp(engines) { log -> log.contains("exo:${ch.streamUrl}") }
         assertTrue("previewed on its direct address: ${engines.log}", engines.log.contains("exo:${ch.streamUrl}"))
         assertNull(c.localTimeshift.value)
+    }
+
+    @Test
+    fun `a saved copy that never starts still leaves the channel a budget of its own to play directly`() = runBlocking {
+        // A provider that accepts the connection and never answers: the copy waits, then is refused.
+        val silent = ServerSocket(0)
+        val held = java.util.concurrent.CopyOnWriteArrayList<java.net.Socket>()
+        thread(isDaemon = true) { while (true) held += runCatching { silent.accept() }.getOrNull() ?: break }
+        try {
+            val engines = Engines()
+            val host = object : LiveTuneController.Host by Host() {
+                override suspend fun globalBudgetSecs() = 3
+                override fun nowMs(): Long = System.nanoTime() / 1_000_000
+            }
+            val c = LiveTuneController(scope, engines, host)
+            c.tune(ChannelEntity(id = 60, sourceId = 1, name = "ch60", streamUrl = "http://127.0.0.1:${silent.localPort}/live/60.ts"))
+            // The wait alone outlasts the 3 s budget. The channel is still tried directly, with the whole
+            // budget again, and given up when that runs out — not at once, and not never.
+            val abandoned = { log: List<String> -> log.any { it.endsWith("-abandon") } }
+            awaitGiveUp(engines) { log -> log.any { it.startsWith("exo:") } || abandoned(log) }
+            assertTrue("played directly: ${engines.log}", engines.log.any { it.startsWith("exo:") })
+            assertFalse("not given up at once: ${engines.log}", abandoned(engines.log.toList()))
+            repeat(80) { if (!abandoned(engines.log.toList())) delay(50) }
+            assertTrue("given up when its own budget ran out: ${engines.log}", abandoned(engines.log.toList()))
+        } finally {
+            held.forEach { runCatching { it.close() } }
+            silent.close()
+        }
     }
 
     private companion object {

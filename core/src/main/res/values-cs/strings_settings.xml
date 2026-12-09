@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Číslice přepínají kanály</string>
     <string name="settings_player_number_keys_tune_description">Zadat číslo kanálu v živém přehrávači</string>
     <string name="settings_help_player_number_keys_tune">Zadejte číslo kanálu na ovladači v živém přehrávači na celé obrazovce a přejdete na tento kanál. Vypněte, chcete-li číselná tlačítka nechat pro zkratky ovladače. Zadání čísla také vyžaduje zapnutá Čísla kanálů v nastavení Živého vysílání.</string>
+    <string name="settings_player_dpad_up_down">Nahoru/Dolů na ovladači</string>
+    <string name="settings_player_dpad_up_down_description">Co dělají Nahoru a Dolů v živém přehrávači</string>
+    <string name="settings_help_player_dpad_up_down">V živém přehrávači na celé obrazovce přepínají Nahoru a Dolů kanál. Zvolte Ovládání a nedávno sledované, aby Dolů zobrazilo ovládání a Nahoru otevřelo nedávno sledované kanály, nebo Vypnuto, aby obě tlačítka nedělala nic. CH+ a CH− kanál přepínají vždy.</string>
+    <string name="settings_player_dpad_zap">Přepnout kanál</string>
+    <string name="settings_player_dpad_controls_history">Ovládání a nedávno sledované</string>
     <string name="settings_player_ok_channel_list">Seznam kanálů</string>
     <string name="settings_player_ok_guide">Průvodce</string>
     <string name="settings_player_ok_programme_info">Informace o pořadu</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Stránka k posledním položkám</string>
     <string name="settings_remote_action_jump_first">Přejít na první položku</string>
     <string name="settings_remote_action_jump_last">Přejít na poslední položku</string>
+    <string name="settings_remote_action_toggle_favorite">Přidat do oblíbených nebo odebrat</string>
+    <string name="settings_remote_action_record_or_download">Nahrát nebo stáhnout</string>
     <string name="settings_large_skips_warning">Velké přeskoky mohou přeskočit krátké seznamy a na méně výkonných televizorech působit trhaně.</string>
     <string name="settings_weather">Počasí</string>
     <string name="settings_show_weather">Zobrazovat počasí</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Minuta</string>
     <string name="settings_allowance_hour">Hodina</string>
     <string name="settings_allowance_day">Den</string>
+    <string name="settings_allowance_unlimited">Bez denního limitu</string>
     <plurals name="settings_allowance_value">
         <item quantity="one">zbývá <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
         <item quantity="few">zbývá <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
@@ -1217,6 +1225,16 @@
     <string name="settings_data_saver">Spořič dat</string>
     <string name="settings_data_saver_description">Nepřehrávat přes mobilní data</string>
     <string name="settings_gesture_sensitivity">Citlivost gest</string>
+    <string name="settings_swipe_sideways_live">Přejetí doleva nebo doprava v živém vysílání</string>
+    <string name="settings_swipe_sideways_live_description">Přetáčení v TV archivu, nebo přepnutí na předchozí či další kanál</string>
+    <string name="settings_swipe_sideways_seek">Přetáčení zpět a vpřed</string>
+    <string name="settings_swipe_sideways_channel">Předchozí nebo další kanál</string>
+    <string name="settings_swipe_down">Přejetí dolů</string>
+    <string name="settings_swipe_down_description">Zmenšit přehrávač, nebo v živém vysílání otevřít seznam kanálů</string>
+    <string name="settings_swipe_down_mini_player">Minipřehrávač</string>
+    <string name="settings_swipe_down_channels">Seznam kanálů</string>
+    <string name="settings_swipe_levels">Jas a hlasitost přejetím</string>
+    <string name="settings_swipe_levels_description">Přejeďte u levého okraje pro jas a u pravého pro hlasitost</string>
     <string name="settings_downloads_wifi_only">Stahovat jen přes Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Počkat na Wi-Fi místo použití mobilních dat</string>
     <string name="settings_mini_player_style_description">Jak vás přehrávání provází při prohlížení</string>
@@ -1588,7 +1606,7 @@
     <string name="settings_line_measured_stats">Aktuální fps, datový tok a zahozené snímky</string>
     <string name="settings_line_logging">Úplný záznam pro hlášení chyb</string>
     <string name="settings_help_profiles">Každý divák má vlastní oblíbené, historii sledování, místa pro pokračování a řádky na Domů. Dětský režim zobrazí jen povolené kategorie; PIN zabrání ostatním profil otevřít.</string>
-    <string name="settings_help_playlists">Přidejte playlist z odkazu, přihlášení Xtream, portálu Stalker nebo souboru, znovu ho synchronizujte nebo ho odeberte.</string>
+    <string name="settings_help_playlists">Přidejte playlist z odkazu, přihlášení Xtream, portálu Stalker, serveru Jellyfin nebo souboru, znovu ho synchronizujte nebo ho odeberte.</string>
     <string name="settings_help_epg_sources">Přidejte zdroj průvodce XMLTV podle odkazu, obnovte ho nebo ho odeberte. Zdroje plní TV průvodce a řádky pořadů v živé TV.</string>
     <string name="settings_help_guide_days">Kolik dní pořadů dopředu průvodce uchovává. Méně dní znamená rychlejší obnovu průvodce a menší databázi.</string>
     <string name="settings_help_catchup_timezone">Zpětné sledování přehrává pořady z archivu poskytovatele. Automaticky použije časové pásmo, které poskytovatel hlásí, a když žádné nehlásí, hodiny televize; pokud záznam přesto začíná ve špatný čas, zvolte pevný posun UTC. Zde také vyberete přehrávač pro zpětné sledování.</string>
@@ -1711,9 +1729,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Vyplňte formulář v prohlížeči na jiném zařízení</string>
     <string name="settings_add_type_here">Zadat zde</string>
-    <string name="settings_line_add_type_here">Xtream, M3U nebo Stalker ovladačem</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker nebo Jellyfin ovladačem</string>
     <string name="settings_help_add_from_phone">Otevřete adresu nebo naskenujte kód v prohlížeči libovolného zařízení ve stejné Wi-Fi — telefonu, počítače nebo jiné televize —, vyplňte tam svůj playlist a odešlete ho sem. Mnohem rychlejší než psát adresu ovladačem.</string>
-    <string name="settings_help_add_type_here">Zadejte ovladačem přihlášení Xtream, adresu M3U nebo portál Stalker a spusťte import z panelu.</string>
     <string name="settings_remote_waiting">Čekám na druhé zařízení</string>
     <string name="settings_remote_nothing_yet">Zatím nic nepřišlo</string>
     <string name="settings_remote_new_pin">Nový PIN</string>
@@ -1725,7 +1742,7 @@
     <string name="settings_help_edit_from_phone">Otevře tento playlist v prohlížeči na telefonu, tabletu nebo počítači ve stejné síti Wi-Fi. Hesla, adresy MAC a adresy playlistů M3U se tam nikdy nezobrazují: nechte je prázdné, aby zůstaly. Co odešlete, vyplní tuto obrazovku, a nic se nezmění, dokud nestisknete Uložit.</string>
     <string name="settings_key_stop_back">Zastavit a zpět</string>
     <string name="settings_source_type">Typ</string>
-    <string name="settings_line_source_type">Xtream, M3U nebo portál Stalker</string>
+    <string name="settings_line_source_type">Xtream, M3U, portál Stalker nebo Jellyfin</string>
     <string name="settings_choose_local_file">Vybrat místní soubor…</string>
     <string name="settings_line_local_file">.m3u nebo .m3u8 v této televizi</string>
     <string name="settings_form_optional">Volitelné</string>
@@ -1800,7 +1817,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Časové pásmo</string>
     <string name="settings_help_add_from_phone_mobile">Otevřete adresu nebo naskenujte kód v prohlížeči libovolného zařízení ve stejné Wi-Fi — počítače, tabletu nebo televize —, vyplňte tam svůj playlist a odešlete ho sem. Mnohem rychlejší než psát adresu URL na telefonu.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U nebo Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker nebo Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u nebo .m3u8 v tomto telefonu</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> zdroj</item>
@@ -1818,7 +1835,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Podržte řádek: Přejmenovat · Přesunout · Skrýt · nebo začněte rozsah a změňte jich víc najednou.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Zadejte číslo pro přepnutí kanálu</string>
-    <string name="settings_line_playlists_mobile">Přidat, znovu synchronizovat nebo odebrat M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Přidat, znovu synchronizovat nebo odebrat M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Obarví tlačítka, zvýraznění a lišty všude</string>
     <string name="settings_line_glass_bg_mobile">Matné lišty a panely, obrázek pozadí</string>
     <string name="settings_line_popup_size_mobile">Změní velikost panelů a nabídek bez změny textu</string>
@@ -1854,4 +1871,34 @@
         <item quantity="many">catch-up na <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">catch-up na <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Přeskakování úvodu a titulků</string>
+    <string name="settings_skip_intro">Úvod</string>
+    <string name="settings_skip_recap">Shrnutí</string>
+    <string name="settings_skip_credits">Závěrečné titulky</string>
+    <string name="settings_skip_preview">Upoutávka</string>
+    <string name="settings_line_skip_part">Vypnuto, tlačítko nebo automatické přeskočení</string>
+    <string name="settings_skip_part_description">Co se stane, když se tato část přehrává. Časy pocházejí z TheIntroDB, sdílené diváky, pro filmy a epizody spárované s podrobnostmi o filmech a seriálech.</string>
+    <string name="settings_skip_mode_button">Zobrazit tlačítko</string>
+    <string name="settings_skip_mode_auto">Přeskočit automaticky</string>
+    <string name="settings_skip_button_show">Tlačítko přeskočení</string>
+    <string name="settings_line_skip_button_show">Jak dlouho zůstane tlačítko na obrazovce</string>
+    <string name="settings_skip_button_start">Prvních 10 sekund</string>
+    <string name="settings_skip_button_start_30">Prvních 30 sekund</string>
+    <string name="settings_skip_button_whole">Celá část</string>
+    <string name="settings_theintrodb_account">Účet TheIntroDB</string>
+    <string name="settings_line_theintrodb">Volitelný klíč pro více dotazů</string>
+    <string name="settings_theintrodb_api_key">API klíč TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">Není potřeba: časy fungují bez klíče. Pro vlastní klíč se přihlaste na theintrodb.org, otevřete „Docs“ a zkopírujte „Your API Key“.</string>
+    <string name="settings_theintrodb_check">Ověřit klíč</string>
+    <string name="settings_theintrodb_connected">Připojeno · příspěvky: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Bez klíče · bezplatný limit této sítě</string>
+    <string name="settings_theintrodb_invalid">Klíč nebyl přijat</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB není dostupná</string>
+    <string name="settings_theintrodb_key_received">Klíč TheIntroDB přijat</string>
+    <string name="settings_theintrodb_attribution">Časy přeskakování poskytuje TheIntroDB a jeho komunita. Tento produkt není schválen TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Přeskakování úvodu, shrnutí a titulků</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB nemá všechny filmy a seriály: časy přidávají diváci. Pokud nějaký chybí, můžete ho přidat sami – přihlaste se na theintrodb.org a odešlete časy, a všichni dostanou tlačítko přeskočení.</string>
 </resources>

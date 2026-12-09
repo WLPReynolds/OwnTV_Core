@@ -29,7 +29,7 @@
     <string name="setup_get_started">Rozpocznij</string>
     <string name="setup_display_size_title">Ustaw wygodny rozmiar</string>
     <string name="setup_before_you_start">Zanim zaczniesz</string>
-    <string name="setup_disclaimer">OwnTV jest wyłącznie odtwarzaczem multimedialnym. Nie zawiera żadnych kanałów, list odtwarzania ani treści. Odpowiadasz za dodawanie własnych, legalnie dostępnych źródeł Xtream, M3U lub Stalker.</string>
+    <string name="setup_disclaimer">OwnTV jest wyłącznie odtwarzaczem multimedialnym. Nie zawiera żadnych kanałów, list odtwarzania ani treści. Odpowiadasz za dodawanie własnych, legalnie dostępnych źródeł Xtream, M3U, Stalker lub Jellyfin.</string>
     <string name="setup_i_understand">Rozumiem</string>
     <string name="setup_set_up_owntv">Skonfiguruj OwnTV</string>
     <string name="setup_setup_choice_description">Zacznij od nowa albo przywróć dane profili, listy odtwarzania i ulubione z pliku kopii zapasowej lub z innego urządzenia.</string>
@@ -100,7 +100,7 @@
     <string name="setup_edit_source">Edytuj źródło</string>
     <string name="setup_edit_from_phone">Edytuj z innego urządzenia</string>
     <string name="setup_edit_source_description">Zaktualizuj dane tego źródła albo zmień ustawienie automatycznego odświeżania.</string>
-    <string name="setup_byo_source_description">OwnTV jest odtwarzaczem — dodaj własne źródło Xtream, M3U lub Stalker.</string>
+    <string name="setup_byo_source_description">OwnTV jest odtwarzaczem — dodaj własne źródło Xtream, M3U, Stalker lub Jellyfin.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -230,9 +230,11 @@
     <string name="setup_prefer_hls_live_tv">Preferuj HLS dla telewizji na żywo</string>
     <string name="setup_hide_new_categories">Domyślnie ukrywaj nowe kategorie</string>
     <string name="setup_hide_new_categories_description">Ustawienie dla całego profilu: kategorie pojawiające się podczas przyszłych synchronizacji będą początkowo ukryte. Możesz je w każdej chwili wyświetlić w sekcji Personalizacja.</string>
-    <string name="setup_prefer_hls_description">Przedkładaj HLS (.m3u8) nad MPEG-TS w telewizji na żywo. Jeśli HLS zawiedzie, nastąpi powrót do MPEG-TS. Catch-up zawsze korzysta z MPEG-TS.</string>
-    <string name="setup_prefer_hls_description_supported">Przedkładaj HLS (.m3u8) nad MPEG-TS w telewizji na żywo. Jeśli HLS zawiedzie, nastąpi powrót do MPEG-TS. Catch-up zawsze korzysta z MPEG-TS. Twój dostawca deklaruje obsługę HLS.</string>
-    <string name="setup_prefer_hls_description_unsupported">Przedkładaj HLS (.m3u8) nad MPEG-TS w telewizji na żywo. Jeśli HLS zawiedzie, nastąpi powrót do MPEG-TS. Catch-up zawsze korzysta z MPEG-TS. Twój dostawca nie deklaruje obsługi HLS — możesz mimo to spróbować.</string>
+    <string name="setup_prefer_hls_description">Przedkładaj HLS (.m3u8) nad MPEG-TS w telewizji na żywo. Jeśli HLS zawiedzie, nastąpi powrót do MPEG-TS.</string>
+    <string name="setup_prefer_hls_description_supported">Przedkładaj HLS (.m3u8) nad MPEG-TS w telewizji na żywo. Jeśli HLS zawiedzie, nastąpi powrót do MPEG-TS. Twój dostawca deklaruje obsługę HLS.</string>
+    <string name="setup_prefer_hls_description_unsupported">Przedkładaj HLS (.m3u8) nad MPEG-TS w telewizji na żywo. Jeśli HLS zawiedzie, nastąpi powrót do MPEG-TS. Twój dostawca nie deklaruje obsługi HLS — możesz mimo to spróbować.</string>
+    <string name="setup_prefer_hls_catchup">Preferuj HLS dla catch-up</string>
+    <string name="setup_prefer_hls_catchup_description">Pobieraj programy catch-up jako HLS (.m3u8) zamiast MPEG-TS. Jeśli HLS zawiedzie, nastąpi powrót do MPEG-TS. Tylko niektórzy dostawcy oferują catch-up jako HLS.</string>
     <string name="setup_hls_test_support">Przetestuj obsługę HLS</string>
     <string name="setup_hls_testing">Testowanie HLS…</string>
     <string name="setup_hls_test_failed">Test nieudany: <xliff:g id="reason">%1$s</xliff:g></string>

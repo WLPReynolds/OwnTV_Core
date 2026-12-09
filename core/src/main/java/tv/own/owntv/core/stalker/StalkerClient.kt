@@ -12,6 +12,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import tv.own.owntv.core.content.EpisodeStills
 import java.io.FilterInputStream
 import java.io.IOException
 import java.io.File
@@ -126,8 +127,11 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
      */
     data class VodSeason(val id: String, val number: Int?, val name: String?)
 
-    /** An episode row of a [VodSeason]: `series_number` is its number, `series_name` its own title. */
-    data class VodEpisode(val id: String, val number: Int?, val title: String?)
+    /**
+     * An episode row of a [VodSeason]: `series_number` is its number, `series_name` its own title,
+     * `screenshot_uri` its picture.
+     */
+    data class VodEpisode(val id: String, val number: Int?, val title: String?, val imageUrl: String? = null)
 
     /** Where a [VodEpisode]'s file is listed: the parts of a [vodEpisodeRef]. */
     data class VodEpisodeRef(val movieId: String, val seasonId: String, val episodeId: String)
@@ -498,22 +502,34 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
         return request(url, mac, token, userAgent) { reader ->
             readScalarPage(reader) { f ->
                 val id = f["id"]?.takeIf { it.isNotBlank() } ?: return@readScalarPage null
-                VodEpisode(id, f["series_number"]?.trim()?.toIntOrNull(), f["series_name"]?.takeIf { it.isNotBlank() })
+                VodEpisode(
+                    id, f["series_number"]?.trim()?.toIntOrNull(), f["series_name"]?.takeIf { it.isNotBlank() },
+                    EpisodeStills.urlOrNull(absoluteArt(f["screenshot_uri"], apiBase)),
+                )
             }
         }
     }
 
     /**
-     * `…&movie_id=<show>&season_id=<season>&episode_id=<episode>` → the episode's files. Returns the
-     * first file's cmd (`/media/file_<id>.mpg`), which [createLink] turns into a URL like a film's.
+     * `…&movie_id=<show>&season_id=<season>&episode_id=<episode>` → the episode's files. Gives the
+     * first file's cmd (`/media/file_<id>.mpg`, see [vodFileCmd]), which [createLink] turns into a
+     * URL like a film's.
      */
     open suspend fun getVodEpisodeFileCmd(
         apiBase: String, mac: String, token: String, userAgent: String?, movieId: String, seasonId: String, episodeId: String,
-    ): String? {
+    ): VodFileLookup {
         val url = "$apiBase?type=vod&action=get_ordered_list&movie_id=${enc(movieId)}&season_id=${enc(seasonId)}&episode_id=${enc(episodeId)}&p=1&JsHttpRequest=1-xml"
-        val files = request(url, mac, token, userAgent) { reader -> readScalarPage(reader) { f -> f["cmd"]?.takeIf { it.isNotBlank() } } }
-        return files.items.firstOrNull()
+        val rows = request(url, mac, token, userAgent) { reader -> readScalarPage(reader) { it } }.items
+        val cmd = rows.firstNotNullOfOrNull { vodFileCmd(it, movieId) }
+        return VodFileLookup(cmd, listsOtherTitles = cmd == null && rows.isNotEmpty())
     }
+
+    /**
+     * What a file lookup found. [listsOtherTitles] means the portal answered with rows but none of
+     * them is a file of the title asked for: an Xtream-backed portal ignores `movie_id` and returns
+     * the newest titles of the whole catalogue, and linking the first of those plays another film.
+     */
+    data class VodFileLookup(val cmd: String?, val listsOtherTitles: Boolean = false)
 
     /** A `get_ordered_list` page whose rows only need their scalar fields; [row] drops a row by returning null. */
     private fun <T> readScalarPage(reader: JsonReader, row: (Map<String, String>) -> T?): Page<T> {
@@ -1238,6 +1254,32 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
          */
         fun vodEpisodeRef(movieId: String, seasonId: String, episodeId: String): String =
             "$VOD_EPISODE_SCHEME$movieId/$seasonId/$episodeId"
+
+        /**
+         * The cmd `create_link` takes for one row of the file list of the film or show [ownerId], or
+         * null when the row is not one of its files.
+         *
+         * A row is a file of [ownerId] when its `video_id` is [ownerId], it is flagged `is_file`, or
+         * its cmd already is a `/media/file_` path. A row whose `video_id` names another title is
+         * never one, and neither is a row with none of the three: an Xtream-backed portal ignores
+         * `movie_id` and lists catalogue titles, which carry a cmd and an id but no file marks.
+         *
+         * A file is linked as `/media/file_<id>.mpg`, the form a MAG box sends. Some portals put the
+         * storage URL itself in the file's `cmd` (`protocol=custom`, `tmp_link_type=flussonic`);
+         * `create_link` answers that URL with `error=nothing_to_play` and an empty cmd, while
+         * `/media/file_<id>.mpg` gets the signed link. A cmd that already is a `/media/` path is kept.
+         */
+        internal fun vodFileCmd(f: Map<String, String>, ownerId: String): String? {
+            val cmd = f["cmd"]?.takeIf { it.isNotBlank() }
+            val path = cmd?.let(::stripCmdPrefix)
+            val videoId = f["video_id"]?.trim()?.takeIf { it.isNotEmpty() }
+            if (videoId != null && videoId != ownerId.trim()) return null
+            val isFile = videoId != null || isFlagSet(f["is_file"]) || path?.startsWith("/media/file_") == true
+            if (!isFile) return null
+            if (path?.startsWith("/media/") == true) return cmd
+            val id = f["id"]?.trim()?.takeIf { it.isNotEmpty() } ?: return cmd
+            return "/media/file_$id.mpg"
+        }
 
         /** The parts of a [vodEpisodeRef], or null for any other stored URL. */
         fun parseVodEpisodeRef(stored: String): VodEpisodeRef? {

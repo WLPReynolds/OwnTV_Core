@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Navegação simplificada e segura</string>
     <string name="profiles_allow_downloads">Permitir downloads</string>
     <string name="profiles_allow_downloads_description">Desativado oculta todos os botões de download deste perfil</string>
+    <string name="profiles_save_history">Salvar histórico de exibição</string>
+    <string name="profiles_save_history_description">Desativado, o que este perfil assiste não aparece em Histórico nem em Continuar assistindo. Os pontos de retomada continuam salvos</string>
     <string name="profiles_remove_pin">Remover bloqueio por PIN</string>
     <string name="profiles_no_pin">Este perfil pode ser aberto sem PIN</string>
     <string name="profiles_change_pin">Alterar PIN (em branco = manter)</string>
@@ -229,6 +231,7 @@
     <string name="recording_scheduled_for">Vai gravar <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">Gravando <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">Gravação parada: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Gravando de uma categoria bloqueada</string>
     <string name="recording_clash_with">Conflita com <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Gravação</string>
@@ -356,6 +359,7 @@
     <string name="sports_tab_stats">Estatísticas</string>
     <string name="sports_tab_lineups">Escalações</string>
     <string name="sports_tab_table">Classificação</string>
+    <string name="sports_tab_standings">Classificação</string>
     <string name="sports_following">Seguindo</string>
     <string name="sports_follow">Seguir</string>
     <string name="sports_event_goal">Gol · <xliff:g id="player">%1$s</xliff:g></string>
@@ -422,6 +426,7 @@
     <string name="sports_playing_now">Tocando agora</string>
     <string name="sports_switch_channel">Trocar de canal</string>
     <string name="sports_tab_fixtures">Próximos jogos</string>
+    <string name="sports_tab_games">Jogos</string>
     <string name="sports_tab_results">Resultados</string>
     <string name="sports_tab_scores">Placar</string>
     <string name="sports_tab_calendar">Calendário</string>
@@ -468,6 +473,10 @@
     <string name="sports_table_lost">D</string>
     <string name="sports_table_difference">SG</string>
     <string name="sports_table_points">Pts</string>
+    <string name="sports_table_tied">E</string>
+    <string name="sports_table_ot_losses">DP</string>
+    <string name="sports_table_win_percent">Aprov</string>
+    <string name="sports_table_games_behind">JA</string>
     <string name="sports_table_form">Forma</string>
     <string name="sports_this_matchday">Esta rodada</string>
     <string name="sports_settings_what">O que mostrar</string>

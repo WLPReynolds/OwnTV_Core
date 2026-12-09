@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Taltaster skifter kanal</string>
     <string name="settings_player_number_keys_tune_description">Indtast et kanalnummer i liveafspilleren</string>
     <string name="settings_help_player_number_keys_tune">Indtast et kanalnummer på fjernbetjeningen i liveafspilleren i fuld skærm for at springe til den kanal. Slå dette fra for at holde taltasterne fri til dine fjernbetjeningsgenveje. Indtastning kræver også, at Kanalnumre er slået til i indstillingerne for Live-tv.</string>
+    <string name="settings_player_dpad_up_down">D-pad op/ned</string>
+    <string name="settings_player_dpad_up_down_description">Hvad Op og Ned gør i liveafspilleren</string>
+    <string name="settings_help_player_dpad_up_down">I liveafspilleren i fuld skærm skifter Op og Ned kanal. Vælg Betjening og senest set for at vise betjeningen med Ned og åbne dine senest sete kanaler med Op, eller Fra, så ingen af knapperne gør noget. CH+ og CH− skifter altid kanal.</string>
+    <string name="settings_player_dpad_zap">Skift kanal</string>
+    <string name="settings_player_dpad_controls_history">Betjening og senest set</string>
     <string name="settings_player_ok_channel_list">Kanalliste</string>
     <string name="settings_player_ok_guide">Guide</string>
     <string name="settings_player_ok_programme_info">Programinfo</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Bladr mod sidste elementer</string>
     <string name="settings_remote_action_jump_first">Gå til første element</string>
     <string name="settings_remote_action_jump_last">Gå til sidste element</string>
+    <string name="settings_remote_action_toggle_favorite">Tilføj eller fjern favorit</string>
+    <string name="settings_remote_action_record_or_download">Optag eller download</string>
     <string name="settings_large_skips_warning">Store spring kan gå forbi korte lister og kan føles hakkende på mindre kraftige tv\'er.</string>
     <string name="settings_weather">Vejr</string>
     <string name="settings_show_weather">Vis vejret</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Minut</string>
     <string name="settings_allowance_hour">Time</string>
     <string name="settings_allowance_day">Dag</string>
+    <string name="settings_allowance_unlimited">Ingen daglig grænse</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> tilbage</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> tilbage</item>
@@ -1175,6 +1183,16 @@
     <string name="settings_data_saver">Databesparelse</string>
     <string name="settings_data_saver_description">Stream ikke over mobildata</string>
     <string name="settings_gesture_sensitivity">Følsomhed for bevægelser</string>
+    <string name="settings_swipe_sideways_live">Stryg til venstre eller højre i Live-tv</string>
+    <string name="settings_swipe_sideways_live_description">Spol gennem arkivet, eller skift til forrige eller næste kanal</string>
+    <string name="settings_swipe_sideways_seek">Spol tilbage og frem</string>
+    <string name="settings_swipe_sideways_channel">Forrige eller næste kanal</string>
+    <string name="settings_swipe_down">Stryg ned</string>
+    <string name="settings_swipe_down_description">Formindsk afspilleren, eller åbn kanallisten i Live-tv</string>
+    <string name="settings_swipe_down_mini_player">Miniafspiller</string>
+    <string name="settings_swipe_down_channels">Kanalliste</string>
+    <string name="settings_swipe_levels">Lysstyrke og lydstyrke med strygning</string>
+    <string name="settings_swipe_levels_description">Stryg i venstre kant for lysstyrke og i højre kant for lydstyrke</string>
     <string name="settings_downloads_wifi_only">Download kun over Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Vent på Wi-Fi i stedet for at bruge mobildata</string>
     <string name="settings_mini_player_style_description">Hvordan afspilningen følger dig, mens du kigger rundt</string>
@@ -1532,7 +1550,7 @@
     <string name="settings_line_measured_stats">Live-fps, bithastighed og tabte billeder</string>
     <string name="settings_line_logging">Et fuldt spor til fejlrapporter</string>
     <string name="settings_help_profiles">Hver seer har sine egne favoritter, sehistorik, genoptagelsespunkter og rækker på Hjem. Børnetilstand viser kun de kategorier, du tillader; en pinkode forhindrer andre i at åbne profilen.</string>
-    <string name="settings_help_playlists">Tilføj en playliste fra et link, et Xtream-login, en Stalker-portal eller en fil, synkroniser den igen, eller fjern den.</string>
+    <string name="settings_help_playlists">Tilføj en playliste fra et link, et Xtream-login, en Stalker-portal, en Jellyfin-server eller en fil, synkroniser den igen, eller fjern den.</string>
     <string name="settings_help_epg_sources">Tilføj en XMLTV-guidekilde via dens link, opdater den, eller fjern den. Kilderne fylder tv-guiden og programlinjerne i Live-tv.</string>
     <string name="settings_help_guide_days">Hvor mange dages programmer guiden gemmer frem. Færre dage giver hurtigere opdatering og en mindre database.</string>
     <string name="settings_help_catchup_timezone">Catch-up afspiller udsendelser fra udbyderens arkiv. Automatisk bruger den tidszone, udbyderen oplyser, eller tv’ets eget ur, hvis den ikke oplyser nogen; vælg en fast UTC-forskydning, hvis catch-up stadig starter på det forkerte tidspunkt. Her vælger du også, hvilken afspiller catch-up bruger.</string>
@@ -1643,9 +1661,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Udfyld formularen i en browser på en anden enhed</string>
     <string name="settings_add_type_here">Skriv her</string>
-    <string name="settings_line_add_type_here">Xtream, M3U eller Stalker med fjernbetjeningen</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker eller Jellyfin med fjernbetjeningen</string>
     <string name="settings_help_add_from_phone">Åbn adressen eller scan koden i en browser på en vilkårlig enhed på samme wi-fi – telefon, computer eller et andet tv – udfyld din playliste dér, og send den hertil. Meget hurtigere end at skrive en URL med fjernbetjeningen.</string>
-    <string name="settings_help_add_type_here">Skriv et Xtream-login, en M3U-adresse eller en Stalker-portal med fjernbetjeningen, og start importen fra panelet.</string>
     <string name="settings_remote_waiting">Venter på den anden enhed</string>
     <string name="settings_remote_nothing_yet">Intet modtaget endnu</string>
     <string name="settings_remote_new_pin">Ny PIN-kode</string>
@@ -1657,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Åbner denne playliste i en browser på en telefon, tablet eller computer på samme wi-fi. Adgangskoder, MAC-adresser og adresser på M3U-playlister vises aldrig der: lad dem stå tomme for at beholde dem. Det, du sender, udfylder denne skærm, og intet ændres, før du trykker på Gem.</string>
     <string name="settings_key_stop_back">Stop og gå tilbage</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream, M3U eller Stalker-portal</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portal eller Jellyfin</string>
     <string name="settings_choose_local_file">Vælg en lokal fil…</string>
     <string name="settings_line_local_file">.m3u eller .m3u8 på dette tv</string>
     <string name="settings_form_optional">Valgfrit</string>
@@ -1728,7 +1745,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Tidszone</string>
     <string name="settings_help_add_from_phone_mobile">Åbn adressen eller scan koden i en browser på en vilkårlig enhed på samme wi-fi – computer, tablet eller tv – udfyld din playliste dér, og send den hertil. Meget hurtigere end at skrive en URL på en telefon.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U eller Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker eller Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u eller .m3u8 på denne telefon</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kilde</item>
@@ -1742,7 +1759,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Hold på en række: Omdøb · Flyt · Skjul · eller start et udsnit for at ændre mange på én gang.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Tast et nummer for at skifte kanal</string>
-    <string name="settings_line_playlists_mobile">Tilføj, gensynkroniser eller fjern M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Tilføj, gensynkroniser eller fjern M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Farver knapper, markeringer og bjælker overalt</string>
     <string name="settings_line_glass_bg_mobile">Matterede bjælker og paneler, baggrundsbillede</string>
     <string name="settings_line_popup_size_mobile">Skaler paneler og menuer uden at ændre deres tekst</string>
@@ -1774,4 +1791,34 @@
         <item quantity="one">catch-up på <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">catch-up på <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Spring intro og rulletekster over</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Resumé</string>
+    <string name="settings_skip_credits">Rulletekster</string>
+    <string name="settings_skip_preview">Forhåndsvisning</string>
+    <string name="settings_line_skip_part">Fra, en knap eller spring automatisk over</string>
+    <string name="settings_skip_part_description">Hvad der sker, når denne del spiller. Tiderne kommer fra TheIntroDB, delt af seere, for film og afsnit, der er matchet med film- og seriedetaljer.</string>
+    <string name="settings_skip_mode_button">Vis en knap</string>
+    <string name="settings_skip_mode_auto">Spring automatisk over</string>
+    <string name="settings_skip_button_show">Spring over-knap</string>
+    <string name="settings_line_skip_button_show">Hvor længe knappen bliver på skærmen</string>
+    <string name="settings_skip_button_start">Første 10 sekunder</string>
+    <string name="settings_skip_button_start_30">Første 30 sekunder</string>
+    <string name="settings_skip_button_whole">Hele delen</string>
+    <string name="settings_theintrodb_account">TheIntroDB-konto</string>
+    <string name="settings_line_theintrodb">Valgfri nøgle til flere opslag</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API-nøgle</string>
+    <string name="settings_theintrodb_key_steps">Ikke nødvendig: tiderne virker uden nøgle. Vil du bruge din egen, så log ind på theintrodb.org, åbn »Docs« og kopiér »Your API Key«.</string>
+    <string name="settings_theintrodb_check">Tjek nøgle</string>
+    <string name="settings_theintrodb_connected">Forbundet · indsendelser: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Ingen nøgle · den gratis kvote for dette netværk</string>
+    <string name="settings_theintrodb_invalid">Nøglen blev ikke accepteret</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB kunne ikke nås</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-nøgle modtaget</string>
+    <string name="settings_theintrodb_attribution">Tiderne leveres af TheIntroDB og fællesskabet bag. Dette produkt er ikke godkendt af TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Spring intro, resumé og rulletekster over</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB har ikke alle film og serier: tiderne tilføjes af seere. Mangler en, kan du selv tilføje den – log ind på theintrodb.org og indsend tiderne, så får alle spring over-knappen.</string>
 </resources>

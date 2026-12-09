@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Cyfry przełączają kanały</string>
     <string name="settings_player_number_keys_tune_description">Wpisz numer kanału w odtwarzaczu na żywo</string>
     <string name="settings_help_player_number_keys_tune">Wpisz numer kanału na pilocie w odtwarzaczu na żywo na pełnym ekranie, aby przejść do tego kanału. Wyłącz, aby zostawić przyciski cyfr dla skrótów pilota. Wpisywanie numeru wymaga też włączenia opcji Numery kanałów w ustawieniach Telewizji na żywo.</string>
+    <string name="settings_player_dpad_up_down">Góra/Dół na krzyżaku</string>
+    <string name="settings_player_dpad_up_down_description">Co robią Góra i Dół w odtwarzaczu na żywo</string>
+    <string name="settings_help_player_dpad_up_down">W odtwarzaczu na żywo na pełnym ekranie Góra i Dół zmieniają kanał. Wybierz Sterowanie i ostatnio oglądane, aby Dół pokazywał sterowanie, a Góra otwierała ostatnio oglądane kanały, albo Wył., aby oba przyciski nic nie robiły. CH+ i CH− zawsze zmieniają kanał.</string>
+    <string name="settings_player_dpad_zap">Zmień kanał</string>
+    <string name="settings_player_dpad_controls_history">Sterowanie i ostatnio oglądane</string>
     <string name="settings_player_ok_channel_list">Lista kanałów</string>
     <string name="settings_player_ok_guide">Przewodnik</string>
     <string name="settings_player_ok_programme_info">Informacje o programie</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Strona ku ostatnim elementom</string>
     <string name="settings_remote_action_jump_first">Przejdź do pierwszego elementu</string>
     <string name="settings_remote_action_jump_last">Przejdź do ostatniego elementu</string>
+    <string name="settings_remote_action_toggle_favorite">Dodaj do ulubionych lub usuń</string>
+    <string name="settings_remote_action_record_or_download">Nagraj lub pobierz</string>
     <string name="settings_large_skips_warning">Duże wartości mogą powodować przeskakiwanie poza krótkie listy i sprawiać wrażenie gwałtownego działania na słabszych telewizorach.</string>
     <string name="settings_weather">Pogoda</string>
     <string name="settings_show_weather">Pokazuj pogodę</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Minuta</string>
     <string name="settings_allowance_hour">Godzina</string>
     <string name="settings_allowance_day">Dzień</string>
+    <string name="settings_allowance_unlimited">Bez dziennego limitu</string>
     <plurals name="settings_allowance_value">
         <item quantity="one">pozostało <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
         <item quantity="few">pozostało <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
@@ -1217,6 +1225,16 @@
     <string name="settings_data_saver">Oszczędzanie danych</string>
     <string name="settings_data_saver_description">Nie odtwarzaj przez dane komórkowe</string>
     <string name="settings_gesture_sensitivity">Czułość gestów</string>
+    <string name="settings_swipe_sideways_live">Przesunięcie w lewo lub w prawo w telewizji na żywo</string>
+    <string name="settings_swipe_sideways_live_description">Przewijanie w oglądaniu wstecz albo przejście na poprzedni lub następny kanał</string>
+    <string name="settings_swipe_sideways_seek">Przewijanie do tyłu i do przodu</string>
+    <string name="settings_swipe_sideways_channel">Poprzedni lub następny kanał</string>
+    <string name="settings_swipe_down">Przesunięcie w dół</string>
+    <string name="settings_swipe_down_description">Zmniejszenie odtwarzacza albo otwarcie listy kanałów w telewizji na żywo</string>
+    <string name="settings_swipe_down_mini_player">Miniodtwarzacz</string>
+    <string name="settings_swipe_down_channels">Lista kanałów</string>
+    <string name="settings_swipe_levels">Jasność i głośność przesunięciem</string>
+    <string name="settings_swipe_levels_description">Przesuń przy lewej krawędzi, aby zmienić jasność, a przy prawej, aby zmienić głośność</string>
     <string name="settings_downloads_wifi_only">Pobieraj tylko przez Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Poczekaj na Wi-Fi zamiast używać danych komórkowych</string>
     <string name="settings_mini_player_style_description">Jak odtwarzanie towarzyszy ci podczas przeglądania</string>
@@ -1588,7 +1606,7 @@
     <string name="settings_line_measured_stats">Bieżące FPS, przepływność i utracone klatki</string>
     <string name="settings_line_logging">Pełny ślad do zgłoszeń błędów</string>
     <string name="settings_help_profiles">Każdy widz ma własne ulubione, historię, miejsca wznowienia i rzędy na stronie głównej. Tryb dla dzieci pokazuje tylko dozwolone kategorie; PIN nie pozwala innym otworzyć profilu.</string>
-    <string name="settings_help_playlists">Dodaj playlistę z linku, logowania Xtream, portalu Stalker lub pliku, zsynchronizuj ją ponownie albo usuń.</string>
+    <string name="settings_help_playlists">Dodaj playlistę z linku, logowania Xtream, portalu Stalker, serwera Jellyfin lub pliku, zsynchronizuj ją ponownie albo usuń.</string>
     <string name="settings_help_epg_sources">Dodaj źródło przewodnika XMLTV przez link, odśwież je lub usuń. Źródła wypełniają przewodnik TV i wiersze programów w TV na żywo.</string>
     <string name="settings_help_guide_days">Ile dni programów przewodnik przechowuje do przodu. Mniej dni to szybsze odświeżanie i mniejsza baza danych.</string>
     <string name="settings_help_catchup_timezone">Catch-up odtwarza programy z archiwum dostawcy. Opcja Automatycznie używa strefy czasowej podanej przez dostawcę, a gdy jej nie podaje, zegara telewizora; wybierz stałe przesunięcie UTC, jeśli catch-up nadal zaczyna się o złej porze. Tu wybierzesz też odtwarzacz dla catch-up.</string>
@@ -1711,9 +1729,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Wypełnij formularz w przeglądarce na innym urządzeniu</string>
     <string name="settings_add_type_here">Wpisz tutaj</string>
-    <string name="settings_line_add_type_here">Xtream, M3U lub Stalker pilotem</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker lub Jellyfin pilotem</string>
     <string name="settings_help_add_from_phone">Otwórz adres lub zeskanuj kod w przeglądarce dowolnego urządzenia w tej samej sieci Wi-Fi — telefonu, komputera lub innego telewizora — wypełnij tam playlistę i wyślij ją tutaj. O wiele szybciej niż wpisywanie adresu pilotem.</string>
-    <string name="settings_help_add_type_here">Wpisz pilotem login Xtream, adres M3U lub portal Stalker, a potem rozpocznij import z panelu.</string>
     <string name="settings_remote_waiting">Czekam na drugie urządzenie</string>
     <string name="settings_remote_nothing_yet">Jeszcze nic nie odebrano</string>
     <string name="settings_remote_new_pin">Nowy PIN</string>
@@ -1725,7 +1742,7 @@
     <string name="settings_help_edit_from_phone">Otwiera tę playlistę w przeglądarce na telefonie, tablecie lub komputerze w tej samej sieci Wi-Fi. Hasła, adresy MAC i adresy playlist M3U nigdy nie są tam pokazywane: zostaw je puste, aby je zachować. To, co wyślesz, wypełni ten ekran, a nic się nie zmieni, dopóki nie naciśniesz Zapisz.</string>
     <string name="settings_key_stop_back">Zatrzymaj i wróć</string>
     <string name="settings_source_type">Typ</string>
-    <string name="settings_line_source_type">Xtream, M3U lub portal Stalker</string>
+    <string name="settings_line_source_type">Xtream, M3U, portal Stalker lub Jellyfin</string>
     <string name="settings_choose_local_file">Wybierz plik lokalny…</string>
     <string name="settings_line_local_file">.m3u lub .m3u8 na tym telewizorze</string>
     <string name="settings_form_optional">Opcjonalne</string>
@@ -1800,7 +1817,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Strefa czasowa</string>
     <string name="settings_help_add_from_phone_mobile">Otwórz adres lub zeskanuj kod w przeglądarce dowolnego urządzenia w tej samej sieci Wi-Fi — komputera, tabletu lub telewizora — wypełnij tam playlistę i wyślij ją tutaj. Znacznie szybciej niż wpisywanie adresu URL na telefonie.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U lub Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker lub Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u lub .m3u8 na tym telefonie</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> źródło</item>
@@ -1818,7 +1835,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Przytrzymaj wiersz: Zmień nazwę · Przenieś · Ukryj · lub zacznij zakres, aby zmienić wiele naraz.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Wpisz numer, aby przełączyć kanał</string>
-    <string name="settings_line_playlists_mobile">Dodaj, zsynchronizuj ponownie lub usuń M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Dodaj, zsynchronizuj ponownie lub usuń M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Barwi przyciski, wyróżnienia i paski wszędzie</string>
     <string name="settings_line_glass_bg_mobile">Matowe paski i panele, obraz tła</string>
     <string name="settings_line_popup_size_mobile">Skaluj panele i menu bez zmiany tekstu</string>
@@ -1854,4 +1871,34 @@
         <item quantity="many">catch-up na <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">catch-up na <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Pomijanie czołówki i napisów</string>
+    <string name="settings_skip_intro">Czołówka</string>
+    <string name="settings_skip_recap">Streszczenie</string>
+    <string name="settings_skip_credits">Napisy końcowe</string>
+    <string name="settings_skip_preview">Zapowiedź</string>
+    <string name="settings_line_skip_part">Wyłączone, przycisk lub automatyczne pominięcie</string>
+    <string name="settings_skip_part_description">Co się dzieje, gdy odtwarzana jest ta część. Czasy pochodzą z TheIntroDB, udostępnione przez widzów, dla filmów i odcinków dopasowanych do szczegółów filmów i seriali.</string>
+    <string name="settings_skip_mode_button">Pokaż przycisk</string>
+    <string name="settings_skip_mode_auto">Pomijaj automatycznie</string>
+    <string name="settings_skip_button_show">Przycisk pomijania</string>
+    <string name="settings_line_skip_button_show">Jak długo przycisk jest widoczny</string>
+    <string name="settings_skip_button_start">Pierwsze 10 sekund</string>
+    <string name="settings_skip_button_start_30">Pierwsze 30 sekund</string>
+    <string name="settings_skip_button_whole">Cała część</string>
+    <string name="settings_theintrodb_account">Konto TheIntroDB</string>
+    <string name="settings_line_theintrodb">Opcjonalny klucz dla większej liczby zapytań</string>
+    <string name="settings_theintrodb_api_key">Klucz API TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">Niepotrzebny: czasy działają bez klucza. Aby użyć własnego, zaloguj się na theintrodb.org, otwórz „Docs” i skopiuj „Your API Key”.</string>
+    <string name="settings_theintrodb_check">Sprawdź klucz</string>
+    <string name="settings_theintrodb_connected">Połączono · zgłoszenia: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Brak klucza · darmowy limit tej sieci</string>
+    <string name="settings_theintrodb_invalid">Klucz nie został przyjęty</string>
+    <string name="settings_theintrodb_unreachable">Nie można połączyć się z TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">Odebrano klucz TheIntroDB</string>
+    <string name="settings_theintrodb_attribution">Czasy pomijania pochodzą z TheIntroDB i jego społeczności. Ten produkt nie jest wspierany przez TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadane</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Pomijanie czołówki, streszczenia i napisów</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB nie ma wszystkich filmów i seriali: czasy dodają widzowie. Jeśli czegoś brakuje, możesz to dodać sam – zaloguj się na theintrodb.org i prześlij czasy, a wszyscy dostaną przycisk pomijania.</string>
 </resources>

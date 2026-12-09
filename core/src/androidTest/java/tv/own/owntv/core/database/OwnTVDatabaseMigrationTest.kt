@@ -12,6 +12,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.first
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -152,8 +153,9 @@ class OwnTVDatabaseMigrationTest {
             assertColumnValue(sqlite, "sources", "liveEnginePreference", 10, null)
             assertColumnValue(sqlite, "sources", "liveLatencyMode", 10, null)
             assertColumnValue(sqlite, "sources", "liveLatencyCustomSecs", 10, -1L)
-            // v35: the per-item remembered A/V-sync offset, nullable = "no per-item choice".
-            assertColumnExists(sqlite, "playback_prefs", "audioDelayMs")
+            // v35 added the per-item A/V-sync offset to playback_prefs; v54 dropped it again (since v44 it
+            // lives in playback_quirks).
+            assertEquals(0L, countRows(sqlite, "SELECT COUNT(*) FROM pragma_table_info('playback_prefs') WHERE name = 'audioDelayMs'"))
             // v36: the deleted-user-data markers local sync merges on. New and empty — an upgrade
             // must not invent deletions.
             assertTableExists(sqlite, "user_data_tombstones")
@@ -544,10 +546,10 @@ class OwnTVDatabaseMigrationTest {
     }
 
     /**
-     * v43 → v44, from the published baseline (core-1.0.57 ships v43). Additive only: the
-     * remembered zoom / volume / delay a user already has must survive untouched and read as
-     * "no playlist known" (`sourceId = -1`) until the startup step fills it in; the new table and
-     * every new column must exist, and a new quirk row must be writable.
+     * v43 → v44, from the published baseline (core-1.0.57 ships v43). The remembered zoom / volume /
+     * delay a user already has must survive: zoom and volume on the row, which v54 then gives its
+     * playlist, and the delay on the stream's shared row, where v54 moves it. The new table and every
+     * new column must exist, and a new quirk row must be writable.
      */
     @Test
     fun migrateVersion43To44_addsPlaybackQuirksAndPerPlaylistColumns_keepingPrefs() {
@@ -575,24 +577,30 @@ class OwnTVDatabaseMigrationTest {
             listOf("catchupTimezone", "catchupOffsetMin", "vodEnginePreference", "liveTuneTimeoutSecs", "httpReferer")
                 .forEach { assertColumnExists(sqlite, "sources", it) }
 
-            // The user's row came through whole, with the new columns at their "unknown" values.
+            // The user's row came through, its playlist learned from its key, the track columns unknown.
             assertCount(sqlite, "playback_prefs", 1)
-            sqlite.prepare("SELECT zoomMode, volumeBoost, audioDelayMs, sourceId, audioLang, subtitleLang FROM playback_prefs").use {
+            sqlite.prepare("SELECT zoomMode, volumeBoost, sourceId, audioLang, subtitleLang FROM playback_prefs").use {
                 assertTrue(it.step())
                 assertEquals("FILL", it.getText(0))
                 assertEquals(130L, it.getLong(1))
-                assertEquals(250L, it.getLong(2))
-                assertEquals(-1L, it.getLong(3))
+                assertEquals(10L, it.getLong(2))
+                assertTrue(it.isNull(3))
                 assertTrue(it.isNull(4))
-                assertTrue(it.isNull(5))
+            }
+            // Its delay is the stream's now.
+            assertCount(sqlite, "playback_quirks", 1)
+            sqlite.prepare("SELECT sourceId, mediaType, audioDelayMs FROM playback_quirks WHERE contentKey = '10:LIVE:bbc-one'").use {
+                assertTrue(it.step())
+                assertEquals(10L, it.getLong(0))
+                assertEquals("LIVE", it.getText(1))
+                assertEquals(250L, it.getLong(2))
             }
 
-            assertCount(sqlite, "playback_quirks", 0)
             sqlite.execSQL(
                 "INSERT INTO playback_quirks (contentKey, sourceId, mediaType, enginePin, audioOnly, audioDelayMs, updatedAt) " +
-                    "VALUES ('10:LIVE:bbc-one', 10, 'LIVE', 'MPV', NULL, 250, 6)",
+                    "VALUES ('10:LIVE:bbc-two', 10, 'LIVE', 'MPV', NULL, 250, 6)",
             )
-            assertCount(sqlite, "playback_quirks", 1)
+            assertCount(sqlite, "playback_quirks", 2)
         } finally {
             db.close()
         }
@@ -625,6 +633,237 @@ class OwnTVDatabaseMigrationTest {
                 assertEquals("Parasite", it.getText(0))
                 assertTrue(it.isNull(1))
             }
+        } finally {
+            db.close()
+        }
+    }
+
+    /**
+     * v53 → v54 drops `playback_prefs.audioDelayMs`. A delay still in it moves to the stream's shared
+     * row first: the newest one where two profiles disagree, never over a shared delay set more
+     * recently, a stream-URL key included. A row that remembered only the delay goes; the rest stay.
+     */
+    @Test
+    fun migrateVersion53To54_movesLeftoverDelays_thenDropsTheColumn() {
+        context.deleteDatabase(DB_NAME)
+        val db53 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
+        try {
+            executeSchemaQueries(db53, "tv.own.owntv.core.database.OwnTVDatabase/53.json")
+            db53.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (1, 'Primary', 1122867, 7, 0, NULL, 1)")
+            db53.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, pinHash, createdAt) VALUES (2, 'Second', 1122867, 7, 0, NULL, 1)")
+            val insert = "INSERT INTO playback_prefs (profileId, contentKey, zoomMode, volumeBoost, audioDelayMs, updatedAt, sourceId, audioLang, subtitleLang) VALUES "
+            db53.execSQL(insert + "(1, '10:LIVE:a', 'FILL', NULL, 100, 5, 10, NULL, NULL)")
+            db53.execSQL(insert + "(2, '10:LIVE:a', NULL, NULL, 300, 7, 10, NULL, NULL)")
+            db53.execSQL(insert + "(1, '20:MOVIE:b', NULL, NULL, 50, 3, -1, NULL, NULL)")
+            db53.execSQL(insert + "(1, 'http://example.test/1.ts', NULL, NULL, 70, 4, -1, 'de', NULL)")
+            db53.execSQL(
+                "INSERT INTO playback_quirks (contentKey, sourceId, mediaType, enginePin, audioOnly, audioDelayMs, updatedAt) " +
+                    "VALUES ('20:MOVIE:b', 20, 'MOVIE', NULL, NULL, 999, 9)",
+            )
+            db53.version = 53
+        } finally {
+            db53.close()
+        }
+
+        val db = openWithAllMigrations()
+        try {
+            val sqlite = openForAssertions(db)
+            assertEquals(0L, countRows(sqlite, "SELECT COUNT(*) FROM pragma_table_info('playback_prefs') WHERE name = 'audioDelayMs'"))
+            // Profile 1's zoom row and the URL-keyed row with a language stay; the two delay-only rows go.
+            assertCount(sqlite, "playback_prefs", 2)
+            sqlite.prepare("SELECT zoomMode, sourceId FROM playback_prefs WHERE profileId = 1 AND contentKey = '10:LIVE:a'").use {
+                assertTrue(it.step())
+                assertEquals("FILL", it.getText(0))
+                assertEquals(10L, it.getLong(1))
+            }
+            fun quirk(key: String): Triple<Long, String, Long> =
+                sqlite.prepare("SELECT sourceId, mediaType, audioDelayMs FROM playback_quirks WHERE contentKey = ?").use {
+                    it.bindText(1, key)
+                    assertTrue(key, it.step())
+                    Triple(it.getLong(0), it.getText(1), it.getLong(2))
+                }
+            assertEquals(Triple(10L, "LIVE", 300L), quirk("10:LIVE:a"))
+            assertEquals(Triple(20L, "MOVIE", 999L), quirk("20:MOVIE:b"))
+            assertEquals(Triple(-1L, "LIVE", 70L), quirk("http://example.test/1.ts"))
+        } finally {
+            db.close()
+        }
+    }
+
+    /** v54 → v55 adds `sources.catchupPreferHls`, off for a playlist that already exists. */
+    @Test
+    fun migrateVersion54To55_addsCatchupPreferHls_offForExistingPlaylists() {
+        context.deleteDatabase(DB_NAME)
+        val db54 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
+        try {
+            executeSchemaQueries(db54, "tv.own.owntv.core.database.OwnTVDatabase/54.json")
+            db54.execSQL(
+                "INSERT INTO sources (id, name, type, url, syncLive, syncMovies, syncSeries, hlsSupported, preferHls, " +
+                    "livePrerollSecs, liveLatencyCustomSecs, maxConnections, maxConnectionsProbedAt, createdAt) " +
+                    "VALUES (1, 'Panel', 'XTREAM', 'http://panel.test', 1, 1, 1, 0, 1, -1, -1, 0, 0, 1)",
+            )
+            db54.version = 54
+        } finally {
+            db54.close()
+        }
+
+        val db = openWithAllMigrations()
+        try {
+            val sqlite = openForAssertions(db)
+            sqlite.prepare("SELECT preferHls, catchupPreferHls FROM sources WHERE id = 1").use {
+                assertTrue(it.step())
+                assertEquals(1L, it.getLong(0))
+                assertEquals(0L, it.getLong(1))
+            }
+        } finally {
+            db.close()
+        }
+    }
+
+    /**
+     * v55 → v56 fills `nameKey` with the Unicode lowercase name, moves the A–Z indexes onto it and puts
+     * the three name FTS tables on `unicode61`, so a lowercase Cyrillic query finds a capitalised name.
+     */
+    @Test
+    fun migrateVersion55To56_fillsNameKeys_andSearchFoldsEveryAlphabet() {
+        seedNamedContent(55)
+        assertNameKeysAfterUpgrade()
+    }
+
+    /** The same upgrade from v54, the schema the last published core shipped. */
+    @Test
+    fun migrateVersion54To56_fillsNameKeys_andSearchFoldsEveryAlphabet() {
+        seedNamedContent(54)
+        assertNameKeysAfterUpgrade()
+    }
+
+    /** v56 → v57 adds `episodes.imageUrl`, empty for an episode that already exists; the row is kept. */
+    @Test
+    fun migrateVersion56To57_addsEpisodeImageUrl_keepingEpisodes() {
+        context.deleteDatabase(DB_NAME)
+        val db56 = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
+        try {
+            executeSchemaQueries(db56, "tv.own.owntv.core.database.OwnTVDatabase/56.json")
+            db56.execSQL(
+                "INSERT INTO sources (id, name, type, url, syncLive, syncMovies, syncSeries, hlsSupported, preferHls, " +
+                    "livePrerollSecs, liveLatencyCustomSecs, maxConnections, maxConnectionsProbedAt, createdAt) " +
+                    "VALUES (1, 'Panel', 'XTREAM', 'http://panel.test', 1, 1, 1, 0, 0, -1, -1, 0, 0, 1)",
+            )
+            db56.execSQL("INSERT INTO series (id, sourceId, name, sortOrder) VALUES (1, 1, 'Show', 0)")
+            db56.execSQL(
+                "INSERT INTO episodes (id, seriesId, seasonNumber, episodeNumber, name, streamUrl, remoteId) " +
+                    "VALUES (7, 1, 1, 2, 'Two', 'http://panel.test/e.mkv', '702')",
+            )
+            db56.version = 56
+        } finally {
+            db56.close()
+        }
+
+        val db = openWithAllMigrations()
+        try {
+            val sqlite = openForAssertions(db)
+            sqlite.prepare("SELECT name, remoteId, imageUrl FROM episodes WHERE id = 7").use {
+                assertTrue(it.step())
+                assertEquals("Two", it.getText(0))
+                assertEquals("702", it.getText(1))
+                assertTrue(it.isNull(2))
+            }
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun migrateVersion57To58_addsLocalProgressAndKeepsProfiles() {
+        context.deleteDatabase(DB_NAME)
+        context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null).use { previous ->
+            executeSchemaQueries(previous, "tv.own.owntv.core.database.OwnTVDatabase/57.json")
+            previous.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, createdAt) VALUES (9, 'Viewer', 0, 0, 0, 1)")
+            previous.version = 57
+        }
+        val db = openWithAllMigrations()
+        try {
+            openForAssertions(db).use { sqlite ->
+                sqlite.prepare("SELECT name FROM profiles WHERE id = 9").use {
+                    assertTrue(it.step())
+                    assertEquals("Viewer", it.getText(0))
+                }
+                sqlite.prepare("SELECT COUNT(*) FROM local_file_progress").use {
+                    assertTrue(it.step())
+                    assertEquals(0L, it.getLong(0))
+                }
+            }
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun localFileProgressUsesProfileAndSizeAndPrunesExpiredRows() = runBlocking {
+        val db = ownTVTestDatabase()
+        try {
+            db.useWriterConnection { connection ->
+                connection.usePrepared("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, createdAt) VALUES (1, 'Viewer', 0, 0, 0, 1), (2, 'Guest', 0, 0, 0, 1)") {
+                    it.step()
+                }
+            }
+            val dao = db.localFileProgressDao()
+            val store = tv.own.owntv.core.files.LocalFileProgressStore(dao)
+            val file = tv.own.owntv.core.files.LocalFile("/movie.mp4", "movie.mp4", tv.own.owntv.core.files.LocalFileKind.VIDEO, 120)
+            val current = tv.own.owntv.core.files.LocalFileProgress(1, file.location, 120, 10_000, 30_000, System.currentTimeMillis())
+            store.save(current)
+            dao.upsert(current.copy(path = "/old.mp4", updatedAt = 0))
+            store.prune()
+            val rows = store.observe(1).first()
+            assertEquals(10_000L, store.resumePosition(rows, file))
+            assertEquals(null, store.resumePosition(rows, file.copy(sizeBytes = 121)))
+            assertTrue(store.observe(2).first().isEmpty())
+            assertEquals(listOf(file.location), dao.observe(1, -1).first().map { it.path })
+            store.save(current.copy(positionMs = 30_000))
+            assertTrue(store.observe(1).first().isEmpty())
+        } finally {
+            db.close()
+        }
+    }
+
+    private fun seedNamedContent(version: Int) {
+        context.deleteDatabase(DB_NAME)
+        val old = context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null)
+        try {
+            executeSchemaQueries(old, "tv.own.owntv.core.database.OwnTVDatabase/$version.json")
+            old.execSQL(
+                "INSERT INTO sources (id, name, type, url, syncLive, syncMovies, syncSeries, hlsSupported, preferHls, " +
+                    "livePrerollSecs, liveLatencyCustomSecs, maxConnections, maxConnectionsProbedAt, createdAt) " +
+                    "VALUES (1, 'Panel', 'XTREAM', 'http://panel.test', 1, 1, 1, 0, 0, -1, -1, 0, 0, 1)",
+            )
+            val channel = "INSERT INTO channels (id, sourceId, name, streamUrl, sortOrder, catchup, catchupDays) VALUES "
+            old.execSQL(channel + "(1, 1, 'ZDFneo', 'http://panel.test/1.ts', 0, 0, 0)")
+            old.execSQL(channel + "(2, 1, 'arte', 'http://panel.test/2.ts', 1, 0, 0)")
+            old.execSQL(channel + "(3, 1, 'Первый Канал', 'http://panel.test/3.ts', 2, 0, 0)")
+            old.execSQL("INSERT INTO movies (id, sourceId, name, streamUrl, sortOrder) VALUES (1, 1, 'ОДИН ДОМА', 'http://panel.test/m.mp4', 0)")
+            old.execSQL("INSERT INTO series (id, sourceId, name, sortOrder) VALUES (1, 1, 'Ἰλιάς', 0)")
+            old.version = version
+        } finally {
+            old.close()
+        }
+    }
+
+    private fun assertNameKeysAfterUpgrade() {
+        val db = openWithAllMigrations()
+        try {
+            val sqlite = openForAssertions(db)
+            fun texts(sql: String): List<String> = sqlite.prepare(sql).use { s ->
+                buildList { while (s.step()) add(s.getText(0)) }
+            }
+            assertEquals(listOf("arte", "zdfneo", "первый канал"), texts("SELECT nameKey FROM channels ORDER BY nameKey"))
+            assertEquals(listOf("один дома"), texts("SELECT nameKey FROM movies"))
+            assertEquals(listOf("ἰλιάς"), texts("SELECT nameKey FROM series"))
+            assertEquals(listOf("Первый Канал"), texts("SELECT name FROM channels WHERE id IN (SELECT rowid FROM channels_fts WHERE channels_fts MATCH 'первый*')"))
+            assertEquals(listOf("ОДИН ДОМА"), texts("SELECT name FROM movies WHERE id IN (SELECT rowid FROM movies_fts WHERE movies_fts MATCH 'один*')"))
+            listOf("index_channels_sourceId_nameKey", "index_channels_categoryId_nameKey", "index_movies_nameKey",
+                "index_movies_sourceId_nameKey", "index_series_categoryId_nameKey").forEach { assertIndexExists(sqlite, it) }
+            listOf("index_channels_sourceId_name", "index_movies_name", "index_series_categoryId_name")
+                .forEach { assertIndexMissing(sqlite, it) }
         } finally {
             db.close()
         }

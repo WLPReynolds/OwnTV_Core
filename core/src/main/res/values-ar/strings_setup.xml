@@ -29,7 +29,7 @@
     <string name="setup_get_started">البدء</string>
     <string name="setup_display_size_title">اجعل القراءة مريحة</string>
     <string name="setup_before_you_start">قبل البدء</string>
-    <string name="setup_disclaimer">OwnTV هو مشغّل وسائط فقط. ولا يتضمن أي قنوات أو قوائم تشغيل أو محتوى. أنت مسؤول عن إضافة مصادر Xtream أو M3U أو Stalker الخاصة بك التي يحق لك الوصول إليها قانونيًا.</string>
+    <string name="setup_disclaimer">OwnTV هو مشغّل وسائط فقط. ولا يتضمن أي قنوات أو قوائم تشغيل أو محتوى. أنت مسؤول عن إضافة مصادر Xtream أو M3U أو Stalker أو Jellyfin الخاصة بك التي يحق لك الوصول إليها قانونيًا.</string>
     <string name="setup_i_understand">فهمت</string>
     <string name="setup_set_up_owntv">إعداد OwnTV</string>
     <string name="setup_setup_choice_description">ابدأ من جديد، أو استعد ملفاتك الشخصية وقوائم التشغيل والمفضّلة من ملف نسخة احتياطية أو من جهاز آخر.</string>
@@ -106,7 +106,7 @@
     <string name="setup_edit_source">تعديل المصدر</string>
     <string name="setup_edit_from_phone">التعديل من جهاز آخر</string>
     <string name="setup_edit_source_description">حدّث تفاصيل هذا المصدر، أو غيّر إعداد التحديث التلقائي الخاص به.</string>
-    <string name="setup_byo_source_description">OwnTV هو مشغّل — أضف مصدر Xtream أو M3U أو Stalker الخاص بك.</string>
+    <string name="setup_byo_source_description">OwnTV هو مشغّل — أضف مصدر Xtream أو M3U أو Stalker أو Jellyfin الخاص بك.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -236,9 +236,11 @@
     <string name="setup_prefer_hls_live_tv">تفضيل HLS للبث التلفزيوني المباشر</string>
     <string name="setup_hide_new_categories">إخفاء الفئات الجديدة افتراضيًا</string>
     <string name="setup_hide_new_categories_description">على مستوى الملف الشخصي: تبدأ الفئات التي تظهر في عمليات المزامنة المستقبلية مخفية. يمكنك رؤيتها في أي وقت في شاشة التخصيص.</string>
-    <string name="setup_prefer_hls_description">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. تستخدم المشاهدة المتأخرة MPEG-TS دائمًا.</string>
-    <string name="setup_prefer_hls_description_supported">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. تستخدم المشاهدة المتأخرة MPEG-TS دائمًا. يُبلغ مزود الخدمة لديك عن دعم HLS.</string>
-    <string name="setup_prefer_hls_description_unsupported">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. تستخدم المشاهدة المتأخرة MPEG-TS دائمًا. لا يُبلغ مزود الخدمة لديك عن دعم HLS — يمكنك تجربته على أي حال.</string>
+    <string name="setup_prefer_hls_description">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS.</string>
+    <string name="setup_prefer_hls_description_supported">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. يُبلغ مزود الخدمة لديك عن دعم HLS.</string>
+    <string name="setup_prefer_hls_description_unsupported">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. لا يُبلغ مزود الخدمة لديك عن دعم HLS — يمكنك تجربته على أي حال.</string>
+    <string name="setup_prefer_hls_catchup">تفضيل HLS للمشاهدة المتأخرة</string>
+    <string name="setup_prefer_hls_catchup_description">اطلب برامج المشاهدة المتأخرة بصيغة HLS (.m3u8) بدلاً من MPEG-TS. يتراجع إلى MPEG-TS إذا فشل HLS. لا يوفّر المشاهدة المتأخرة بصيغة HLS إلا بعض المزوّدين.</string>
     <string name="setup_hls_test_support">اختبر دعم HLS</string>
     <string name="setup_hls_testing">جارٍ اختبار HLS…</string>
     <string name="setup_hls_test_failed">فشل الاختبار: <xliff:g id="reason">%1$s</xliff:g></string>

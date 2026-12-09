@@ -49,6 +49,8 @@
     <string name="content_media_press_back">Trykk på Tilbake for å lukke</string>
     <string name="content_add_favourite">Legg til i Favoritter</string>
     <string name="content_remove_favourite">Fjern fra Favoritter</string>
+    <string name="content_favourite_added_named">Lagt til i Favoritter: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Fjernet fra Favoritter: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Merk som sett</string>
     <string name="content_mark_unwatched">Merk som usett</string>
     <string name="content_move">Flytt</string>
@@ -120,6 +122,7 @@
     <string name="content_no_epg">Ingen EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Arkiv</string>
+    <string name="content_channel_archive">Arkiv</string>
     <string name="content_play_external_short">Spill av i ekstern avspiller</string>
     <string name="content_rename">Gi nytt navn</string>
     <string name="content_rename_channel">Gi kanalen nytt navn</string>
@@ -217,7 +220,7 @@
     <string name="content_epg_filter_hides_all">Alle kanaler skjules av det gjeldende filteret. Endre sorteringen for å se guiden.</string>
     <string name="content_epg_add_playlist">Legg til en spilleliste for å se programoversikten.</string>
     <string name="content_epg_no_channels_query">Fant ingen kanaler i programoversikten for «<xliff:g id="query">%1$s</xliff:g>».</string>
-    <string name="content_epg_mismatched_ids">Programoversiktsdata er lagret, men kanal-ID-ene samsvarer ikke med EPG-ID-ene til kanalene dine — denne EPG-strømmen kan tilhøre kanalutvalget til en annen leverandør.</string>
+    <string name="content_epg_mismatched_ids">Programoversiktsdata er lagret, men kanal-ID-ene samsvarer ikke med EPG-ID-ene til kanalene dine. Bruk «Match EPG automatisk», og match deretter hver kanal som fortsatt mangler programoversikt, med «Match EPG» i menyen til kanalen.</string>
     <string name="content_epg_catchup_unavailable">Arkiv er ikke tilgjengelig for denne kanalen.</string>
     <string name="content_epg_matched_no_programmes">Matchet — men denne kanalen i programoversikten har foreløpig ingen aktuelle programmer i EPG-strømmen.</string>
     <string name="content_epg_add_playlist_first">Legg til en spilleliste først.</string>
@@ -377,4 +380,30 @@
     <string name="content_season_specials">Spesialepisoder</string>
     <string name="content_poster_size">Plakatstørrelse</string>
     <string name="content_vod_more_in">Mer i <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Sjekk TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB har tider for: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB kjenner tittelen, men har ingen tider ennå.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB har ikke denne tittelen ennå.</string>
+    <string name="theintrodb_check_no_tmdb">Tittelen er ikke koblet til TMDB, så TheIntroDB kan ikke sjekkes. «Angi TMDB-navn» kan rette det.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB-ID <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Filer</string>
+    <string name="files_empty">Det er ingen videoer eller lydfiler i denne mappen.</string>
+    <string name="files_folder_unavailable">Kunne ikke åpne denne mappen.</string>
+    <string name="files_modified">Endringsdato</string>
+    <string name="files_sort_ascending">Stigende</string>
+    <string name="files_sort_descending">Synkende</string>
+    <string name="files_delete_failed">Kunne ikke slette denne filen.</string>
+    <string name="files_manage">Administrer mapper</string>
+    <string name="files_places_none">Ingen mapper er lagt til ennå. Filer viser lagringen på denne enheten og øverste nivå på hver server.</string>
+    <string name="files_add_folder">Legg til mappe</string>
+    <string name="files_add_this_folder">Legg til denne mappen</string>
+    <string name="files_folder_added">Lagt til</string>
+    <string name="files_add_jellyfin">Legg til Jellyfin-server</string>
+    <string name="files_no_subfolders">Ingen mapper her.</string>
+    <string name="files_select_all">Velg alle</string>
+    <string name="files_select_none">Fjern markering</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Legg til <xliff:g id="count">%1$d</xliff:g> mappe</item>
+        <item quantity="other">Legg til <xliff:g id="count">%1$d</xliff:g> mapper</item>
+    </plurals>
 </resources>

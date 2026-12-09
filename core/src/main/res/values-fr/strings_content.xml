@@ -17,7 +17,7 @@
     </plurals>
     <string name="content_genre_action">Action</string>
     <string name="content_genre_adult">Adulte</string>
-    <string name="content_genre_anime">Anime</string>
+    <string name="content_genre_anime">Animé</string>
     <string name="content_genre_comedy">Comédie</string>
     <string name="content_genre_documentary">Documentaire</string>
     <string name="content_genre_drama">Drame</string>
@@ -52,6 +52,8 @@
     <string name="content_media_press_back">Appuyez sur Retour pour fermer</string>
     <string name="content_add_favourite">Ajouter aux favoris</string>
     <string name="content_remove_favourite">Retirer des favoris</string>
+    <string name="content_favourite_added_named">Ajouté aux favoris : <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Retiré des favoris : <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Marquer comme vu</string>
     <string name="content_mark_unwatched">Marquer comme non vu</string>
     <string name="content_move">Déplacer</string>
@@ -94,9 +96,9 @@
     <string name="content_episodes">Épisodes</string>
     <string name="content_oldest_first">Du plus ancien au plus récent</string>
     <string name="content_newest_first">Du plus récent au plus ancien</string>
-    <string name="content_delete_subtitles">Supprimer les sous-titres OpenSub</string>
+    <string name="content_delete_subtitles">Supprimer les sous-titres OpenSubtitles</string>
     <string name="content_play_trailer">Lire la bande-annonce</string>
-    <string name="content_refetch_tmdb">Récupérer à nouveau les détails TMDB</string>
+    <string name="content_refetch_tmdb">Mettre à jour les détails</string>
     <string name="content_set_tmdb_name">Définir le nom TMDB</string>
     <string name="content_close">Fermer</string>
     <string name="content_rename_hint">Uniquement pour ce profil. Laissez ce champ vide pour rétablir le nom d’origine.</string>
@@ -118,8 +120,8 @@
     <string name="content_already_downloaded">Déjà téléchargé — consultez le menu Téléchargements.</string>
     <string name="content_refetching_tmdb">Nouvelle récupération des détails TMDB…</string>
     <string name="content_researching_tmdb">Nouvelle recherche sur TMDB…</string>
-    <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
-    <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> min</string>
+    <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g>h <xliff:g id="minutes">%2$d</xliff:g>min</string>
+    <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g>min</string>
     <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
     <string name="content_metadata_separator">"  •  "</string>
     <string name="content_season_episode">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g></string>
@@ -128,6 +130,7 @@
     <string name="content_no_epg">Aucun EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Rattrapage</string>
+    <string name="content_channel_archive">Archives</string>
     <string name="content_play_external_short">Lire dans un lecteur externe</string>
     <string name="content_rename">Renommer</string>
     <string name="content_rename_channel">Renommer la chaîne</string>
@@ -225,7 +228,7 @@
     <string name="content_epg_filter_hides_all">Le filtre actuel masque toutes les chaînes. Changez le tri pour afficher le guide.</string>
     <string name="content_epg_add_playlist">Ajoutez une liste de lecture pour afficher le guide.</string>
     <string name="content_epg_no_channels_query">Aucune chaîne du guide trouvée pour « <xliff:g id="query">%1$s</xliff:g> ».</string>
-    <string name="content_epg_mismatched_ids">Les données du guide sont enregistrées, mais leurs identifiants de chaîne ne correspondent pas aux identifiants EPG de vos chaînes — ce flux EPG appartient peut-être à l’offre d’un autre fournisseur.</string>
+    <string name="content_epg_mismatched_ids">Les données du guide sont enregistrées, mais leurs identifiants de chaîne ne correspondent pas aux identifiants EPG de vos chaînes. Utilisez « Associer automatiquement l’EPG », puis associez chaque chaîne encore sans guide avec « Associer l’EPG » dans son menu.</string>
     <string name="content_epg_catchup_unavailable">Le rattrapage n’est pas disponible pour cette chaîne.</string>
     <string name="content_epg_matched_no_programmes">Association effectuée — mais cette chaîne du guide ne contient encore aucun programme en cours dans le flux EPG.</string>
     <string name="content_epg_add_playlist_first">Ajoutez d’abord une liste de lecture.</string>
@@ -292,7 +295,7 @@
     <string name="content_epg_offset_following_global">Suivre le décalage global (<xliff:g id="offset">%1$s</xliff:g>)</string>
     <string name="content_epg_offset_channel_only">Cette chaîne uniquement · le décalage global est <xliff:g id="offset">%1$s</xliff:g></string>
     <string name="content_epg_offset_use_global">Utiliser le décalage global</string>
-    <string name="content_preview_single_stream">Aperçu désactivé — votre fournisseur n\'autorise qu\'un flux à la fois.</string>
+    <string name="content_preview_single_stream">Aperçu désactivé — votre fournisseur n\'autorise qu\'un flux à la fois</string>
     <string name="content_playlist_picker_subtitle">S’applique partout et est mémorisé</string>
     <string name="content_playlist_marks_note">Avec « Toutes les playlists », chaque ligne affiche le badge de la playlist dont elle vient.</string>
     <string name="content_action_next_episode">Épisode suivant</string>
@@ -393,4 +396,31 @@
     <string name="content_season_specials">Épisodes spéciaux</string>
     <string name="content_poster_size">Taille des affiches</string>
     <string name="content_vod_more_in">Plus dans <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Vérifier TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB a des temps pour : <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB connaît ce titre mais n’a encore aucun temps.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB ne répertorie pas encore ce titre.</string>
+    <string name="theintrodb_check_no_tmdb">Ce titre n’est pas associé à TMDB, TheIntroDB ne peut donc pas être vérifié. « Définir le nom TMDB » peut corriger l’association.</string>
+    <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Fichiers</string>
+    <string name="files_empty">Ce dossier ne contient aucun fichier vidéo ou audio.</string>
+    <string name="files_folder_unavailable">Impossible d’ouvrir ce dossier.</string>
+    <string name="files_modified">Date de modification</string>
+    <string name="files_sort_ascending">Croissant</string>
+    <string name="files_sort_descending">Décroissant</string>
+    <string name="files_delete_failed">Impossible de supprimer ce fichier.</string>
+    <string name="files_manage">Gérer les dossiers</string>
+    <string name="files_places_none">Aucun dossier ajouté pour l’instant. Fichiers affiche le stockage de cet appareil et le niveau supérieur de chaque serveur.</string>
+    <string name="files_add_folder">Ajouter un dossier</string>
+    <string name="files_add_this_folder">Ajouter ce dossier</string>
+    <string name="files_folder_added">Ajouté</string>
+    <string name="files_add_jellyfin">Ajouter un serveur Jellyfin</string>
+    <string name="files_no_subfolders">Aucun dossier ici.</string>
+    <string name="files_select_all">Tout sélectionner</string>
+    <string name="files_select_none">Effacer la sélection</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Ajouter <xliff:g id="count">%1$d</xliff:g> dossier</item>
+        <item quantity="many">Ajouter <xliff:g id="count">%1$d</xliff:g> dossiers</item>
+        <item quantity="other">Ajouter <xliff:g id="count">%1$d</xliff:g> dossiers</item>
+    </plurals>
 </resources>

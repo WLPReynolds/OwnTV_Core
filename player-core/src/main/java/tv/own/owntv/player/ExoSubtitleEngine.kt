@@ -2,6 +2,7 @@ package tv.own.owntv.player
 
 import android.content.Context
 import android.view.Surface
+import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
@@ -138,12 +139,15 @@ class ExoSubtitleEngine(
             )
             // One software retry before giving up on this engine. "Audio plays, no frame ever renders"
             // is precisely what a hardware decoder does when it accepts a format it can't actually
-            // handle — and a software decoder usually can. For a catch-up archive it is also the
-            // mid-GOP signature (a software decoder picks up at the next keyframe), so the panel is
-            // remembered and the session's remaining archives open in software straight away.
+            // handle — and a software decoder usually can.
+            //
+            // The panel is not remembered as one whose archives need software: only mpv reads that, and
+            // mpv opens an archive on its copy path, which never hands the decoder the surface. Measured on
+            // the TCL: this engine found no frame on an H.264 archive, and the note then put the next HEVC
+            // 720p50 archive on mpv into software, which plays the same programme in hardware. mpv's own
+            // archive rescue still records the panel when mpv itself shows no picture.
             val url = currentUrl
             if (softwareRungAvailable() && url != null) {
-                if (isArchiveItem) LiveStreamQuirks.rememberArchiveNeedsSoftware(url)
                 android.util.Log.w(TAG, "software rescue: no frame on the hardware decoder, restarting in software decode")
                 onSoftwareRescue?.invoke(url, isArchiveItem)
                 return@NoFrameWatchdog
@@ -370,7 +374,7 @@ class ExoSubtitleEngine(
      *  [fallback] = engine-fallback playback after a terminal mpv failure: no subtitle is auto-selected
      *  (pass subLang = null, subTypeIndex = -1) and errors are worded as engine failures. */
     fun start(
-        url: String, positionMs: Long, surface: Surface, subLang: String?, subTypeIndex: Int,
+        url: String, positionMs: Long, surface: Surface?, subLang: String?, subTypeIndex: Int,
         fallback: Boolean = false,
         // External subtitle files to side-load from the first prepare (engine toggle carry-over);
         // [selectExternalLabel] names the one to select, or null to attach them all unselected.
@@ -455,7 +459,9 @@ class ExoSubtitleEngine(
     }
 
     private fun buildMediaItem(url: String): MediaItem {
-        val builder = MediaItem.Builder().setUri(url)
+        // A raw path can contain URI delimiters in its filename. Only encode filesystem paths.
+        val uri = if (url.startsWith('/')) android.net.Uri.fromFile(java.io.File(url)) else url.toUri()
+        val builder = MediaItem.Builder().setUri(uri)
         // A protected item. Single-session: a film's content key does not rotate, unlike a live
         // channel's, so there is nothing to renew mid-playback.
         drmConfig?.let { builder.setDrmConfiguration(it.toMediaDrmConfiguration(multiSession = false)) }
@@ -748,7 +754,11 @@ class ExoSubtitleEngine(
                     DefaultMediaSourceFactory(dataSource, extractors),
                     androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource)
                         .setPlaylistParserFactory(SdrVariants.ParserFactory { true }),
-                ) { preferSdr }.setDrmSessionManagerProvider(tv.own.owntv.core.drm.InlineClearKeyDrmProvider),
+                ) { preferSdr }.setDrmSessionManagerProvider(
+                    tv.own.owntv.core.drm.InlineClearKeyDrmProvider(
+                        OkHttpDataSource.Factory(client).setUserAgent(HttpClient.DEFAULT_USER_AGENT),
+                    ),
+                ),
             )
             .setLoadControl(loadControl)
             .setTrackSelector(trackSelector)
@@ -861,7 +871,7 @@ class ExoSubtitleEngine(
 
     private val boost = VolumeBoost { android.util.Log.i(TAG, it) }
 
-    /** Called on a ~0.5s tick by [OwnTVPlayer] while active, so the HUD scrubber advances. */
+    /** Called on the player's 1 s tick by [OwnTVPlayer] while active, so the HUD scrubber advances. */
     fun emitPositionDuration() {
         val p = player ?: return
         val dur = p.duration.let { if (it == C.TIME_UNSET) 0L else it }

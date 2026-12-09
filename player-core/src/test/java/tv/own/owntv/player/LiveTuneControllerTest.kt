@@ -14,6 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.SourceEntity
+import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.player.EnginePreference
 import tv.own.owntv.core.stalker.ReconnectUrlProvider
 
@@ -40,9 +41,12 @@ class LiveTuneControllerTest {
         var mpvWatch: CompletableDeferred<MpvOutcome>? = null
         /** Set before the watch opens to fail the channel later, after it has played. */
         var exoLaterFailure: CompletableDeferred<String>? = null
+        /** mpv's release wait runs out with the stream still held (a core stuck in a network read). */
+        var mpvReleaseTimesOut = false
 
         override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) {
             exoUrl = url
+            exoFailed = false // a new load clears the engine's error, as the real one does
             log += "exo:$url"
             order += "exo-open"
         }
@@ -54,15 +58,15 @@ class LiveTuneControllerTest {
         override suspend fun watchExo(
             channelName: String,
             stillOurs: () -> Boolean,
-            handOver: suspend (String) -> Unit,
+            handOver: suspend (HandOver) -> Unit,
             onOpened: () -> Unit,
             postponeDeadline: (Long) -> Unit,
             log: (String) -> Unit,
         ) {
             val d = CompletableDeferred<String?>().also { exoWatch = it }
             val reason = d.await()
-            if (reason == null) onOpened() else if (stillOurs()) handOver(reason)
-            if (reason == null) exoLaterFailure?.let { val r = it.await(); if (stillOurs()) handOver(r) }
+            if (reason == null) onOpened() else if (stillOurs()) handOver(HandOver(reason))
+            if (reason == null) exoLaterFailure?.let { val r = it.await(); if (stillOurs()) handOver(HandOver(r)) }
         }
 
         override fun mpvPlay(url: String, request: LiveRequest) {
@@ -74,6 +78,7 @@ class LiveTuneControllerTest {
             mpvHasStream = false
         }
         override suspend fun mpvStopAndAwaitRelease() {
+            if (mpvReleaseTimesOut) { delay(1_500); return }
             if (mpvHasStream) order += "mpv-released"
             mpvHasStream = false
         }
@@ -82,6 +87,10 @@ class LiveTuneControllerTest {
             val d = CompletableDeferred<MpvOutcome>().also { mpvWatch = it }
             return withTimeoutOrNull(timeoutMs) { d.await() }
         }
+        /** Complete to make mpv fail for good after it opened. */
+        var mpvLaterFailure: CompletableDeferred<String>? = null
+        override suspend fun awaitMpvFailure(): String =
+            CompletableDeferred<String>().also { mpvLaterFailure = it }.await()
         override fun setReconnectProvider(provider: ReconnectUrlProvider?) {}
     }
 
@@ -91,13 +100,22 @@ class LiveTuneControllerTest {
         var sourceDelayMs = 0L
         val pins = mutableListOf<Boolean>()
         val events = mutableListOf<PlayerFailureReason>()
+        /** A Stalker playlist: every play mints a link, answered in turn from [links]. */
+        var stalker = false
+        val links = ArrayDeque<String?>()
+        var resolveCalls = 0
+        var downloadHolds = false
 
         override suspend fun sourceOf(sourceId: Long): SourceEntity? {
             if (sourceDelayMs > 0) delay(sourceDelayMs)
-            return null
+            return if (stalker) SourceEntity(id = sourceId, name = "portal", type = SourceType.STALKER, url = "http://portal.invalid/") else null
         }
-        override fun needsResolve(source: SourceEntity?) = false
-        override suspend fun resolve(source: SourceEntity, cmd: String): String? = null
+        override fun needsResolve(source: SourceEntity?) = stalker && source != null
+        override suspend fun resolve(source: SourceEntity, cmd: String): String? {
+            resolveCalls++
+            return links.removeFirstOrNull()
+        }
+        override fun downloadHoldsOnlyStream(sourceId: Long) = downloadHolds
         override suspend fun enginePin(channel: ChannelEntity): Boolean? = null
         override suspend fun pin(channel: ChannelEntity, onMpv: Boolean) { pins += onMpv }
         override suspend fun globalPreference() = preference
@@ -180,9 +198,12 @@ class LiveTuneControllerTest {
         assertTrue(host.events.isEmpty())
     }
 
-    /** A channel plays, its ladder budget runs out, then it stalls for good with nothing left to try. */
-    private fun TestScope.stallAfterPlayingWithNoFallback(engines: FakeEngines) {
-        val host = FakeHost(this).apply { budgetSecs = 10 }
+    /** A channel plays, its ladder budget runs out, then it stalls for good. */
+    private fun TestScope.stallAfterPlaying(
+        engines: FakeEngines,
+        preference: EnginePreference = EnginePreference.EXO_FIRST,
+    ): FakeHost {
+        val host = FakeHost(this).apply { budgetSecs = 10; this.preference = preference }
         val c = controller(engines, host)
         c.tune(channel(6))
         runCurrent()
@@ -191,28 +212,73 @@ class LiveTuneControllerTest {
         advanceTimeBy(60_000)
         later.complete("played, then stalled for 18s without recovering")
         advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        return host
     }
 
     @Test
     fun `with nothing left to try, ExoPlayer's own reconnects are left running`() = runTest {
         val engines = FakeEngines().apply { exoStillReconnecting = true }
-        stallAfterPlayingWithNoFallback(engines)
+        stallAfterPlaying(engines, EnginePreference.EXO_ONLY)
         assertFalse(engines.log.contains("exo-abandon"))
     }
 
     @Test
     fun `with nothing left to try and ExoPlayer out of reconnects, the tune is abandoned`() = runTest {
         val engines = FakeEngines()
-        stallAfterPlayingWithNoFallback(engines)
+        stallAfterPlaying(engines, EnginePreference.EXO_ONLY)
         assertEquals("exo-abandon", engines.log.last())
     }
 
     @Test
     fun `a stream ExoPlayer cannot play after it opened goes to mpv, budget or not`() = runTest {
         val engines = FakeEngines().apply { exoContentBroken = true }
-        stallAfterPlayingWithNoFallback(engines)
+        stallAfterPlaying(engines)
         assertTrue(engines.log.any { it.startsWith("mpv:") })
         assertFalse(engines.log.contains("exo-abandon"))
+    }
+
+    @Test
+    fun `a channel ExoPlayer played and then lost gets mpv once, long after the budget`() = runTest {
+        val engines = FakeEngines().apply { exoStillReconnecting = true }
+        val host = stallAfterPlaying(engines)
+        assertTrue("mpv gets it: ${engines.log}", engines.log.contains("mpv:${channel(6).streamUrl}"))
+        assertFalse(engines.log.contains("exo-abandon"))
+        // mpv never opens it either: the fresh budget ends it, with no second trip to ExoPlayer.
+        advanceTimeBy(10_001)
+        assertEquals("mpv-abandon", engines.log.last())
+        assertEquals(1, engines.log.count { it.startsWith("exo:") })
+        assertEquals(PlayerFailureReason.LIVE_NO_FALLBACK, host.events.last())
+    }
+
+    @Test
+    fun `a rung climbed after the channel had opened is bounded by the give-up time again`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { budgetSecs = 10 }
+        val c = controller(engines, host)
+        c.tune(channel(41))
+        runCurrent()
+        val later = CompletableDeferred<String>().also { engines.exoLaterFailure = it }
+        engines.exoWatch!!.complete(null) // opened: the alarm stands down
+        advanceTimeBy(2_000)
+        later.complete("played, then stalled for 18s without recovering")
+        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        assertFalse(c.liveOnExo.value)
+        // mpv never opens it. Its own open timeout is 35 s; "Give up after" (10 s) ends it first.
+        advanceTimeBy(10_000)
+        assertEquals("mpv-abandon", engines.log.last())
+        assertEquals(PlayerFailureReason.LIVE_NO_FALLBACK, host.events.last())
+    }
+
+    @Test
+    fun `a saved copy that failed to start leaves playing directly at least the smallest budget`() {
+        // 15 s budget, 12 s spent waiting for the copy: the direct play still gets 15 s, not 3 s.
+        assertEquals(12_000L - 15_000L + 15_000L, LiveTuneController.budgetStartAfterFailedCopy(0L, 12_000L, 15_000L))
+        // 60 s budget, 12 s spent: 48 s are left anyway, nothing moves.
+        assertEquals(0L, LiveTuneController.budgetStartAfterFailedCopy(0L, 12_000L, 60_000L))
+        // A playlist's own 10 s budget: never stretched past itself.
+        assertEquals(12_000L, LiveTuneController.budgetStartAfterFailedCopy(0L, 12_000L, 10_000L))
+        // "Never": no budget to protect.
+        assertEquals(0L, LiveTuneController.budgetStartAfterFailedCopy(0L, 12_000L, LiveLadder.NO_BUDGET))
     }
 
     @Test
@@ -308,6 +374,41 @@ class LiveTuneControllerTest {
     }
 
     @Test
+    fun `the engine button during an automatic hand-over to mpv leaves only ExoPlayer playing`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        c.tune(channel(13))
+        runCurrent()
+        engines.exoWatch!!.complete("boom")
+        runCurrent() // the hand-over to mpv is now waiting for ExoPlayer's decoder
+        assertFalse(c.liveOnExo.value)
+        c.toggleEngine() // reads "on mpv", so it goes back to ExoPlayer
+        advanceTimeBy(5_000)
+        assertTrue(c.liveOnExo.value)
+        assertFalse("the hand-over it replaced must never reach mpv", engines.log.any { it.startsWith("mpv:") })
+        assertEquals(2, engines.log.count { it.startsWith("exo:") })
+    }
+
+    @Test
+    fun `ExoPlayer still gets the channel after mpv fails on a one-session panel that is slow to release`() = runTest {
+        LiveStreamQuirks.clearForTest()
+        try {
+            val engines = FakeEngines().apply { mpvReleaseTimesOut = true }
+            LiveStreamQuirks.rememberSessionLimit(channel(22).streamUrl)
+            val host = FakeHost(this).apply { preference = EnginePreference.MPV_FIRST; budgetSecs = 0 }
+            val c = controller(engines, host)
+            c.tune(channel(22))
+            runCurrent()
+            engines.mpvWatch!!.complete(MpvOutcome(opened = false, error = "nope"))
+            advanceTimeBy(10_000)
+            assertTrue(c.liveOnExo.value)
+            assertTrue("ExoPlayer must be asked to play: ${engines.log}", engines.log.contains("exo:${channel(22).streamUrl}"))
+        } finally {
+            LiveStreamQuirks.clearForTest()
+        }
+    }
+
+    @Test
     fun `a tune on mpv with nothing on ExoPlayer does not wait for a decoder`() = runTest {
         val engines = FakeEngines()
         val host = FakeHost(this).apply { preference = EnginePreference.MPV_FIRST }
@@ -358,6 +459,236 @@ class LiveTuneControllerTest {
         } finally {
             LiveStreamQuirks.clearForTest()
         }
+    }
+
+    @Test
+    fun `hiding the app while a channel opens starts no engine, and the return tunes it again`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { budgetSecs = 10 }
+        val c = controller(engines, host)
+        c.tune(channel(30))
+        runCurrent()
+        val watch = engines.exoWatch!!
+        assertTrue("a full-screen channel is brought back by the tuner", c.onHidden())
+        engines.exoStop() // the engines free themselves in the same call
+        watch.complete("ExoPlayer never opened it")
+        advanceTimeBy(60_000)
+        assertEquals("nothing may start behind the launcher", listOf("exo:${channel(30).streamUrl}"), engines.log)
+        assertTrue(host.events.isEmpty())
+        c.onVisible()
+        runCurrent()
+        assertEquals(2, engines.log.count { it == "exo:${channel(30).streamUrl}" })
+        assertTrue(c.liveOnExo.value)
+    }
+
+    @Test
+    fun `hiding the app during a hand-over to mpv keeps mpv closed`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        c.tune(channel(31))
+        runCurrent()
+        engines.exoWatch!!.complete("boom")
+        runCurrent() // the hand-over to mpv is waiting for ExoPlayer's decoder
+        c.onHidden()
+        advanceTimeBy(5_000)
+        assertFalse(engines.log.any { it.startsWith("mpv:") })
+    }
+
+    @Test
+    fun `a tune asked for while the app is hidden opens only on return`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        assertFalse("nothing full screen, nothing to bring back", c.onHidden())
+        c.tune(channel(32))
+        advanceTimeBy(5_000)
+        assertTrue(engines.log.isEmpty())
+        c.onVisible()
+        runCurrent()
+        assertEquals(listOf("exo:${channel(32).streamUrl}"), engines.log)
+    }
+
+    @Test
+    fun `a channel stopped while the app is hidden does not come back`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        c.tune(channel(33))
+        runCurrent()
+        c.onHidden()
+        c.stop() // the relock check sealed its category
+        c.onVisible()
+        advanceTimeBy(5_000)
+        assertEquals(1, engines.log.count { it.startsWith("exo:") })
+    }
+
+    @Test
+    fun `the profile gate's discard ends the hidden state`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        c.tune(channel(34))
+        runCurrent()
+        c.stop()
+        c.onHidden()
+        c.discardBackgroundRestore()
+        c.tune(channel(35))
+        runCurrent()
+        assertEquals("exo:${channel(35).streamUrl}", engines.log.last())
+    }
+
+    @Test
+    fun `mpv losing a channel after playing offers it to ExoPlayer exactly once`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { preference = EnginePreference.MPV_FIRST; budgetSecs = 10 }
+        val c = controller(engines, host)
+        c.tune(channel(36))
+        runCurrent()
+        engines.mpvWatch!!.complete(MpvOutcome(opened = true, error = null))
+        advanceTimeBy(60_000) // long past the opening budget
+        engines.mpvLaterFailure!!.complete("LostConnection")
+        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        assertTrue(c.liveOnExo.value)
+        assertEquals(1, engines.log.count { it.startsWith("exo:") })
+        engines.exoWatch!!.complete("ExoPlayer never opened it")
+        advanceTimeBy(5_000)
+        // Nothing left to try: ExoPlayer's failure stays on screen, with no second trip to mpv.
+        assertEquals("exo-abandon", engines.log.last())
+        assertEquals(1, engines.log.count { it.startsWith("exo:") })
+        assertEquals(1, engines.log.count { it.startsWith("mpv:") })
+    }
+
+    @Test
+    fun `mpv losing a channel the user put on mpv only stays on its error`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { preference = EnginePreference.MPV_ONLY }
+        val c = controller(engines, host)
+        c.tune(channel(37))
+        runCurrent()
+        engines.mpvWatch!!.complete(MpvOutcome(opened = true, error = null))
+        runCurrent()
+        engines.mpvLaterFailure!!.complete("LostConnection")
+        advanceTimeBy(5_000)
+        assertFalse(engines.log.any { it.startsWith("exo:") })
+        assertTrue(host.events.isEmpty())
+    }
+
+    @Test
+    fun `a panel whose certificate ExoPlayer refused in an earlier run opens on mpv, once the lessons are loaded`() = runTest {
+        LiveStreamQuirks.clearForTest()
+        try {
+            val stored = CompletableDeferred<String>()
+            LiveStreamQuirks.startPersisting(backgroundScope, read = { stored.await() }, write = {})
+            val engines = FakeEngines()
+            val c = controller(engines, FakeHost(this))
+            c.tune(channel(40))
+            advanceTimeBy(1_000)
+            assertTrue("nothing opens before the lessons are in", engines.log.isEmpty())
+            val host = LiveStreamQuirks.hostKey(channel(40).streamUrl)
+            stored.complete("UNTRUSTED_CERTIFICATE\t$host\t${System.currentTimeMillis()}")
+            runCurrent()
+            assertEquals(listOf("mpv:${channel(40).streamUrl}"), engines.log)
+        } finally {
+            LiveStreamQuirks.clearForTest()
+        }
+    }
+
+    @Test
+    fun `a portal that gives no link moves the tune on, with the channel being left silenced`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { stalker = true; links += "http://minted.invalid/1" }
+        val c = controller(engines, host)
+        c.tune(channel(50))
+        runCurrent()
+        assertEquals("exo:http://minted.invalid/1", engines.log.last())
+        host.links += null // channel 51's link
+        host.links += "http://minted.invalid/51" // what the next rung mints
+        c.tune(channel(51))
+        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        assertTrue("the old channel is silenced before minting: ${engines.log}", "exo-mute" in engines.log)
+        assertEquals(null, engines.exoUrl)
+        assertEquals("mpv:http://minted.invalid/51", engines.log.last())
+        assertEquals(PlayerFailureReason.LIVE_FALLBACK, host.events.last())
+    }
+
+    @Test
+    fun `a portal that gives mpv no link moves the tune on to ExoPlayer`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply {
+            stalker = true
+            preference = EnginePreference.MPV_FIRST
+            links += null
+            links += "http://minted.invalid/52"
+        }
+        val c = controller(engines, host)
+        c.tune(channel(52))
+        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        assertTrue(c.liveOnExo.value)
+        assertEquals("exo:http://minted.invalid/52", engines.log.last())
+    }
+
+    @Test
+    fun `no preview while a channel is full screen on mpv`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { preference = EnginePreference.MPV_FIRST }
+        val c = controller(engines, host)
+        c.tune(channel(53))
+        runCurrent()
+        c.preview(channel(54), muted = true)
+        runCurrent()
+        assertFalse(engines.log.any { it.startsWith("exo:") })
+    }
+
+    @Test
+    fun `a Stalker preview the download guard blocks mints no link`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { stalker = true; downloadHolds = true; links += "http://minted.invalid/55" }
+        val c = controller(engines, host)
+        c.preview(channel(55), muted = true)
+        runCurrent()
+        assertEquals(0, host.resolveCalls)
+        assertTrue(c.previewBlockedSingleSession.value)
+        assertTrue(engines.log.isEmpty())
+    }
+
+    @Test
+    fun `a zap during the playlist lookup never lets the old tune's alarm fire`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { budgetSecs = 10 }
+        val c = controller(engines, host)
+        c.tune(channel(56))
+        advanceTimeBy(9_950) // channel 56 never opens; its alarm is due at 10 s
+        host.sourceDelayMs = 200
+        c.tune(channel(57))
+        advanceTimeBy(150) // past the old alarm, still inside channel 57's lookup
+        assertFalse(engines.log.contains("exo-abandon"))
+        assertTrue(host.events.isEmpty())
+    }
+
+    @Test
+    fun `a failed preview on a channel with ExoPlayer as its only rung opens on ExoPlayer again`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { preference = EnginePreference.EXO_ONLY }
+        val c = controller(engines, host)
+        c.preview(channel(58), muted = true)
+        runCurrent()
+        engines.exoFailed = true
+        c.tune(channel(58))
+        runCurrent()
+        assertTrue(c.liveOnExo.value)
+        assertEquals(2, engines.log.count { it == "exo:${channel(58).streamUrl}" })
+        assertFalse(engines.log.contains("exo-abandon") || engines.log.contains("mpv-abandon"))
+    }
+
+    @Test
+    fun `a preview of one entry is not promoted for another entry with the same address`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        val first = channel(59)
+        val second = first.copy(id = 60, name = "ch60")
+        c.preview(first, muted = true)
+        runCurrent()
+        c.tune(second)
+        runCurrent()
+        assertEquals(2, engines.log.count { it == "exo:${first.streamUrl}" })
+        assertFalse(engines.log.contains("exo-unmute"))
     }
 
     @Test

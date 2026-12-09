@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Rakam tuşları kanal değiştirir</string>
     <string name="settings_player_number_keys_tune_description">Canlı oynatıcıda kanal numarası yazın</string>
     <string name="settings_help_player_number_keys_tune">O kanala geçmek için tam ekran canlı oynatıcıda kumandadan bir kanal numarası yazın. Rakam tuşlarını kumanda kısayollarınıza bırakmak için kapatın. Numara yazmak için ayrıca Canlı TV ayarlarında Kanal numaraları açık olmalıdır.</string>
+    <string name="settings_player_dpad_up_down">Yön tuşu Yukarı/Aşağı</string>
+    <string name="settings_player_dpad_up_down_description">Canlı oynatıcıda Yukarı ve Aşağı ne yapar</string>
+    <string name="settings_help_player_dpad_up_down">Tam ekran canlı oynatıcıda Yukarı ve Aşağı kanal değiştirir. Aşağı ile kontrolleri göstermek ve Yukarı ile son izlenen kanalları açmak için Kontroller ve son izlenenler\'i, iki tuşun da hiçbir şey yapmaması için Kapalı\'yı seçin. CH+ ve CH− her zaman kanal değiştirir.</string>
+    <string name="settings_player_dpad_zap">Kanal değiştir</string>
+    <string name="settings_player_dpad_controls_history">Kontroller ve son izlenenler</string>
     <string name="settings_player_ok_channel_list">Kanal listesi</string>
     <string name="settings_player_ok_guide">Rehber</string>
     <string name="settings_player_ok_programme_info">Program bilgisi</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Son öğelere doğru sayfala</string>
     <string name="settings_remote_action_jump_first">İlk öğeye git</string>
     <string name="settings_remote_action_jump_last">Son öğeye git</string>
+    <string name="settings_remote_action_toggle_favorite">Favorilere ekle veya kaldır</string>
+    <string name="settings_remote_action_record_or_download">Kaydet veya indir</string>
     <string name="settings_large_skips_warning">Büyük atlama değerleri kısa listelerin sonunu aşar ve düşük donanımlı TV\'lerde geçişlerin fazla sıçramalı hissedilmesine neden olabilir.</string>
     <string name="settings_weather">Hava durumu</string>
     <string name="settings_show_weather">Hava durumunu göster</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Dakika</string>
     <string name="settings_allowance_hour">Saat</string>
     <string name="settings_allowance_day">Gün</string>
+    <string name="settings_allowance_unlimited">Günlük sınır yok</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> kaldı</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> kaldı</item>
@@ -1175,6 +1183,16 @@
     <string name="settings_data_saver">Veri tasarrufu</string>
     <string name="settings_data_saver_description">Mobil veriyle yayın açma</string>
     <string name="settings_gesture_sensitivity">Hareket hassasiyeti</string>
+    <string name="settings_swipe_sideways_live">Canlı TV\'de sola veya sağa kaydırma</string>
+    <string name="settings_swipe_sideways_live_description">Geri izlemede geri sar veya önceki ya da sonraki kanala geç</string>
+    <string name="settings_swipe_sideways_seek">Geri ve ileri sarma</string>
+    <string name="settings_swipe_sideways_channel">Önceki veya sonraki kanal</string>
+    <string name="settings_swipe_down">Aşağı kaydırma</string>
+    <string name="settings_swipe_down_description">Oynatıcıyı küçült veya Canlı TV\'de kanal listesini aç</string>
+    <string name="settings_swipe_down_mini_player">Mini oynatıcı</string>
+    <string name="settings_swipe_down_channels">Kanal listesi</string>
+    <string name="settings_swipe_levels">Kaydırarak parlaklık ve ses düzeyi</string>
+    <string name="settings_swipe_levels_description">Parlaklık için sol kenarda, ses düzeyi için sağ kenarda kaydırın</string>
     <string name="settings_downloads_wifi_only">Yalnızca Wi-Fi ile indir</string>
     <string name="settings_downloads_wifi_only_description">Mobil veri kullanmak yerine Wi-Fi bekle</string>
     <string name="settings_mini_player_style_description">Gezinirken oynatmanın sizi nasıl izlediği</string>
@@ -1532,7 +1550,7 @@
     <string name="settings_line_measured_stats">Canlı fps, bit hızı ve düşen kareler</string>
     <string name="settings_line_logging">Hata raporları için tam iz</string>
     <string name="settings_help_profiles">Her izleyicinin kendi favorileri, izleme geçmişi, devam noktaları ve Ana sayfa satırları olur. Çocuk modu yalnızca izin verdiğiniz kategorileri gösterir; PIN başkalarının profili açmasını engeller.</string>
-    <string name="settings_help_playlists">Bir bağlantıdan, Xtream girişinden, Stalker portalından veya dosyadan oynatma listesi ekleyin, yeniden eşitleyin ya da kaldırın.</string>
+    <string name="settings_help_playlists">Bir bağlantıdan, Xtream girişinden, Stalker portalından, Jellyfin sunucusundan veya dosyadan oynatma listesi ekleyin, yeniden eşitleyin ya da kaldırın.</string>
     <string name="settings_help_epg_sources">Bir XMLTV rehber kaynağını bağlantısıyla ekleyin, yenileyin veya kaldırın. Kaynaklar TV Rehberi’ni ve Canlı TV’deki program satırlarını doldurur.</string>
     <string name="settings_help_guide_days">Rehberin ileriye dönük kaç günlük programı sakladığı. Daha az gün, daha hızlı yenileme ve daha küçük veritabanı demektir.</string>
     <string name="settings_help_catchup_timezone">Geriye dönük izleme, programları sağlayıcınızın arşivinden oynatır. Otomatik, sağlayıcınızın bildirdiği saat dilimini, bildirmiyorsa TV’nin kendi saatini kullanır; yine de yanlış saatte başlıyorsa sabit bir UTC farkı seçin. Hangi oynatıcının kullanılacağını da burada seçersiniz.</string>
@@ -1643,9 +1661,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Formu başka bir cihazın tarayıcısında doldurun</string>
     <string name="settings_add_type_here">Buraya yazın</string>
-    <string name="settings_line_add_type_here">Kumandayla Xtream, M3U veya Stalker</string>
+    <string name="settings_line_add_type_here">Kumandayla Xtream, M3U, Stalker veya Jellyfin</string>
     <string name="settings_help_add_from_phone">Aynı Wi-Fi’daki herhangi bir cihazın tarayıcısında — telefon, bilgisayar veya başka bir TV — adresi açın ya da kodu tarayın, listenizi orada doldurup buraya gönderin. Kumandayla URL yazmaktan çok daha hızlı.</string>
-    <string name="settings_help_add_type_here">Kumandayla bir Xtream girişi, M3U adresi veya Stalker portalı yazın, ardından içe aktarmayı panelden başlatın.</string>
     <string name="settings_remote_waiting">Diğer cihaz bekleniyor</string>
     <string name="settings_remote_nothing_yet">Henüz bir şey alınmadı</string>
     <string name="settings_remote_new_pin">Yeni PIN</string>
@@ -1657,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Bu oynatma listesini aynı Wi-Fi ağındaki bir telefon, tablet veya bilgisayarın tarayıcısında açar. Parolalar, MAC adresleri ve M3U liste adresleri orada asla gösterilmez: korumak için boş bırakın. Gönderdikleriniz bu ekranı doldurur ve siz Kaydet’e basana kadar hiçbir şey değişmez.</string>
     <string name="settings_key_stop_back">Durdur ve geri dön</string>
     <string name="settings_source_type">Tür</string>
-    <string name="settings_line_source_type">Xtream, M3U veya Stalker portalı</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker portalı veya Jellyfin</string>
     <string name="settings_choose_local_file">Yerel dosya seç…</string>
     <string name="settings_line_local_file">Bu TV’deki .m3u veya .m3u8</string>
     <string name="settings_form_optional">İsteğe bağlı</string>
@@ -1728,7 +1745,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Saat dilimi</string>
     <string name="settings_help_add_from_phone_mobile">Aynı Wi-Fi’daki herhangi bir cihazın — bilgisayar, tablet veya TV — tarayıcısında adresi açın ya da kodu tarayın, oynatma listenizi orada doldurup buraya gönderin. Telefonda URL yazmaktan çok daha hızlı.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U veya Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker veya Jellyfin</string>
     <string name="setup_local_file_hint_mobile">Bu telefondaki .m3u veya .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kaynak</item>
@@ -1742,7 +1759,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Bir satırı basılı tutun: Yeniden adlandır · Taşı · Gizle · ya da birçoğunu birden değiştirmek için bir aralık başlatın.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Kanal değiştirmek için bir numara yazın</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker ekle, yeniden eşitle veya kaldır</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin ekle, yeniden eşitle veya kaldır</string>
     <string name="settings_line_accent_mobile">Düğmeleri, vurguları ve çubukları her yerde renklendirir</string>
     <string name="settings_line_glass_bg_mobile">Buzlu çubuklar ve paneller, arka plan resmi</string>
     <string name="settings_line_popup_size_mobile">Panelleri ve menüleri metni değiştirmeden ölçekler</string>
@@ -1774,4 +1791,34 @@
         <item quantity="one"><xliff:g id="count">%1$s</xliff:g> kanalda geçmiş yayın</item>
         <item quantity="other"><xliff:g id="count">%1$s</xliff:g> kanalda geçmiş yayın</item>
     </plurals>
+    <string name="settings_skip_group">Giriş ve jeneriği atla</string>
+    <string name="settings_skip_intro">Giriş</string>
+    <string name="settings_skip_recap">Özet</string>
+    <string name="settings_skip_credits">Kapanış jeneriği</string>
+    <string name="settings_skip_preview">Fragman</string>
+    <string name="settings_line_skip_part">Kapalı, bir düğme veya otomatik atla</string>
+    <string name="settings_skip_part_description">Bu bölüm oynarken ne olacağı. Süreler, izleyicilerin paylaştığı TheIntroDB’den gelir; film ve dizi ayrıntılarıyla eşleşen filmler ve bölümler için.</string>
+    <string name="settings_skip_mode_button">Düğme göster</string>
+    <string name="settings_skip_mode_auto">Otomatik atla</string>
+    <string name="settings_skip_button_show">Atla düğmesi</string>
+    <string name="settings_line_skip_button_show">Düğmenin ekranda ne kadar kalacağı</string>
+    <string name="settings_skip_button_start">İlk 10 saniye</string>
+    <string name="settings_skip_button_start_30">İlk 30 saniye</string>
+    <string name="settings_skip_button_whole">Tüm bölüm</string>
+    <string name="settings_theintrodb_account">TheIntroDB hesabı</string>
+    <string name="settings_line_theintrodb">Daha fazla sorgu için isteğe bağlı anahtar</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API anahtarı</string>
+    <string name="settings_theintrodb_key_steps">Gerekmez: süreler anahtarsız çalışır. Kendi anahtarınızı kullanmak için theintrodb.org’da oturum açın, “Docs” sayfasını açın ve “Your API Key” değerini kopyalayın.</string>
+    <string name="settings_theintrodb_check">Anahtarı denetle</string>
+    <string name="settings_theintrodb_connected">Bağlı · gönderimler: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Anahtar yok · bu ağın ücretsiz kotası</string>
+    <string name="settings_theintrodb_invalid">Anahtar kabul edilmedi</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB’ye ulaşılamadı</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB anahtarı alındı</string>
+    <string name="settings_theintrodb_attribution">Atlama süreleri TheIntroDB ve topluluğu tarafından sağlanır. Bu ürün TheIntroDB tarafından onaylanmamıştır.</string>
+    <string name="settings_heading_metadata">Meta veriler</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Giriş, özet ve jeneriği atla</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB’de her film ve dizi yok: süreleri izleyiciler ekliyor. Eksik biri varsa kendin ekleyebilirsin; theintrodb.org’da oturum açıp süreleri gönder, herkes atla düğmesini alsın.</string>
 </resources>

@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Cijfertoetsen kiezen zenders</string>
     <string name="settings_player_number_keys_tune_description">Een zendernummer typen in de livespeler</string>
     <string name="settings_help_player_number_keys_tune">Typ een zendernummer op de afstandsbediening in de livespeler op volledig scherm om naar die zender te gaan. Zet dit uit om de cijfertoetsen vrij te houden voor je snelkoppelingen. Een nummer typen vraagt ook dat Zendernummers aan staat in de instellingen voor live-tv.</string>
+    <string name="settings_player_dpad_up_down">D-pad omhoog/omlaag</string>
+    <string name="settings_player_dpad_up_down_description">Wat Omhoog en Omlaag doen in de livespeler</string>
+    <string name="settings_help_player_dpad_up_down">In de livespeler op volledig scherm wisselen Omhoog en Omlaag van zender. Kies Bediening en recent bekeken om met Omlaag de bediening te tonen en met Omhoog je recent bekeken zenders te openen, of Uit zodat beide knoppen niets doen. CH+ en CH− wisselen altijd van zender.</string>
+    <string name="settings_player_dpad_zap">Zender wisselen</string>
+    <string name="settings_player_dpad_controls_history">Bediening en recent bekeken</string>
     <string name="settings_player_ok_channel_list">Zenderlijst</string>
     <string name="settings_player_ok_guide">Gids</string>
     <string name="settings_player_ok_programme_info">Programma-info</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Pagina naar laatste items</string>
     <string name="settings_remote_action_jump_first">Naar eerste item</string>
     <string name="settings_remote_action_jump_last">Naar laatste item</string>
+    <string name="settings_remote_action_toggle_favorite">Favoriet toevoegen of verwijderen</string>
+    <string name="settings_remote_action_record_or_download">Opnemen of downloaden</string>
     <string name="settings_large_skips_warning">Bij grote sprongen schiet je voorbij het einde van korte lijsten en kan de navigatie op minder krachtige tv\'s schokkerig aanvoelen.</string>
     <string name="settings_weather">Weer</string>
     <string name="settings_show_weather">Weer tonen</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Minuut</string>
     <string name="settings_allowance_hour">Uur</string>
     <string name="settings_allowance_day">Dag</string>
+    <string name="settings_allowance_unlimited">Geen daglimiet</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> over</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> over</item>
@@ -1175,6 +1183,16 @@
     <string name="settings_data_saver">Databesparing</string>
     <string name="settings_data_saver_description">Niet streamen via mobiele data</string>
     <string name="settings_gesture_sensitivity">Gevoeligheid van gebaren</string>
+    <string name="settings_swipe_sideways_live">Naar links of rechts vegen in Live-tv</string>
+    <string name="settings_swipe_sideways_live_description">Terugspoelen in Terugkijken, of naar de vorige of volgende zender gaan</string>
+    <string name="settings_swipe_sideways_seek">Terug- en vooruitspoelen</string>
+    <string name="settings_swipe_sideways_channel">Vorige of volgende zender</string>
+    <string name="settings_swipe_down">Omlaag vegen</string>
+    <string name="settings_swipe_down_description">De speler verkleinen, of in Live-tv de zenderlijst openen</string>
+    <string name="settings_swipe_down_mini_player">Minispeler</string>
+    <string name="settings_swipe_down_channels">Zenderlijst</string>
+    <string name="settings_swipe_levels">Helderheid en volume met vegen</string>
+    <string name="settings_swipe_levels_description">Veeg langs de linkerrand voor helderheid en de rechterrand voor volume</string>
     <string name="settings_downloads_wifi_only">Alleen downloaden via wifi</string>
     <string name="settings_downloads_wifi_only_description">Wachten op wifi in plaats van mobiele data gebruiken</string>
     <string name="settings_mini_player_style_description">Hoe het spelen met je meegaat terwijl je rondkijkt</string>
@@ -1532,7 +1550,7 @@
     <string name="settings_line_measured_stats">Live-fps, bitrate en verloren frames</string>
     <string name="settings_line_logging">Een volledig spoor voor foutmeldingen</string>
     <string name="settings_help_profiles">Elke kijker heeft eigen favorieten, kijkgeschiedenis, hervatpunten en rijen op Start. Kindermodus toont alleen de categorieën die je toestaat; een pincode voorkomt dat anderen het profiel openen.</string>
-    <string name="settings_help_playlists">Voeg een afspeellijst toe via een link, een Xtream-login, een Stalker-portaal of een bestand, synchroniseer hem opnieuw of verwijder hem.</string>
+    <string name="settings_help_playlists">Voeg een afspeellijst toe via een link, een Xtream-login, een Stalker-portaal, een Jellyfin-server of een bestand, synchroniseer hem opnieuw of verwijder hem.</string>
     <string name="settings_help_epg_sources">Voeg een XMLTV-gidsbron toe via de link, vernieuw hem of verwijder hem. Bronnen vullen de tv-gids en de programmaregels in Live tv.</string>
     <string name="settings_help_guide_days">Hoeveel dagen aan programma’s de gids vooruit bewaart. Minder dagen maken het vernieuwen sneller en de database kleiner.</string>
     <string name="settings_help_catchup_timezone">Terugkijken speelt programma’s af uit het archief van je aanbieder. Automatisch gebruikt de tijdzone die je aanbieder doorgeeft, of de klok van de tv als hij er geen doorgeeft; kies een vaste UTC-verschuiving als terugkijken nog steeds op het verkeerde moment begint. Hier kies je ook welke speler terugkijken gebruikt.</string>
@@ -1643,9 +1661,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Vul het formulier in een browser op een ander apparaat in</string>
     <string name="settings_add_type_here">Hier invoeren</string>
-    <string name="settings_line_add_type_here">Xtream, M3U of Stalker met de afstandsbediening</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker of Jellyfin met de afstandsbediening</string>
     <string name="settings_help_add_from_phone">Open het adres of scan de code in een browser op een apparaat op hetzelfde wifi-netwerk — telefoon, computer of een andere tv — vul daar je playlist in en stuur hem hierheen. Veel sneller dan een URL typen met de afstandsbediening.</string>
-    <string name="settings_help_add_type_here">Voer een Xtream-login, een M3U-adres of een Stalker-portaal in met de afstandsbediening en start de import vanuit het paneel.</string>
     <string name="settings_remote_waiting">Wachten op het andere apparaat</string>
     <string name="settings_remote_nothing_yet">Nog niets ontvangen</string>
     <string name="settings_remote_new_pin">Nieuwe pincode</string>
@@ -1657,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Opent deze playlist in een browser op een telefoon, tablet of computer op hetzelfde wifi-netwerk. Wachtwoorden, MAC-adressen en adressen van M3U-playlists worden daar nooit getoond: laat ze leeg om ze te houden. Wat je verzendt vult dit scherm, en er verandert niets tot je op Opslaan drukt.</string>
     <string name="settings_key_stop_back">Stoppen en terug</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream, M3U of Stalker-portaal</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portaal of Jellyfin</string>
     <string name="settings_choose_local_file">Lokaal bestand kiezen…</string>
     <string name="settings_line_local_file">.m3u of .m3u8 op deze tv</string>
     <string name="settings_form_optional">Optioneel</string>
@@ -1728,7 +1745,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Tijdzone</string>
     <string name="settings_help_add_from_phone_mobile">Open het adres of scan de code in een browser op een willekeurig apparaat op hetzelfde wifi-netwerk — een computer, tablet of tv —, vul daar je playlist in en stuur hem hierheen. Veel sneller dan een URL typen op een telefoon.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U of Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker of Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u of .m3u8 op deze telefoon</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> bron</item>
@@ -1742,7 +1759,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Houd een rij ingedrukt: Naam wijzigen · Verplaatsen · Verbergen · of begin een reeks om er veel tegelijk te wijzigen.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Typ een nummer om te zappen</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker toevoegen, opnieuw synchroniseren of verwijderen</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin toevoegen, opnieuw synchroniseren of verwijderen</string>
     <string name="settings_line_accent_mobile">Kleurt knoppen, markeringen en balken overal</string>
     <string name="settings_line_glass_bg_mobile">Matglazen balken en panelen, achtergrondafbeelding</string>
     <string name="settings_line_popup_size_mobile">Panelen en menu’s schalen zonder hun tekst te veranderen</string>
@@ -1774,4 +1791,34 @@
         <item quantity="one">terugkijken op <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">terugkijken op <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Intro en aftiteling overslaan</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Terugblik</string>
+    <string name="settings_skip_credits">Aftiteling</string>
+    <string name="settings_skip_preview">Vooruitblik</string>
+    <string name="settings_line_skip_part">Uit, een knop of automatisch overslaan</string>
+    <string name="settings_skip_part_description">Wat er gebeurt als dit deel speelt. De tijden komen van TheIntroDB, gedeeld door kijkers, voor films en afleveringen die met film- en seriedetails zijn gekoppeld.</string>
+    <string name="settings_skip_mode_button">Knop tonen</string>
+    <string name="settings_skip_mode_auto">Automatisch overslaan</string>
+    <string name="settings_skip_button_show">Overslaanknop</string>
+    <string name="settings_line_skip_button_show">Hoe lang de knop zichtbaar blijft</string>
+    <string name="settings_skip_button_start">Eerste 10 seconden</string>
+    <string name="settings_skip_button_start_30">Eerste 30 seconden</string>
+    <string name="settings_skip_button_whole">Hele deel</string>
+    <string name="settings_theintrodb_account">TheIntroDB-account</string>
+    <string name="settings_line_theintrodb">Optionele sleutel voor meer opzoekingen</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB-API-sleutel</string>
+    <string name="settings_theintrodb_key_steps">Niet nodig: de tijden werken zonder sleutel. Voor een eigen sleutel: log in op theintrodb.org, open ‘Docs’ en kopieer ‘Your API Key’.</string>
+    <string name="settings_theintrodb_check">Sleutel controleren</string>
+    <string name="settings_theintrodb_connected">Verbonden · inzendingen: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Geen sleutel · het gratis tegoed van dit netwerk</string>
+    <string name="settings_theintrodb_invalid">Sleutel niet geaccepteerd</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB is niet bereikbaar</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-sleutel ontvangen</string>
+    <string name="settings_theintrodb_attribution">De tijden om over te slaan komen van TheIntroDB en zijn community. Dit product wordt niet onderschreven door TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Intro, terugblik en aftiteling overslaan</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB heeft niet elke film en serie: de tijden worden door kijkers toegevoegd. Mist er een, dan kun je die zelf toevoegen: log in op theintrodb.org en stuur de tijden in, dan krijgt iedereen de overslaanknop.</string>
 </resources>

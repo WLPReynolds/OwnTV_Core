@@ -47,7 +47,7 @@ lifecycle = "2.11.0"
 media3 = "1.11.1"
 # libmpv (FFmpeg-based) — OwnTV's own build (ahXN00/OwnTV_libmpv): pinned mpv master, FFmpeg release, filters.
 # Versions are YYYY.MM.N; a new one arrives as a "Pin libmpv" pull request and waits for the device test.
-libmpv = "2026.11.0"
+libmpv = "2026.12.0"
 
 # --- Kotlin libs ---
 coroutines = "1.11.0"
@@ -63,6 +63,8 @@ zxing = "3.5.4"
 # Charset detection for local subtitle files — tiny, pure-Java
 # Mozilla universalchardet port; local .srt files are frequently Windows-125x, not UTF-8.
 juniversalchardet = "2.5.0"
+# XZ-compressed XMLTV guides (`.xml.xz`) — pure Java, no Android deps.
+xz = "1.12"
 
 # --- Test ---
 junit = "4.13.2"
@@ -72,11 +74,17 @@ orgJson = "20260814"
 # Test-only: Gson's streaming reader behind the JVM tests' stand-in for android.util.JsonReader
 # (the android.jar copy is a stub, so the Xtream/Stalker parsers could not be tested).
 gson = "2.11.0"
+# Test-only: the XmlPullParser Android itself ships (KXmlParser); android.jar has only the interface,
+# so the WebDAV folder listing could not be parsed in a JVM test.
+kxml2 = "2.3.0"
 junitExt = "1.3.0"
 # The instrumentation runner itself. `androidx.test.ext:junit` does NOT pull it in, so without this
 # every instrumentation test crashed before its first line with ClassNotFoundException on
 # AndroidJUnitRunner — the suite has never actually run.
 androidxTestRunner = "1.7.0"
+# Test-only: Android's framework on the JVM, so the player engines (which need a Context, a settings
+# store and Media3's test player) can be driven by unit tests. Never reaches either app.
+robolectric = "4.18.1"
 
 [libraries]
 # Core
@@ -124,6 +132,7 @@ zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" 
 
 # Charset detection for local subtitle files.
 juniversalchardet = { group = "com.github.albfernandez", name = "juniversalchardet", version.ref = "juniversalchardet" }
+xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }
 
 # Networking (M3U/Xtream fetch)
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
@@ -146,8 +155,12 @@ koin-android = { group = "io.insert-koin", name = "koin-android" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+kxml2 = { group = "net.sf.kxml", name = "kxml2", version.ref = "kxml2" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitExt" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+androidx-media3-test-utils = { group = "androidx.media3", name = "media3-test-utils", version.ref = "media3" }
+androidx-media3-test-utils-robolectric = { group = "androidx.media3", name = "media3-test-utils-robolectric", version.ref = "media3" }
 
 [plugins]
 # :core and :player-core are Android libraries, not applications.

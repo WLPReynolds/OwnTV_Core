@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">أزرار الأرقام تغيّر القناة</string>
     <string name="settings_player_number_keys_tune_description">اكتب رقم قناة في مشغّل البث المباشر</string>
     <string name="settings_help_player_number_keys_tune">اكتب رقم قناة من جهاز التحكم في مشغّل البث المباشر بملء الشاشة للانتقال إلى تلك القناة. عطّل هذا لترك أزرار الأرقام لاختصارات جهاز التحكم. تتطلب كتابة الرقم أيضًا تفعيل أرقام القنوات في إعدادات البث التلفزيوني المباشر.</string>
+    <string name="settings_player_dpad_up_down">أعلى/أسفل في لوحة الاتجاهات</string>
+    <string name="settings_player_dpad_up_down_description">ما يفعله زرّا أعلى وأسفل في مشغّل البث المباشر</string>
+    <string name="settings_help_player_dpad_up_down">في مشغّل البث المباشر بملء الشاشة، يغيّر زرّا أعلى وأسفل القناة. اختر عناصر التحكم والمشاهدة مؤخرًا ليُظهر زر أسفل عناصر التحكم ويفتح زر أعلى القنوات التي شاهدتها مؤخرًا، أو معطّل كي لا يفعل الزرّان شيئًا. يغيّر CH+ وCH− القناة دائمًا.</string>
+    <string name="settings_player_dpad_zap">تغيير القناة</string>
+    <string name="settings_player_dpad_controls_history">عناصر التحكم والمشاهدة مؤخرًا</string>
     <string name="settings_player_ok_channel_list">قائمة القنوات</string>
     <string name="settings_player_ok_guide">الدليل</string>
     <string name="settings_player_ok_programme_info">معلومات البرنامج</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">التنقل نحو العناصر الأخيرة</string>
     <string name="settings_remote_action_jump_first">الانتقال إلى أول عنصر</string>
     <string name="settings_remote_action_jump_last">الانتقال إلى آخر عنصر</string>
+    <string name="settings_remote_action_toggle_favorite">إضافة إلى المفضّلة أو إزالتها</string>
+    <string name="settings_remote_action_record_or_download">تسجيل أو تنزيل</string>
     <string name="settings_large_skips_warning">قد تتجاوز قيم التخطي الكبيرة القوائم القصيرة وقد تبدو الحركة متقطعة على أجهزة التلفزيون منخفضة الإمكانات.</string>
     <string name="settings_weather">الطقس</string>
     <string name="settings_show_weather">عرض الطقس</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">الدقيقة</string>
     <string name="settings_allowance_hour">الساعة</string>
     <string name="settings_allowance_day">اليوم</string>
+    <string name="settings_allowance_unlimited">بلا حد يومي</string>
     <plurals name="settings_allowance_value">
         <item quantity="zero"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> متبقٍ</item>
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> متبقٍ</item>
@@ -1259,6 +1267,16 @@
     <string name="settings_data_saver">توفير البيانات</string>
     <string name="settings_data_saver_description">عدم البث عبر بيانات الهاتف</string>
     <string name="settings_gesture_sensitivity">حساسية الإيماءات</string>
+    <string name="settings_swipe_sideways_live">التمرير يمينًا أو يسارًا في البث التلفزيوني المباشر</string>
+    <string name="settings_swipe_sideways_live_description">الترجيع عبر مشاهدة البث الفائت، أو الانتقال إلى القناة السابقة أو التالية</string>
+    <string name="settings_swipe_sideways_seek">ترجيع وتقديم سريع</string>
+    <string name="settings_swipe_sideways_channel">القناة السابقة أو التالية</string>
+    <string name="settings_swipe_down">التمرير لأسفل</string>
+    <string name="settings_swipe_down_description">تصغير المشغّل، أو فتح قائمة القنوات في البث التلفزيوني المباشر</string>
+    <string name="settings_swipe_down_mini_player">المشغّل المصغّر</string>
+    <string name="settings_swipe_down_channels">قائمة القنوات</string>
+    <string name="settings_swipe_levels">التمرير للسطوع ومستوى الصوت</string>
+    <string name="settings_swipe_levels_description">مرّر على الحافة اليسرى للسطوع وعلى الحافة اليمنى لمستوى الصوت</string>
     <string name="settings_downloads_wifi_only">التنزيل عبر Wi-Fi فقط</string>
     <string name="settings_downloads_wifi_only_description">انتظار Wi-Fi بدلاً من استخدام بيانات الهاتف</string>
     <string name="settings_mini_player_style_description">كيف يتابعك التشغيل أثناء التنقل</string>
@@ -1644,7 +1662,7 @@
     <string name="settings_line_measured_stats">معدل الإطارات ومعدل البت والإطارات المفقودة مباشرة</string>
     <string name="settings_line_logging">سجل كامل لتقارير الأخطاء</string>
     <string name="settings_help_profiles">لكل مشاهد مفضلاته وسجل مشاهدته ونقاط الاستئناف وصفوف الصفحة الرئيسية الخاصة به. يعرض وضع الأطفال الفئات التي تسمح بها فقط، ويمنع رمز PIN أي شخص آخر من فتح الملف الشخصي.</string>
-    <string name="settings_help_playlists">أضف قائمة تشغيل من رابط أو تسجيل دخول Xtream أو بوابة Stalker أو ملف، أو أعد مزامنة إحداها، أو احذفها.</string>
+    <string name="settings_help_playlists">أضف قائمة تشغيل من رابط أو تسجيل دخول Xtream أو بوابة Stalker أو خادم Jellyfin أو ملف، أو أعد مزامنة إحداها، أو احذفها.</string>
     <string name="settings_help_epg_sources">أضف مصدر دليل XMLTV عبر رابطه، أو حدّثه، أو احذفه. تملأ المصادر دليل التلفاز وسطور البرامج في البث المباشر.</string>
     <string name="settings_help_guide_days">عدد أيام البرامج التي يخزنها الدليل مسبقًا. أيام أقل تعني تحديثًا أسرع للدليل وقاعدة بيانات أصغر.</string>
     <string name="settings_help_catchup_timezone">تشغّل المشاهدة الاستدراكية البرامج من أرشيف مزوّدك. يستخدم الوضع التلقائي المنطقة الزمنية التي يعلنها مزوّدك، أو ساعة التلفاز نفسها إن لم يعلن عنها؛ اختر إزاحة UTC ثابتة إذا ظلت المشاهدة تبدأ في وقت خاطئ. ومن هنا أيضًا تختار المشغّل الذي تستخدمه.</string>
@@ -1779,9 +1797,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">املأ النموذج في متصفح جهاز آخر</string>
     <string name="settings_add_type_here">اكتب هنا</string>
-    <string name="settings_line_add_type_here">Xtream أو M3U أو Stalker بجهاز التحكم</string>
+    <string name="settings_line_add_type_here">Xtream أو M3U أو Stalker أو Jellyfin بجهاز التحكم</string>
     <string name="settings_help_add_from_phone">افتح العنوان أو امسح الرمز في متصفح أي جهاز على شبكة Wi-Fi نفسها — هاتف أو حاسوب أو تلفاز آخر — واملأ قائمة التشغيل هناك ثم أرسلها إلى هنا. أسرع بكثير من كتابة عنوان URL بجهاز التحكم.</string>
-    <string name="settings_help_add_type_here">اكتب بيانات دخول Xtream أو عنوان M3U أو بوابة Stalker بجهاز التحكم، ثم ابدأ الاستيراد من اللوحة.</string>
     <string name="settings_remote_waiting">في انتظار الجهاز الآخر</string>
     <string name="settings_remote_nothing_yet">لم يصل شيء بعد</string>
     <string name="settings_remote_new_pin">رمز PIN جديد</string>
@@ -1793,7 +1810,7 @@
     <string name="settings_help_edit_from_phone">يفتح قائمة التشغيل هذه في متصفح على هاتف أو جهاز لوحي أو كمبيوتر على شبكة Wi-Fi نفسها. لا تُعرض هناك أبدًا كلمات المرور وعناوين MAC وعناوين قوائم M3U: اتركها فارغة للاحتفاظ بها. ما ترسله يملأ هذه الشاشة، ولا يتغير شيء حتى تضغط حفظ.</string>
     <string name="settings_key_stop_back">إيقاف والرجوع</string>
     <string name="settings_source_type">النوع</string>
-    <string name="settings_line_source_type">Xtream أو M3U أو بوابة Stalker</string>
+    <string name="settings_line_source_type">Xtream أو M3U أو بوابة Stalker أو Jellyfin</string>
     <string name="settings_choose_local_file">اختيار ملف محلي…</string>
     <string name="settings_line_local_file">‏.m3u أو .m3u8 على هذا التلفاز</string>
     <string name="settings_form_optional">اختياري</string>
@@ -1872,7 +1889,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">المنطقة الزمنية</string>
     <string name="settings_help_add_from_phone_mobile">افتح العنوان أو امسح الرمز في متصفح أي جهاز على شبكة Wi-Fi نفسها — حاسوب أو جهاز لوحي أو تلفاز — واملأ قائمة التشغيل هناك ثم أرسلها إلى هنا. أسرع بكثير من كتابة عنوان URL على الهاتف.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream أو M3U أو Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream أو M3U أو Stalker أو Jellyfin</string>
     <string name="setup_local_file_hint_mobile">‏.m3u أو .m3u8 على هذا الهاتف</string>
     <plurals name="settings_sources_count">
         <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> مصدر</item>
@@ -1894,7 +1911,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">اضغط مطولاً على صف: إعادة التسمية · النقل · الإخفاء · أو ابدأ نطاقًا لتغيير الكثير دفعة واحدة.</string>
     <string name="settings_line_quick_channel_numbers_mobile">اكتب رقمًا للتبديل إلى القناة</string>
-    <string name="settings_line_playlists_mobile">إضافة M3U / Xtream / Stalker أو إعادة مزامنتها أو إزالتها</string>
+    <string name="settings_line_playlists_mobile">إضافة M3U / Xtream / Stalker / Jellyfin أو إعادة مزامنتها أو إزالتها</string>
     <string name="settings_line_accent_mobile">يلوّن الأزرار والتمييزات والأشرطة في كل مكان</string>
     <string name="settings_line_glass_bg_mobile">أشرطة ولوحات زجاجية مصقولة، صورة الخلفية</string>
     <string name="settings_line_popup_size_mobile">تغيير حجم اللوحات والقوائم دون تغيير نصها</string>
@@ -1934,4 +1951,34 @@
         <item quantity="many">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">تخطي المقدمة والشارة</string>
+    <string name="settings_skip_intro">المقدمة</string>
+    <string name="settings_skip_recap">الملخص</string>
+    <string name="settings_skip_credits">شارة النهاية</string>
+    <string name="settings_skip_preview">العرض التشويقي</string>
+    <string name="settings_line_skip_part">إيقاف، أو زر، أو تخطٍ تلقائي</string>
+    <string name="settings_skip_part_description">ما يحدث عند تشغيل هذا الجزء. تأتي الأوقات من TheIntroDB، ويشاركها المشاهدون، للأفلام والحلقات المطابقة مع تفاصيل الأفلام والمسلسلات.</string>
+    <string name="settings_skip_mode_button">إظهار زر</string>
+    <string name="settings_skip_mode_auto">التخطي تلقائيًا</string>
+    <string name="settings_skip_button_show">زر التخطي</string>
+    <string name="settings_line_skip_button_show">مدة بقاء الزر على الشاشة</string>
+    <string name="settings_skip_button_start">أول 10 ثوانٍ</string>
+    <string name="settings_skip_button_start_30">أول 30 ثانية</string>
+    <string name="settings_skip_button_whole">الجزء كاملًا</string>
+    <string name="settings_theintrodb_account">حساب TheIntroDB</string>
+    <string name="settings_line_theintrodb">مفتاح اختياري لمزيد من عمليات البحث</string>
+    <string name="settings_theintrodb_api_key">مفتاح API لـ TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">غير مطلوب: تعمل الأوقات دون مفتاح. لاستخدام مفتاحك، سجّل الدخول إلى theintrodb.org وافتح «Docs» وانسخ «Your API Key».</string>
+    <string name="settings_theintrodb_check">التحقق من المفتاح</string>
+    <string name="settings_theintrodb_connected">متصل · المساهمات: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">بدون مفتاح · الحصة المجانية لهذه الشبكة</string>
+    <string name="settings_theintrodb_invalid">لم يُقبل المفتاح</string>
+    <string name="settings_theintrodb_unreachable">تعذّر الوصول إلى TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">تم استلام مفتاح TheIntroDB</string>
+    <string name="settings_theintrodb_attribution">توفّر TheIntroDB ومجتمعها أوقات التخطي. هذا المنتج غير معتمد من TheIntroDB.</string>
+    <string name="settings_heading_metadata">البيانات الوصفية</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">تخطي المقدمة والملخص والشارة</string>
+    <string name="settings_theintrodb_contribute">لا يضم TheIntroDB كل الأفلام والمسلسلات: يضيف المشاهدون الأوقات. إن كان أحدها ناقصًا فيمكنك إضافته بنفسك — سجّل الدخول إلى theintrodb.org وأرسل الأوقات، ليحصل الجميع على زر التخطي.</string>
 </resources>

@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">नंबर बटन चैनल बदलते हैं</string>
     <string name="settings_player_number_keys_tune_description">लाइव प्लेयर में चैनल नंबर टाइप करें</string>
     <string name="settings_help_player_number_keys_tune">उस चैनल पर जाने के लिए फ़ुल-स्क्रीन लाइव प्लेयर में रिमोट से चैनल नंबर टाइप करें। नंबर बटन अपने रिमोट शॉर्टकट के लिए खाली रखने के लिए इसे बंद करें। नंबर टाइप करने के लिए लाइव टीवी सेटिंग में चैनल नंबर भी चालू होना चाहिए।</string>
+    <string name="settings_player_dpad_up_down">डी-पैड ऊपर/नीचे</string>
+    <string name="settings_player_dpad_up_down_description">लाइव प्लेयर में ऊपर और नीचे क्या करते हैं</string>
+    <string name="settings_help_player_dpad_up_down">फ़ुल-स्क्रीन लाइव प्लेयर में ऊपर और नीचे चैनल बदलते हैं। नीचे से कंट्रोल दिखाने और ऊपर से हाल में देखे चैनल खोलने के लिए कंट्रोल और हाल में देखे चुनें, या दोनों बटनों को निष्क्रिय करने के लिए बंद चुनें। CH+ और CH− हमेशा चैनल बदलते हैं।</string>
+    <string name="settings_player_dpad_zap">चैनल बदलें</string>
+    <string name="settings_player_dpad_controls_history">कंट्रोल और हाल में देखे</string>
     <string name="settings_player_ok_channel_list">चैनल सूची</string>
     <string name="settings_player_ok_guide">गाइड</string>
     <string name="settings_player_ok_programme_info">कार्यक्रम जानकारी</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">आखिरी आइटम की ओर पेज</string>
     <string name="settings_remote_action_jump_first">पहले आइटम पर जाएँ</string>
     <string name="settings_remote_action_jump_last">आखिरी आइटम पर जाएँ</string>
+    <string name="settings_remote_action_toggle_favorite">पसंदीदा में जोड़ें या हटाएँ</string>
+    <string name="settings_remote_action_record_or_download">रिकॉर्ड या डाउनलोड करें</string>
     <string name="settings_large_skips_warning">बड़ी छलाँग छोटी सूचियों के अंत से आगे निकल जाती है और कम क्षमता वाले TV पर झटकेदार लग सकती है।</string>
     <string name="settings_weather">मौसम</string>
     <string name="settings_show_weather">मौसम दिखाएँ</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">मिनट</string>
     <string name="settings_allowance_hour">घंटा</string>
     <string name="settings_allowance_day">दिन</string>
+    <string name="settings_allowance_unlimited">कोई दैनिक सीमा नहीं</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> शेष</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> शेष</item>
@@ -1175,6 +1183,16 @@
     <string name="settings_data_saver">डेटा बचत</string>
     <string name="settings_data_saver_description">मोबाइल डेटा पर स्ट्रीम न करें</string>
     <string name="settings_gesture_sensitivity">जेस्चर की संवेदनशीलता</string>
+    <string name="settings_swipe_sideways_live">लाइव टीवी में बाएँ या दाएँ स्वाइप</string>
+    <string name="settings_swipe_sideways_live_description">कैच-अप में पीछे जाएँ, या पिछले या अगले चैनल पर जाएँ</string>
+    <string name="settings_swipe_sideways_seek">रिवाइंड और फ़ास्ट-फ़ॉरवर्ड</string>
+    <string name="settings_swipe_sideways_channel">पिछला या अगला चैनल</string>
+    <string name="settings_swipe_down">नीचे स्वाइप</string>
+    <string name="settings_swipe_down_description">प्लेयर छोटा करें, या लाइव टीवी में चैनल सूची खोलें</string>
+    <string name="settings_swipe_down_mini_player">मिनी-प्लेयर</string>
+    <string name="settings_swipe_down_channels">चैनल सूची</string>
+    <string name="settings_swipe_levels">चमक और वॉल्यूम स्वाइप</string>
+    <string name="settings_swipe_levels_description">चमक के लिए बाएँ किनारे पर और वॉल्यूम के लिए दाएँ किनारे पर स्वाइप करें</string>
     <string name="settings_downloads_wifi_only">सिर्फ़ Wi-Fi पर डाउनलोड करें</string>
     <string name="settings_downloads_wifi_only_description">मोबाइल डेटा के बजाय Wi-Fi का इंतज़ार करें</string>
     <string name="settings_mini_player_style_description">ब्राउज़ करते समय प्लेबैक आपके साथ कैसे चले</string>
@@ -1532,7 +1550,7 @@
     <string name="settings_line_measured_stats">लाइव fps, बिटरेट और छूटे फ़्रेम</string>
     <string name="settings_line_logging">बग रिपोर्ट के लिए पूरा ट्रेस</string>
     <string name="settings_help_profiles">हर दर्शक के अपने पसंदीदा, देखने का इतिहास, फिर से शुरू करने की जगहें और होम पंक्तियाँ होती हैं। किड्स मोड सिर्फ़ आपकी अनुमति वाली श्रेणियाँ दिखाता है; PIN किसी और को प्रोफ़ाइल खोलने से रोकता है।</string>
-    <string name="settings_help_playlists">लिंक, Xtream लॉगिन, Stalker पोर्टल या फ़ाइल से प्लेलिस्ट जोड़ें, उसे फिर से सिंक करें या हटाएँ।</string>
+    <string name="settings_help_playlists">लिंक, Xtream लॉगिन, Stalker पोर्टल, Jellyfin सर्वर या फ़ाइल से प्लेलिस्ट जोड़ें, उसे फिर से सिंक करें या हटाएँ।</string>
     <string name="settings_help_epg_sources">लिंक से XMLTV गाइड फ़ीड जोड़ें, रीफ़्रेश करें या हटाएँ। फ़ीड से टीवी गाइड और लाइव टीवी की कार्यक्रम पंक्तियाँ भरती हैं।</string>
     <string name="settings_help_guide_days">गाइड कितने दिनों के कार्यक्रम आगे तक रखे। कम दिन रखने से गाइड जल्दी रीफ़्रेश होती है और डेटाबेस छोटा रहता है।</string>
     <string name="settings_help_catchup_timezone">कैच-अप आपके प्रोवाइडर के आर्काइव से कार्यक्रम चलाता है। अपने-आप विकल्प प्रोवाइडर द्वारा बताए गए समय क्षेत्र का उपयोग करता है, और अगर वह कुछ नहीं बताता तो टीवी की अपनी घड़ी का; अगर कैच-अप फिर भी गलत समय पर शुरू हो, तो एक तय UTC ऑफ़सेट चुनें। कैच-अप कौन-सा प्लेयर इस्तेमाल करे, यह भी यहीं चुनें।</string>
@@ -1643,9 +1661,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">किसी दूसरे डिवाइस के ब्राउज़र में फ़ॉर्म भरें</string>
     <string name="settings_add_type_here">यहाँ लिखें</string>
-    <string name="settings_line_add_type_here">रिमोट से Xtream, M3U या Stalker</string>
+    <string name="settings_line_add_type_here">रिमोट से Xtream, M3U, Stalker या Jellyfin</string>
     <string name="settings_help_add_from_phone">उसी वाई-फ़ाई पर किसी भी डिवाइस — फ़ोन, कंप्यूटर या दूसरा टीवी — के ब्राउज़र में पता खोलें या कोड स्कैन करें, वहीं अपनी प्लेलिस्ट भरें और यहाँ भेजें। रिमोट से URL टाइप करने से कहीं तेज़।</string>
-    <string name="settings_help_add_type_here">रिमोट से Xtream लॉगिन, M3U पता या Stalker पोर्टल लिखें, फिर पैनल से इम्पोर्ट शुरू करें।</string>
     <string name="settings_remote_waiting">दूसरे डिवाइस का इंतज़ार</string>
     <string name="settings_remote_nothing_yet">अभी तक कुछ नहीं मिला</string>
     <string name="settings_remote_new_pin">नया PIN</string>
@@ -1657,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">इस प्लेलिस्ट को उसी वाई-फ़ाई पर किसी फ़ोन, टैबलेट या कंप्यूटर के ब्राउज़र में खोलता है। पासवर्ड, MAC पते और M3U प्लेलिस्ट के पते वहां कभी नहीं दिखाए जाते: उन्हें रखने के लिए खाली छोड़ दें। आप जो भेजते हैं वह इस स्क्रीन में भर जाता है, और सहेजें दबाने तक कुछ नहीं बदलता।</string>
     <string name="settings_key_stop_back">रोकें और वापस जाएँ</string>
     <string name="settings_source_type">प्रकार</string>
-    <string name="settings_line_source_type">Xtream, M3U या Stalker पोर्टल</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker पोर्टल या Jellyfin</string>
     <string name="settings_choose_local_file">लोकल फ़ाइल चुनें…</string>
     <string name="settings_line_local_file">इस टीवी पर .m3u या .m3u8</string>
     <string name="settings_form_optional">वैकल्पिक</string>
@@ -1728,7 +1745,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">समय क्षेत्र</string>
     <string name="settings_help_add_from_phone_mobile">उसी वाई-फ़ाई पर किसी भी डिवाइस — कंप्यूटर, टैबलेट या टीवी — के ब्राउज़र में पता खोलें या कोड स्कैन करें, वहीं अपनी प्लेलिस्ट भरें और यहाँ भेजें। फ़ोन पर URL टाइप करने से कहीं तेज़।</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U या Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker या Jellyfin</string>
     <string name="setup_local_file_hint_mobile">इस फ़ोन पर .m3u या .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> स्रोत</item>
@@ -1742,7 +1759,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">किसी पंक्ति को दबाए रखें: नाम बदलें · ले जाएँ · छिपाएँ · या एक साथ कई बदलने के लिए एक दायरा शुरू करें।</string>
     <string name="settings_line_quick_channel_numbers_mobile">चैनल बदलने के लिए नंबर टाइप करें</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker जोड़ें, फिर से सिंक करें या हटाएँ</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin जोड़ें, फिर से सिंक करें या हटाएँ</string>
     <string name="settings_line_accent_mobile">हर जगह बटन, हाइलाइट और बार रंगता है</string>
     <string name="settings_line_glass_bg_mobile">धुंधली बार और शीट, बैकग्राउंड तस्वीर</string>
     <string name="settings_line_popup_size_mobile">शीट और मेनू का आकार बदलें, टेक्स्ट बदले बिना</string>
@@ -1774,4 +1791,34 @@
         <item quantity="one"><xliff:g id="count">%1$s</xliff:g> पर कैच-अप</item>
         <item quantity="other"><xliff:g id="count">%1$s</xliff:g> पर कैच-अप</item>
     </plurals>
+    <string name="settings_skip_group">इंट्रो और क्रेडिट छोड़ें</string>
+    <string name="settings_skip_intro">इंट्रो</string>
+    <string name="settings_skip_recap">रीकैप</string>
+    <string name="settings_skip_credits">अंतिम क्रेडिट</string>
+    <string name="settings_skip_preview">प्रीव्यू</string>
+    <string name="settings_line_skip_part">बंद, एक बटन, या अपने आप छोड़ें</string>
+    <string name="settings_skip_part_description">यह हिस्सा चलने पर क्या होता है। समय TheIntroDB से आते हैं, जिन्हें दर्शक साझा करते हैं, उन फ़िल्मों और एपिसोड के लिए जो फ़िल्म और सीरीज़ विवरण से मिलाए गए हैं।</string>
+    <string name="settings_skip_mode_button">बटन दिखाएँ</string>
+    <string name="settings_skip_mode_auto">अपने आप छोड़ें</string>
+    <string name="settings_skip_button_show">छोड़ें बटन</string>
+    <string name="settings_line_skip_button_show">बटन स्क्रीन पर कितनी देर रहता है</string>
+    <string name="settings_skip_button_start">पहले 10 सेकंड</string>
+    <string name="settings_skip_button_start_30">पहले 30 सेकंड</string>
+    <string name="settings_skip_button_whole">पूरा हिस्सा</string>
+    <string name="settings_theintrodb_account">TheIntroDB खाता</string>
+    <string name="settings_line_theintrodb">अधिक खोजों के लिए वैकल्पिक कुंजी</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API कुंजी</string>
+    <string name="settings_theintrodb_key_steps">ज़रूरी नहीं: समय बिना कुंजी के काम करते हैं। अपनी कुंजी के लिए theintrodb.org पर साइन इन करें, “Docs” खोलें और “Your API Key” कॉपी करें।</string>
+    <string name="settings_theintrodb_check">कुंजी जाँचें</string>
+    <string name="settings_theintrodb_connected">जुड़ा हुआ · सबमिशन: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">कोई कुंजी नहीं · इस नेटवर्क का मुफ़्त कोटा</string>
+    <string name="settings_theintrodb_invalid">कुंजी स्वीकार नहीं हुई</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB तक नहीं पहुँच सके</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB कुंजी मिली</string>
+    <string name="settings_theintrodb_attribution">छोड़ने के समय TheIntroDB और उसके समुदाय द्वारा दिए जाते हैं। यह उत्पाद TheIntroDB द्वारा समर्थित नहीं है।</string>
+    <string name="settings_heading_metadata">मेटाडेटा</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">इंट्रो, रीकैप और क्रेडिट छोड़ें</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB में हर फ़िल्म और सीरीज़ नहीं है: समय दर्शक जोड़ते हैं। कोई छूटा हो तो आप खुद जोड़ सकते हैं — theintrodb.org पर साइन इन करके समय भेजें, और सबको छोड़ें बटन मिलेगा।</string>
 </resources>

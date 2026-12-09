@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Uproszczone, bezpieczne przeglądanie</string>
     <string name="profiles_allow_downloads">Zezwalaj na pobieranie</string>
     <string name="profiles_allow_downloads_description">Wyłączenie ukrywa wszystkie przyciski pobierania w tym profilu</string>
+    <string name="profiles_save_history">Zapisuj historię oglądania</string>
+    <string name="profiles_save_history_description">Wyłączenie sprawia, że to, co ogląda ten profil, nie trafia do Historii ani do Oglądaj dalej. Miejsca wznowienia są nadal zapisywane</string>
     <string name="profiles_remove_pin">Usuń blokadę PIN</string>
     <string name="profiles_no_pin">Ten profil otwiera się bez PIN-u</string>
     <string name="profiles_change_pin">Zmień PIN (puste pole = bez zmian)</string>
@@ -239,6 +241,7 @@
     <string name="recording_scheduled_for">Nagra <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">Nagrywanie: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">Zatrzymano nagrywanie: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Nagrywanie z zablokowanej kategorii</string>
     <string name="recording_clash_with">Koliduje z <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Nagrywanie</string>
@@ -372,6 +375,7 @@
     <string name="sports_tab_stats">Statystyki</string>
     <string name="sports_tab_lineups">Składy</string>
     <string name="sports_tab_table">Tabela</string>
+    <string name="sports_tab_standings">Tabela</string>
     <string name="sports_following">Obserwujesz</string>
     <string name="sports_follow">Obserwuj</string>
     <string name="sports_event_goal">Gol · <xliff:g id="player">%1$s</xliff:g></string>
@@ -441,6 +445,7 @@
     <string name="sports_playing_now">Teraz odtwarzany</string>
     <string name="sports_switch_channel">Zmień kanał</string>
     <string name="sports_tab_fixtures">Terminarz</string>
+    <string name="sports_tab_games">Mecze</string>
     <string name="sports_tab_results">Wyniki</string>
     <string name="sports_tab_scores">Na żywo</string>
     <string name="sports_tab_calendar">Kalendarz</string>
@@ -487,6 +492,10 @@
     <string name="sports_table_lost">P</string>
     <string name="sports_table_difference">RB</string>
     <string name="sports_table_points">Pkt</string>
+    <string name="sports_table_tied">R</string>
+    <string name="sports_table_ot_losses">PD</string>
+    <string name="sports_table_win_percent">Skut</string>
+    <string name="sports_table_games_behind">Str</string>
     <string name="sports_table_form">Forma</string>
     <string name="sports_this_matchday">Ta kolejka</string>
     <string name="sports_settings_what">Co pokazywać</string>

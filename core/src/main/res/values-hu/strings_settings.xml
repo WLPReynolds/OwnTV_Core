@@ -83,6 +83,11 @@
     <string name="settings_player_number_keys_tune">Számgombok csatornát váltanak</string>
     <string name="settings_player_number_keys_tune_description">Csatornaszám beírása az élő lejátszóban</string>
     <string name="settings_help_player_number_keys_tune">Írjon be egy csatornaszámot a távirányítón a teljes képernyős élő lejátszóban, és arra a csatornára ugrik. Kapcsolja ki, hogy a számgombok szabadon maradjanak a távirányító-gyorsbillentyűknek. A szám beírásához a Csatornaszámok beállításnak is bekapcsolva kell lennie az Élő TV beállításaiban.</string>
+    <string name="settings_player_dpad_up_down">Iránygomb Fel/Le</string>
+    <string name="settings_player_dpad_up_down_description">Mit csinál a Fel és a Le az élő lejátszóban</string>
+    <string name="settings_help_player_dpad_up_down">A teljes képernyős élő lejátszóban a Fel és a Le csatornát vált. Válaszd a Vezérlők és nemrég nézettek lehetőséget, hogy a Le megjelenítse a vezérlőket, a Fel pedig megnyissa a nemrég nézett csatornákat, vagy a Ki lehetőséget, hogy egyik gomb se csináljon semmit. A CH+ és a CH− mindig csatornát vált.</string>
+    <string name="settings_player_dpad_zap">Csatornaváltás</string>
+    <string name="settings_player_dpad_controls_history">Vezérlők és nemrég nézettek</string>
     <string name="settings_player_ok_channel_list">Csatornalista</string>
     <string name="settings_player_ok_guide">Műsor</string>
     <string name="settings_player_ok_programme_info">Műsorinfó</string>
@@ -108,6 +113,8 @@
     <string name="settings_remote_action_page_last">Lapozás az utolsó elemek felé</string>
     <string name="settings_remote_action_jump_first">Ugrás az első elemre</string>
     <string name="settings_remote_action_jump_last">Ugrás az utolsó elemre</string>
+    <string name="settings_remote_action_toggle_favorite">Kedvenc hozzáadása vagy eltávolítása</string>
+    <string name="settings_remote_action_record_or_download">Felvétel vagy letöltés</string>
     <string name="settings_large_skips_warning">A nagy ugrások túllőnek a rövid listákon, és gyengébb TV-ken akadozónak tűnhetnek.</string>
     <string name="settings_weather">Időjárás</string>
     <string name="settings_show_weather">Időjárás megjelenítése</string>
@@ -133,6 +140,7 @@
     <string name="settings_allowance_minute">Perc</string>
     <string name="settings_allowance_hour">Óra</string>
     <string name="settings_allowance_day">Nap</string>
+    <string name="settings_allowance_unlimited">Nincs napi korlát</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> maradt</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> maradt</item>
@@ -1175,6 +1183,16 @@
     <string name="settings_data_saver">Adatforgalom-csökkentés</string>
     <string name="settings_data_saver_description">Ne játssz le mobiladaton</string>
     <string name="settings_gesture_sensitivity">Mozdulatok érzékenysége</string>
+    <string name="settings_swipe_sideways_live">Balra vagy jobbra húzás az Élő TV-ben</string>
+    <string name="settings_swipe_sideways_live_description">Visszatekerés a visszanézésben, vagy váltás az előző vagy következő csatornára</string>
+    <string name="settings_swipe_sideways_seek">Vissza- és előretekerés</string>
+    <string name="settings_swipe_sideways_channel">Előző vagy következő csatorna</string>
+    <string name="settings_swipe_down">Lefelé húzás</string>
+    <string name="settings_swipe_down_description">A lejátszó kicsinyítése, vagy az Élő TV-ben a csatornalista megnyitása</string>
+    <string name="settings_swipe_down_mini_player">Mini lejátszó</string>
+    <string name="settings_swipe_down_channels">Csatornalista</string>
+    <string name="settings_swipe_levels">Fényerő és hangerő húzással</string>
+    <string name="settings_swipe_levels_description">Húzzon a bal szélen a fényerőhöz, a jobb szélen a hangerőhöz</string>
     <string name="settings_downloads_wifi_only">Letöltés csak Wi-Fin</string>
     <string name="settings_downloads_wifi_only_description">Várj a Wi-Fire mobiladat helyett</string>
     <string name="settings_mini_player_style_description">Hogyan követ a lejátszás, amíg böngészel</string>
@@ -1532,7 +1550,7 @@
     <string name="settings_line_measured_stats">Élő fps, bitráta és eldobott képkockák</string>
     <string name="settings_line_logging">Teljes napló hibajelentésekhez</string>
     <string name="settings_help_profiles">Minden nézőnek saját kedvencei, előzményei, folytatási pontjai és kezdőlapsorai vannak. A gyerekmód csak az engedélyezett kategóriákat mutatja; a PIN-kód megakadályozza, hogy más megnyissa a profilt.</string>
-    <string name="settings_help_playlists">Adjon hozzá lejátszási listát hivatkozásból, Xtream-bejelentkezésből, Stalker-portálról vagy fájlból, szinkronizálja újra, vagy távolítsa el.</string>
+    <string name="settings_help_playlists">Adjon hozzá lejátszási listát hivatkozásból, Xtream-bejelentkezésből, Stalker-portálról, Jellyfin-szerverről vagy fájlból, szinkronizálja újra, vagy távolítsa el.</string>
     <string name="settings_help_epg_sources">Adjon hozzá XMLTV-műsorforrást a hivatkozásával, frissítse vagy távolítsa el. A források töltik meg a tévéműsort és az élő tévé műsorsorait.</string>
     <string name="settings_help_guide_days">Hány nap műsorát tárolja előre a műsorújság. Kevesebb nap gyorsabb frissítést és kisebb adatbázist jelent.</string>
     <string name="settings_help_catchup_timezone">A visszanézés a szolgáltató archívumából játssza le a műsorokat. Az Automatikus a szolgáltató által jelzett időzónát használja, ha pedig az nem jelez semmit, a tévé saját óráját; ha a visszanézés így is rossz időben indul, válasszon rögzített UTC-eltolást. Itt választhatja ki azt is, melyik lejátszót használja.</string>
@@ -1643,9 +1661,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Töltsd ki az űrlapot egy másik eszköz böngészőjében</string>
     <string name="settings_add_type_here">Beírás itt</string>
-    <string name="settings_line_add_type_here">Xtream, M3U vagy Stalker a távirányítóval</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker vagy Jellyfin a távirányítóval</string>
     <string name="settings_help_add_from_phone">Nyisd meg a címet vagy olvasd be a kódot bármelyik eszköz böngészőjében ugyanazon a Wi-Fin – telefonon, számítógépen vagy egy másik tévén –, töltsd ki ott a lejátszási listát, és küldd ide. Sokkal gyorsabb, mint a távirányítóval URL-t gépelni.</string>
-    <string name="settings_help_add_type_here">Írj be a távirányítóval egy Xtream-belépést, M3U-címet vagy Stalker-portált, majd indítsd az importálást a panelről.</string>
     <string name="settings_remote_waiting">Várakozás a másik eszközre</string>
     <string name="settings_remote_nothing_yet">Még nem érkezett semmi</string>
     <string name="settings_remote_new_pin">Új PIN</string>
@@ -1657,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Megnyitja ezt a lejátszási listát egy böngészőben egy telefonon, táblagépen vagy számítógépen ugyanazon a Wi-Fi-n. A jelszavak, MAC-címek és M3U-listacímek ott soha nem jelennek meg: hagyd őket üresen a megtartásukhoz. Amit elküldesz, kitölti ezt a képernyőt, és semmi sem változik, amíg meg nem nyomod a Mentés gombot.</string>
     <string name="settings_key_stop_back">Leállítás és vissza</string>
     <string name="settings_source_type">Típus</string>
-    <string name="settings_line_source_type">Xtream, M3U vagy Stalker-portál</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portál vagy Jellyfin</string>
     <string name="settings_choose_local_file">Helyi fájl kiválasztása…</string>
     <string name="settings_line_local_file">.m3u vagy .m3u8 ezen a tévén</string>
     <string name="settings_form_optional">Nem kötelező</string>
@@ -1728,7 +1745,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Időzóna</string>
     <string name="settings_help_add_from_phone_mobile">Nyisd meg a címet vagy olvasd be a kódot bármelyik eszköz böngészőjében ugyanazon a Wi-Fin – számítógépen, táblagépen vagy tévén –, töltsd ki ott a lejátszási listát, és küldd ide. Sokkal gyorsabb, mint telefonon URL-t gépelni.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U vagy Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker vagy Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u vagy .m3u8 ezen a telefonon</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> forrás</item>
@@ -1742,7 +1759,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Tarts lenyomva egy sort: Átnevezés · Áthelyezés · Elrejtés · vagy kezdj egy tartományt, hogy egyszerre többet módosíts.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Írj be egy számot a csatornaváltáshoz</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker hozzáadása, újraszinkronizálása vagy törlése</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin hozzáadása, újraszinkronizálása vagy törlése</string>
     <string name="settings_line_accent_mobile">Mindenhol színezi a gombokat, kiemeléseket és sávokat</string>
     <string name="settings_line_glass_bg_mobile">Matt sávok és lapok, háttérkép</string>
     <string name="settings_line_popup_size_mobile">Lapok és menük méretezése a szöveg módosítása nélkül</string>
@@ -1774,4 +1791,34 @@
         <item quantity="one">visszanézés <xliff:g id="count">%1$s</xliff:g> csatornán</item>
         <item quantity="other">visszanézés <xliff:g id="count">%1$s</xliff:g> csatornán</item>
     </plurals>
+    <string name="settings_skip_group">Intró és stáblista kihagyása</string>
+    <string name="settings_skip_intro">Intró</string>
+    <string name="settings_skip_recap">Összefoglaló</string>
+    <string name="settings_skip_credits">Stáblista</string>
+    <string name="settings_skip_preview">Előzetes</string>
+    <string name="settings_line_skip_part">Ki, gomb vagy automatikus kihagyás</string>
+    <string name="settings_skip_part_description">Mi történjen, amikor ez a rész megy. Az időpontok a TheIntroDB-ből származnak, nézők osztják meg őket, a film- és sorozatadatokkal párosított filmekhez és epizódokhoz.</string>
+    <string name="settings_skip_mode_button">Gomb megjelenítése</string>
+    <string name="settings_skip_mode_auto">Automatikus kihagyás</string>
+    <string name="settings_skip_button_show">Kihagyás gomb</string>
+    <string name="settings_line_skip_button_show">Meddig marad a gomb a képernyőn</string>
+    <string name="settings_skip_button_start">Első 10 másodperc</string>
+    <string name="settings_skip_button_start_30">Első 30 másodperc</string>
+    <string name="settings_skip_button_whole">Az egész rész</string>
+    <string name="settings_theintrodb_account">TheIntroDB-fiók</string>
+    <string name="settings_line_theintrodb">Opcionális kulcs több lekérdezéshez</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API-kulcs</string>
+    <string name="settings_theintrodb_key_steps">Nem szükséges: az időpontok kulcs nélkül is működnek. Saját kulcshoz jelentkezzen be a theintrodb.org oldalon, nyissa meg a „Docs” részt, és másolja ki a „Your API Key” értéket.</string>
+    <string name="settings_theintrodb_check">Kulcs ellenőrzése</string>
+    <string name="settings_theintrodb_connected">Csatlakozva · beküldések: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Nincs kulcs · a hálózat ingyenes kerete</string>
+    <string name="settings_theintrodb_invalid">A kulcsot nem fogadta el</string>
+    <string name="settings_theintrodb_unreachable">A TheIntroDB nem érhető el</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-kulcs megérkezett</string>
+    <string name="settings_theintrodb_attribution">A kihagyási időpontokat a TheIntroDB és közössége biztosítja. Ezt a terméket a TheIntroDB nem támogatja.</string>
+    <string name="settings_heading_metadata">Metaadatok</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Intró, összefoglaló és stáblista kihagyása</string>
+    <string name="settings_theintrodb_contribute">A TheIntroDB nem tartalmaz minden filmet és sorozatot: az időpontokat nézők adják hozzá. Ha valami hiányzik, te is hozzáadhatod – jelentkezz be a theintrodb.org oldalon és küldd be az időpontokat, így mindenki megkapja a kihagyás gombot.</string>
 </resources>
