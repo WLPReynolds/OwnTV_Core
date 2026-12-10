@@ -39,6 +39,10 @@ class SettingsBackupCoverageTest {
         "playlist_auto_refresh", "epg_auto_refresh", "epg_use_logos", "refresh_source_ids",
         // Exported only in their portable forms, per profile (the backup's "lastCategories" block).
         "last_live_category", "last_movies_category", "last_series_category", "last_guide_category",
+        // Slightly Good TV: per-playlist switches kept by playlist id ("Don't download hidden
+        // categories", "Download categories only"); ids differ on another device, so a restore would
+        // land them on the wrong playlist (see SettingsRepository.skipHiddenCategorySources).
+        "skip_hidden_category_sources", "categories_only_sources",
         // Secrets: sealed into the encrypted section, or never written in plain text.
         "proxy_pass", "tmdb_api_key", "open_subtitles_api_key", "theintrodb_api_key",
     )
