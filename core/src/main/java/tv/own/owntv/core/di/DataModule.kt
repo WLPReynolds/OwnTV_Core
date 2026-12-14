@@ -388,7 +388,8 @@ val dataModule = module {
     // (the middle four are D-3: Stalker downloads resolve the stored cmd at download-start time),
     // then watchSession, openStreamRegistry, settings — the streams a download must leave free
     single { tv.own.owntv.core.download.DownloadServerProfileStore(androidContext()) }
-    single { tv.own.owntv.core.download.DownloadServer(get(), get()) }
+    single { tv.own.owntv.core.network.LocalNetworkRoute(androidContext()) }
+    single { tv.own.owntv.core.download.DownloadServer(get(), get(), get()) }
     single { tv.own.owntv.core.download.DownloadDestination(get(), get(), get()) }
     single { tv.own.owntv.core.files.RemoteFiles(get(), get()) }
     single { tv.own.owntv.core.files.FilePlacePicker(androidContext(), get(), get(), get(), get(), get()) }

@@ -3176,6 +3176,20 @@
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	transferEncoding=${response.header("Transfer-Encoding").orEmpty()}
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	wireEncoding=${response.networkResponse?.header("Content-Encoding").orEmpty()}
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	•••
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	.home
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	.lan
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	.local
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	DEPRECATION
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	LanRoute
+1	log	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	VPN active but no Wi-Fi/Ethernet network to reach $host
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	fc
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	fd
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	fe8
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	fe9
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	fea
+1	technical	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	feb
+1	log	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	local route refused (the VPN may not allow bypassing it): ${e.message}
+1	log	core/src/main/java/tv/own/owntv/core/network/LocalNetworkRoute.kt	reaching $host over the local network, not the VPN
 4	log	core/src/main/java/tv/own/owntv/core/network/ProxyConfig.kt	\0
 1	log	core/src/main/java/tv/own/owntv/core/network/ProxyConfig.kt	$u:$p@
 1	url	core/src/main/java/tv/own/owntv/core/network/ProxyConfig.kt	127.0.0.1

@@ -43,7 +43,11 @@ internal class SmbAddress private constructor(val host: String, val share: Strin
     }
 }
 
-internal class SmbStorage(private val profile: DownloadServerProfile, private val password: String?) {
+internal class SmbStorage(
+    private val profile: DownloadServerProfile,
+    private val password: String?,
+    private val route: tv.own.owntv.core.network.LocalNetworkRoute? = null,
+) {
     private val address = SmbAddress.parse(profile.root)
 
     suspend fun <T> access(block: SmbFolder.() -> T): T = connected {
@@ -55,7 +59,7 @@ internal class SmbStorage(private val profile: DownloadServerProfile, private va
         // server, never "the protection this share needs is unavailable".
         var protectedSession = false
         try {
-            SMBClient(SmbSecurity.config(address.encrypted)).use { client ->
+            SMBClient(SmbSecurity.config(address.encrypted, route?.socketFactoryFor(address.host))).use { client ->
                 client.connect(address.host).use { connection ->
                     val user = profile.username
                     val secret = password.orEmpty().toCharArray()

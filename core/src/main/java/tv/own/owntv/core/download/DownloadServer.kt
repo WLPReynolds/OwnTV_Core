@@ -29,7 +29,12 @@ import tv.own.owntv.core.model.DownloadReason
  * only once complete, with an overwrite-protected `MOVE`, so a media library never indexes half a
  * film and a finished file is never replaced.
  */
-class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerProfileStore) {
+class DownloadServer(
+    http: OkHttpClient,
+    private val profiles: DownloadServerProfileStore,
+    // Slightly Good TV: lets an SMB share on the home network be reached while a VPN carries the app.
+    private val localRoute: tv.own.owntv.core.network.LocalNetworkRoute? = null,
+) {
     private val client = http.newBuilder().followRedirects(false).followSslRedirects(false).build()
 
     /** Uploads and renames run as long as the film takes; a server may also take minutes to answer after the last byte. */
@@ -110,12 +115,12 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
         }
     }
 
-    private suspend fun smb(profile: DownloadServerProfile) = SmbStorage(profile, profiles.password(profile))
+    private suspend fun smb(profile: DownloadServerProfile) = SmbStorage(profile, profiles.password(profile), localRoute)
 
     suspend fun test(profile: DownloadServerProfile, password: String?, path: List<String> = emptyList()) {
         if (profile.smb) {
             require(profile.username.isNotBlank())
-            SmbStorage(profile, password).access {
+            SmbStorage(profile, password, localRoute).access {
                 entries(path)
                 if (!profile.readOnly) probe(path)
             }

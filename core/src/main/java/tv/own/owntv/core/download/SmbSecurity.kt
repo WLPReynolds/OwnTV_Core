@@ -6,11 +6,13 @@ import com.hierynomus.smbj.SmbConfig
 import java.util.concurrent.TimeUnit
 
 internal object SmbSecurity {
-    fun config(encrypt: Boolean): SmbConfig {
+    fun config(encrypt: Boolean, socketFactory: javax.net.SocketFactory? = null): SmbConfig {
         val builder = SmbConfig.builder().withSecurityProvider(BCSecurityProvider())
             .withSigningRequired(true).withEncryptData(encrypt).withDfsEnabled(false)
             .withTimeout(20, TimeUnit.SECONDS).withSoTimeout(30, TimeUnit.SECONDS)
             .withReadBufferSize(256 * 1024).withWriteBufferSize(256 * 1024)
+        // Slightly Good TV: a share on the home network, reached past a per-app VPN (LocalNetworkRoute).
+        socketFactory?.let(builder::withSocketFactory)
         if (encrypt) builder.withDialects(SMB2Dialect.SMB_3_1_1, SMB2Dialect.SMB_3_0_2, SMB2Dialect.SMB_3_0)
         return builder.build()
     }
