@@ -157,10 +157,24 @@ class SourceImporter(
      * The TV's built-in tuner ([SourceType.TUNER]). Needs no network, and refreshes at every app start
      * (it is ~580 small rows read from the TV itself), so a rescan in the TV's menu shows up next launch.
      */
-    suspend fun tuner(inputId: String, name: String) {
+    suspend fun tuner(name: String) {
+        fun fail(message: String) {
+            _state.value = ImportState.Failed(SetupFailure.Sync(FriendlySyncFailure.Unknown(message)))
+        }
+        if (!tv.own.owntv.core.tuner.TvTuner.hasPermission(context)) {
+            fail("Slightly Good TV isn't allowed to read the TV's channel list, so the satellite channels can't be added. Try again and choose Allow. If the TV doesn't ask, allow it under Settings › Apps › Slightly Good TV › Permissions.")
+            return
+        }
+        // The tuner with the most channels: satellite (HW0 on the Philips), not the analogue HW9.
+        val input = withContext(kotlinx.coroutines.Dispatchers.IO) { tv.own.owntv.core.tuner.TvTuner.bestInput(context) }
+        if (input == null) {
+            fail("The TV's tuner has no channels yet. Scan for satellite channels in the Philips TV menu, then add this playlist again.")
+            return
+        }
+        Log.i(TAG, "tuner add input=${input.id} channels=${input.channelCount}")
         val scope = SyncContentTypes(movies = false, series = false)
         runImport(PlaylistRefresh(PlaylistAutoRefresh.STARTUP), scope, enabledScope = scope, requiresNetwork = false) { profileId ->
-            sourceRepository.addTunerSource(profileId, uniqueName(name), inputId)
+            sourceRepository.addTunerSource(profileId, uniqueName(name), input.id)
         }
     }
 
