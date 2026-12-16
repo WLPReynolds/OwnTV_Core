@@ -31,11 +31,14 @@ data class TunerChannel(
     val sortOrder: Int,
 )
 
-/** The categories a satellite playlist gets. [OTHER] is hidden by default (numeric names and data services). */
-enum class TunerCategory(val remoteId: String, val label: String) {
-    TV("tv", "TV"),
-    RADIO("radio", "Radio"),
-    OTHER("other", "Other services"),
+/**
+ * The categories a satellite playlist gets. [OTHER] is hidden by default (numeric names and data
+ * services). Their names are string resources, given by the syncer.
+ */
+enum class TunerCategory(val remoteId: String) {
+    TV("tv"),
+    RADIO("radio"),
+    OTHER("other"),
 }
 
 /** How many rows were left out, and why — logged after every satellite sync. */

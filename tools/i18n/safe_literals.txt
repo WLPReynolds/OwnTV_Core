@@ -4106,6 +4106,7 @@
 1	url	core/src/main/java/tv/own/owntv/core/setup/SourceImporter.kt	file://
 1	technical	core/src/main/java/tv/own/owntv/core/setup/SourceImporter.kt	fresh_add
 1	technical	core/src/main/java/tv/own/owntv/core/setup/SourceImporter.kt	restore
+1	log	core/src/main/java/tv/own/owntv/core/setup/SourceImporter.kt	tuner add input=${input.id} channels=${input.channelCount}
 1	json	core/src/main/java/tv/own/owntv/core/skip/SkipSegments.kt	credits
 1	json	core/src/main/java/tv/own/owntv/core/skip/SkipSegments.kt	end_ms
 1	json	core/src/main/java/tv/own/owntv/core/skip/SkipSegments.kt	intro
@@ -5969,6 +5970,12 @@
 1	log	core/src/main/java/tv/own/owntv/core/sync/SyncSupport.kt	refreshCategories upsert sourceId=${s.id} type=$type rows=${entities.size}
 1	log	core/src/main/java/tv/own/owntv/core/sync/SyncSupport.kt	skippedDuplicates=$skippedDuplicates elapsedMs=${SystemClock.elapsedRealtime() - chunkRunStart}
 1	log	core/src/main/java/tv/own/owntv/core/sync/SyncSupport.kt	totalSkipped=$skippedDuplicates totalUnique=${total[0]} filterMs=$filterMs elapsedMs=${SystemClock.elapsedRealtime() - chunkRunStart}
+2	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	Satellite
+1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	TunerSyncer
+1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	nameless=${report.nameless} dvbKeyed=${report.dvbKeyed} scrambledKnown=${report.scrambledKnown}
+1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	otherInput=${report.otherInput} notBrowsable=${report.notBrowsable} scrambled=${report.scrambled}
+1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	tuner read sourceId=${s.id} input=${s.url} rows=${report.read} kept=${channels.size}
+1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	tuner upsert sourceId=${s.id} inserted=${upsert.inserted} updated=${upsert.updated} skipped=${upsert.skippedUnchanged}
 1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label backfill incomplete succeeded=${backfill.succeededCategoryRemoteIds.size}/${backfill.attempted} — prune skipped
 1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label bulk end sourceId=${s.id} complete=$done unique=${total[0]} ms=${SystemClock.elapsedRealtime() - bulkStart}
 1	log	core/src/main/java/tv/own/owntv/core/sync/XtreamSyncer.kt	$label bulk fetch failed (${e.message}) — falling back to per-category requests
@@ -6451,6 +6458,22 @@
 2	json	core/src/main/java/tv/own/owntv/core/trending/TrendingScheduleStore.kt	t
 3	json	core/src/main/java/tv/own/owntv/core/trending/TrendingScheduleStore.kt	y
 1	json	core/src/main/java/tv/own/owntv/core/trending/TrendingScheduleStore.kt	{}
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	$base#$seen
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	SERVICE_TYPE_AUDIO
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	SERVICE_TYPE_OTHER
+1	url	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	content://android.media.tv/channel/$id
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	dvb:$onid.$tsid.$sid
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	num:${row.displayNumber?.trim().orEmpty()}|$name
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	other
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	radio
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	tv
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	${it.id}=${it.channelCount}
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	TvTuner
+1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	android.permission.READ_TV_LISTINGS
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	channel count for $inputId failed: ${it.message}
+1	room-schema	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	scrambled
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	tuner inputs unavailable: ${it.message}
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	tuner inputs:
 1	file-path	core/src/main/java/tv/own/owntv/core/tv/LiveLogoArtProvider.kt	.png
 1	mime	core/src/main/java/tv/own/owntv/core/tv/LiveLogoArtProvider.kt	image/png
 1	technical	core/src/main/java/tv/own/owntv/core/tv/LiveLogoArtProvider.kt	r

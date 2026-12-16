@@ -5,6 +5,7 @@ import android.util.Log
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import tv.own.owntv.core.R
 import tv.own.owntv.core.customize.ChannelNameCleanup
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.SourceEntity
@@ -39,7 +40,7 @@ internal class TunerSyncer(
                 "nameless=${report.nameless} dvbKeyed=${report.dvbKeyed} scrambledKnown=${report.scrambledKnown}",
         )
         if (channels.isEmpty()) {
-            throw TvTuner.Unavailable("The TV lists no channels this app can show for this tuner. Scan for channels in the Philips TV menu, then refresh this playlist.")
+            throw TvTuner.Unavailable(context.getString(R.string.fork_tuner_error_nothing_to_show))
         }
         ctx.ensureActive()
 
@@ -50,7 +51,7 @@ internal class TunerSyncer(
         val categories = support.refreshCategories(
             s,
             MediaType.LIVE,
-            TunerCategory.entries.filter { it in used }.map { XtCategory(it.remoteId, it.label) },
+            TunerCategory.entries.filter { it in used }.map { XtCategory(it.remoteId, context.getString(labelOf(it))) },
             stats,
         )
         if (!hadOther && TunerCategory.OTHER in used) {
@@ -90,6 +91,12 @@ internal class TunerSyncer(
             support.channelAdapter.deleteByRemoteIds,
         )
         support.pruneCategories(s.id, MediaType.LIVE, categories.seenRemoteIds, "Satellite", stats)
+    }
+
+    private fun labelOf(category: TunerCategory): Int = when (category) {
+        TunerCategory.TV -> R.string.fork_tuner_category_tv
+        TunerCategory.RADIO -> R.string.fork_tuner_category_radio
+        TunerCategory.OTHER -> R.string.fork_tuner_category_other
     }
 
     private companion object {

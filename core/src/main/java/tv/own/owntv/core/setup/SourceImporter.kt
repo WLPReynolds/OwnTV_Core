@@ -158,17 +158,17 @@ class SourceImporter(
      * (it is ~580 small rows read from the TV itself), so a rescan in the TV's menu shows up next launch.
      */
     suspend fun tuner(name: String) {
-        fun fail(message: String) {
-            _state.value = ImportState.Failed(SetupFailure.Sync(FriendlySyncFailure.Unknown(message)))
+        fun fail(message: Int) {
+            _state.value = ImportState.Failed(SetupFailure.Sync(FriendlySyncFailure.Unknown(context.getString(message))))
         }
         if (!tv.own.owntv.core.tuner.TvTuner.hasPermission(context)) {
-            fail("Slightly Good TV isn't allowed to read the TV's channel list, so the satellite channels can't be added. Try again and choose Allow. If the TV doesn't ask, allow it under Settings › Apps › Slightly Good TV › Permissions.")
+            fail(R.string.fork_tuner_error_permission)
             return
         }
         // The tuner with the most channels: satellite (HW0 on the Philips), not the analogue HW9.
         val input = withContext(kotlinx.coroutines.Dispatchers.IO) { tv.own.owntv.core.tuner.TvTuner.bestInput(context) }
         if (input == null) {
-            fail("The TV's tuner has no channels yet. Scan for satellite channels in the Philips TV menu, then add this playlist again.")
+            fail(R.string.fork_tuner_error_no_channels)
             return
         }
         Log.i(TAG, "tuner add input=${input.id} channels=${input.channelCount}")

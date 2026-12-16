@@ -8,6 +8,7 @@ import android.media.tv.TvInputInfo
 import android.media.tv.TvInputManager
 import android.util.Log
 import androidx.core.content.ContextCompat
+import tv.own.owntv.core.R
 
 /**
  * The television's own tuner, through the Android TV framework (TvInputManager + TvProvider).
@@ -71,7 +72,7 @@ object TvTuner {
      */
     fun readChannels(context: Context, inputId: String): List<TunerChannelRow> {
         if (!hasPermission(context)) {
-            throw Unavailable("Slightly Good TV isn't allowed to read the TV's channel list. Add the satellite playlist again and choose Allow.")
+            throw Unavailable(context.getString(R.string.fork_tuner_error_permission))
         }
         val rows = ArrayList<TunerChannelRow>()
         context.contentResolver.query(TvContract.buildChannelsUriForInput(inputId), null, null, null, null)?.use { c ->
@@ -79,7 +80,7 @@ object TvTuner {
             while (c.moveToNext()) rows += col.read(c)
         }
         if (rows.isEmpty()) {
-            throw Unavailable("The TV has no satellite channels yet. Scan for channels in the Philips TV menu, then refresh this playlist.")
+            throw Unavailable(context.getString(R.string.fork_tuner_error_no_channels))
         }
         return rows
     }
