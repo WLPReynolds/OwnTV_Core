@@ -261,6 +261,17 @@ internal class SyncSupport(
         }
     }
 
+    /**
+     * Hide the [type] category [remoteId] of [sourceId] in every profile that has the playlist. Used for
+     * a category a syncer creates hidden from the start (the satellite tuner's "Other services").
+     */
+    suspend fun hideCategoryEverywhere(sourceId: Long, type: MediaType, remoteId: String) {
+        val key = CustomizeKeys.category(CategoryEntity(sourceId = sourceId, mediaType = type, name = remoteId, remoteId = remoteId))
+        sourceDao.profileIdsForSource(sourceId).forEach { profileId ->
+            customize.setCategoriesHidden(profileId, type, listOf(key), hidden = true)
+        }
+    }
+
     suspend fun categoryRemoteIds(sourceId: Long, type: MediaType): Set<String> =
         categoryDao.remoteIdsForSource(sourceId, type).toSet()
 

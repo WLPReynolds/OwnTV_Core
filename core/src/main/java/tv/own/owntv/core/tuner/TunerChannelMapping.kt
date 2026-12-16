@@ -1,0 +1,135 @@
+package tv.own.owntv.core.tuner
+
+/**
+ * One row of the television's channel table (`content://android.media.tv/channel`), as read by
+ * [TvTuner.readChannels]. Plain data so the mapping below can be unit-tested without a TV.
+ */
+data class TunerChannelRow(
+    /** The provider's `_id`. Changes after a rescan, so it is never used as the channel's identity. */
+    val id: Long,
+    val inputId: String?,
+    val displayName: String?,
+    val displayNumber: String?,
+    val originalNetworkId: Int?,
+    val transportStreamId: Int?,
+    val serviceId: Int?,
+    /** `SERVICE_TYPE_AUDIO_VIDEO`, `SERVICE_TYPE_AUDIO` or `SERVICE_TYPE_OTHER`. */
+    val serviceType: String?,
+    val browsable: Boolean,
+    /** The `scrambled` column: null when the TV does not fill it. */
+    val scrambled: Boolean?,
+)
+
+/** What a [TunerChannelRow] becomes in the app's channel list. */
+data class TunerChannel(
+    /** Stable across rescans: `dvb:<onid>.<tsid>.<sid>`, or `num:<number>|<name>` when the DVB ids are missing. */
+    val remoteId: String,
+    val name: String,
+    val number: Int?,
+    val streamUrl: String,
+    val category: TunerCategory,
+    val sortOrder: Int,
+)
+
+/** The categories a satellite playlist gets. [OTHER] is hidden by default (numeric names and data services). */
+enum class TunerCategory(val remoteId: String, val label: String) {
+    TV("tv", "TV"),
+    RADIO("radio", "Radio"),
+    OTHER("other", "Other services"),
+}
+
+/** How many rows were left out, and why — logged after every satellite sync. */
+data class TunerMappingReport(
+    val read: Int,
+    val notBrowsable: Int,
+    val scrambled: Int,
+    val nameless: Int,
+    val otherInput: Int,
+    /** Rows keyed by DVB ids; the rest fell back to number + name. */
+    val dvbKeyed: Int,
+    /** How many rows the TV gave a `scrambled` value for (0 = the TV does not fill the column). */
+    val scrambledKnown: Int,
+)
+
+object TunerChannelMapping {
+
+    const val SERVICE_TYPE_AUDIO = "SERVICE_TYPE_AUDIO"
+    const val SERVICE_TYPE_OTHER = "SERVICE_TYPE_OTHER"
+
+    /** The provider's channel address, which `TvView.tune` takes. */
+    fun channelUri(id: Long): String = "content://android.media.tv/channel/$id"
+
+    /**
+     * The channels of [inputId] the user should see, in number order.
+     *
+     * Left out: rows of another input (the provider also lists Philips' streaming channels and
+     * preview rows), rows the TV marks not browsable (hidden in the Philips channel list), scrambled
+     * (encrypted) channels when the TV says so, and rows with no name.
+     */
+    fun map(inputId: String, rows: List<TunerChannelRow>): Pair<List<TunerChannel>, TunerMappingReport> {
+        var otherInput = 0
+        var notBrowsable = 0
+        var scrambled = 0
+        var nameless = 0
+        var dvbKeyed = 0
+        val kept = ArrayList<TunerChannelRow>(rows.size)
+        for (row in rows) {
+            when {
+                row.inputId != inputId -> otherInput++
+                !row.browsable -> notBrowsable++
+                row.scrambled == true -> scrambled++
+                row.displayName.isNullOrBlank() -> nameless++
+                else -> kept += row
+            }
+        }
+        // Number order, as on the TV's own list; channels without a number after, by name.
+        val ordered = kept.sortedWith(
+            compareBy<TunerChannelRow>({ parseNumber(it.displayNumber) ?: Int.MAX_VALUE }, { it.displayName.orEmpty().lowercase() }),
+        )
+        val keyCounts = HashMap<String, Int>()
+        val channels = ordered.mapIndexed { index, row ->
+            val name = row.displayName!!.trim()
+            val dvb = dvbKey(row)
+            if (dvb != null) dvbKeyed++
+            val base = dvb ?: "num:${row.displayNumber?.trim().orEmpty()}|$name"
+            // A duplicate key (the same service listed twice) gets a stable #n suffix in list order.
+            val seen = keyCounts.merge(base, 1, Int::plus)!!
+            TunerChannel(
+                remoteId = if (seen == 1) base else "$base#$seen",
+                name = name,
+                number = parseNumber(row.displayNumber),
+                streamUrl = channelUri(row.id),
+                category = categoryOf(row.serviceType, name),
+                sortOrder = index,
+            )
+        }
+        return channels to TunerMappingReport(
+            read = rows.size,
+            notBrowsable = notBrowsable,
+            scrambled = scrambled,
+            nameless = nameless,
+            otherInput = otherInput,
+            dvbKeyed = dvbKeyed,
+            scrambledKnown = rows.count { it.inputId == inputId && it.scrambled != null },
+        )
+    }
+
+    /** `dvb:<onid>.<tsid>.<sid>` when the TV filled all three (a service id of 0 is not a real service). */
+    fun dvbKey(row: TunerChannelRow): String? {
+        val onid = row.originalNetworkId ?: return null
+        val tsid = row.transportStreamId ?: return null
+        val sid = row.serviceId?.takeIf { it > 0 } ?: return null
+        return "dvb:$onid.$tsid.$sid"
+    }
+
+    fun categoryOf(serviceType: String?, name: String): TunerCategory = when {
+        serviceType == SERVICE_TYPE_AUDIO -> TunerCategory.RADIO
+        serviceType == SERVICE_TYPE_OTHER -> TunerCategory.OTHER
+        // Rows named only by a number ("50265") are services with no name to show.
+        name.all { it.isDigit() } -> TunerCategory.OTHER
+        else -> TunerCategory.TV
+    }
+
+    /** "101" → 101. Anything else ("1-1", blank) has no whole-number position. */
+    fun parseNumber(displayNumber: String?): Int? = displayNumber?.trim()?.toIntOrNull()?.takeIf { it >= 0 }
+}

@@ -43,7 +43,7 @@ class ProbeChannelSource(
             SourceType.XTREAM -> xtreamUrls(source, count)
             SourceType.M3U -> m3uUrls(source, count)
             SourceType.STALKER -> stalkerUrls(source, count)
-            SourceType.LOCAL_BACKUP, SourceType.JELLYFIN -> emptyList()
+            SourceType.LOCAL_BACKUP, SourceType.JELLYFIN, SourceType.TUNER -> emptyList()
         }
     }.onFailure { Log.w(TAG, "no probe channels for source ${source.id}: ${it.message}") }
         .getOrDefault(emptyList())

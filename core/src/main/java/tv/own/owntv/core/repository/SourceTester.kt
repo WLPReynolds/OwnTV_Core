@@ -75,6 +75,9 @@ class SourceTester(
             SourceType.JELLYFIN -> testJellyfin(source)
             // A restored backup has no host to reach — nothing to test, and nothing is wrong.
             SourceType.LOCAL_BACKUP -> SourceTestResult.Ok()
+            // The TV's own tuner: no host either. Whether the input and the permission are there is
+            // checked when the source is added, where the user can be told what is missing.
+            SourceType.TUNER -> SourceTestResult.Ok()
         }
         Log.i(TAG, "test sourceId=${source.id} type=${source.type} -> ${result::class.simpleName}")
         result

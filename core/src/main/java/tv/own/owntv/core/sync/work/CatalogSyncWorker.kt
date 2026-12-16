@@ -60,7 +60,11 @@ class CatalogSyncWorker(
         }
         // A playlist on the internet waits for it; a Jellyfin server may be on the home network and
         // syncs on any network (WorkManager restarts this later if the wait outlives the job's limit).
-        if (source.type != tv.own.owntv.core.model.SourceType.JELLYFIN && !connectivity.isOnlineNow()) {
+        // The TV's own tuner (satellite) needs no network at all.
+        if (source.type != tv.own.owntv.core.model.SourceType.JELLYFIN &&
+            source.type != tv.own.owntv.core.model.SourceType.TUNER &&
+            !connectivity.isOnlineNow()
+        ) {
             Log.i(TAG, "sync waiting for the internet sourceId=$sourceId")
             connectivity.isOnline.first { it }
         }

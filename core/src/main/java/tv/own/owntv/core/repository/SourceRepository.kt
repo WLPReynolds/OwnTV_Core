@@ -95,6 +95,18 @@ class SourceRepository(
         ),
     )
 
+    /**
+     * The TV's built-in tuner as a playlist: [inputId] is the TV input to tune (the satellite tuner,
+     * `…/HW0` on the Philips). Live only, no credentials, no provider guide.
+     */
+    suspend fun addTunerSource(profileId: Long, name: String, inputId: String): SourceEntity = addAndLink(
+        profileId,
+        SourceEntity(
+            name = name, type = SourceType.TUNER, url = inputId,
+            syncLive = true, syncMovies = false, syncSeries = false, importPortalEpg = false,
+        ),
+    )
+
     private suspend fun addAndLink(profileId: Long, source: SourceEntity): SourceEntity {
         val id = sourceDao.insert(source)
         sourceDao.link(ProfileSourceCrossRef(profileId = profileId, sourceId = id))

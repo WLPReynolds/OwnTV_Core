@@ -22,6 +22,7 @@ import tv.own.owntv.core.network.ConnectivityObserver
 import tv.own.owntv.core.parser.XtreamClient
 import tv.own.owntv.core.parser.XtreamM3uLink
 import tv.own.owntv.core.repository.SourceRepository
+import tv.own.owntv.core.settings.PlaylistAutoRefresh
 import tv.own.owntv.core.settings.PlaylistRefresh
 import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.core.stalker.StalkerAuthManager
@@ -149,6 +150,17 @@ class SourceImporter(
             sourceRepository.addJellyfinSource(
                 profileId, uniqueName(name.trim().ifBlank { connection.server.name }), connection.server, connection.session,
             )
+        }
+    }
+
+    /**
+     * The TV's built-in tuner ([SourceType.TUNER]). Needs no network, and refreshes at every app start
+     * (it is ~580 small rows read from the TV itself), so a rescan in the TV's menu shows up next launch.
+     */
+    suspend fun tuner(inputId: String, name: String) {
+        val scope = SyncContentTypes(movies = false, series = false)
+        runImport(PlaylistRefresh(PlaylistAutoRefresh.STARTUP), scope, enabledScope = scope, requiresNetwork = false) { profileId ->
+            sourceRepository.addTunerSource(profileId, uniqueName(name), inputId)
         }
     }
 

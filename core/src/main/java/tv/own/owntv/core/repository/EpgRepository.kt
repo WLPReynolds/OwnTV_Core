@@ -282,6 +282,8 @@ class EpgRepository(
         SourceType.XTREAM -> source.epgUrl?.takeIf { it.isNotBlank() } ?: xtream.xmltvUrl(source)
         SourceType.M3U -> source.epgUrl?.takeIf { it.isNotBlank() }
         SourceType.LOCAL_BACKUP, SourceType.JELLYFIN -> null
+        // The TV's tuner: the guide only comes from an XMLTV feed the user sets (a later step).
+        SourceType.TUNER -> source.epgUrl?.takeIf { it.isNotBlank() }
         // Stalker: user-pasted XMLTV, or the portal-advertised one adopted into epgUrl at sync
         // (StalkerSyncer.adoptPortalXmltvUrl) — and failing both, the portal's OWN
         // guide, addressed by the marker URL below — unless the user has switched that off for this

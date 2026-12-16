@@ -365,7 +365,9 @@ internal object CompanionHtml {
         val path: String
         val fields: String
         when (prefill.type) {
-            SourceType.JELLYFIN -> {
+            // The TV's own tuner has only a name to edit. The app never opens a phone edit for one, and
+            // the server would refuse the submission anyway (its type is not one the page can post).
+            SourceType.JELLYFIN, SourceType.TUNER -> {
                 path = "jellyfin"
                 fields = field(c.name, "name", prefill.name)
             }

@@ -3,8 +3,15 @@ package tv.own.owntv.core.model
 /** What kind of media an item is. Used to scope favorites/history/progress generically. */
 enum class MediaType { LIVE, MOVIE, SERIES, EPISODE }
 
-/** How a source delivers its content. */
-enum class SourceType { M3U, XTREAM, LOCAL_BACKUP, STALKER, JELLYFIN }
+/**
+ * How a source delivers its content.
+ *
+ * [TUNER] is the television's own built-in tuner (satellite, on the Philips 50PUS9005): `url` holds the
+ * TV input id, there are no credentials, and its channels play through `TvView` rather than mpv or
+ * ExoPlayer. Stored by name, so no migration — but a build that predates TUNER cannot read a database
+ * holding one ([SourceType.valueOf] throws), so remove the satellite playlist before downgrading.
+ */
+enum class SourceType { M3U, XTREAM, LOCAL_BACKUP, STALKER, JELLYFIN, TUNER }
 
 /**
  * What we know about an Xtream provider's HLS support, from `user_info.allowed_output_formats`.

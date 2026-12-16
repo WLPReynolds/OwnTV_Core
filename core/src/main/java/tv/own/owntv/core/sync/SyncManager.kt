@@ -79,6 +79,7 @@ class SyncManager(
     private val m3uSyncer = M3uSyncer(context, sourceDao, categoryDao, channelDao, movieDao, seriesDao, m3u, http, bulkInsertHelper, support)
     private val stalkerSyncer = StalkerSyncer(stalkerClient, stalkerAuth, bulkInsertHelper, support, sourceDao, catalogBackfillDao, catalogPriority, PortalCeilingStore(context))
     private val jellyfinSyncer = JellyfinSyncer(jellyfin, jellyfinEpisodes, support, seriesDao, metadataDao)
+    private val tunerSyncer = TunerSyncer(context, support)
 
     private val lastSyncStats = java.util.concurrent.ConcurrentHashMap<Long, SyncRunStats>()
 
@@ -120,7 +121,8 @@ class SyncManager(
             // Still gated on `lastSyncAt == null`: without it every playlist that existed before this
             // feature would measure on its next ordinary re-sync.
             val prePhaseStartedAt = SystemClock.elapsedRealtime()
-            if (source.lastSyncAt == null && connectionLimits.needsMeasuring(source)) {
+            // The TV's own tuner has no provider and no stream limit to measure.
+            if (source.lastSyncAt == null && source.type != SourceType.TUNER && connectionLimits.needsMeasuring(source)) {
                 catalogSyncScheduler.enqueueConnectionMeasurement(source.id)
             }
             Log.i(TAG, "pre-phase done sourceId=${source.id} ms=${SystemClock.elapsedRealtime() - prePhaseStartedAt}")
@@ -147,6 +149,7 @@ class SyncManager(
                             jellyfinSyncer.sync(source, progress, stats, effective)
                             jellyfinProgress.pull(source, effective.movies, effective.series)
                         }
+                        SourceType.TUNER -> tunerSyncer.sync(source, progress, stats)
                     }
                     // Stamp lastSyncAt only when this pass covered every enabled+constrained section.
                     // A staged partial pass leaves it null; the background remainder worker stamps via
