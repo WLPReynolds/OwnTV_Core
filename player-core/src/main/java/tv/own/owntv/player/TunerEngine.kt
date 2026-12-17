@@ -5,6 +5,8 @@ import android.media.tv.TvContentRating
 import android.media.tv.TvTrackInfo
 import android.media.tv.TvView
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -60,6 +62,23 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
     private var muted = false
 
+    /** The subtitle language the user chose (null = off), applied again on every channel and track change:
+     *  the TV input does not keep the choice, and does not report it back reliably. */
+    private var chosenSubLang: String? = null
+    private var chosenSubId: String? = null
+
+    /** The input's last reason for having no picture, for the "no picture" message; -1 = none yet. */
+    private var lastReason = -1
+    private val main = Handler(Looper.getMainLooper())
+
+    /** No picture and no word from the input after [NO_PICTURE_MS]: say so, with the input's last reason. */
+    private val noPicture = Runnable {
+        if (channelUri != null && !_isPlaying.value && _error.value == null) {
+            Log.w(TAG, "no picture after ${NO_PICTURE_MS}ms, last reason=$lastReason")
+            fail(context.getString(R.string.fork_tuner_err_no_picture, lastReason))
+        }
+    }
+
     // --- What the app and the controller call ------------------------------------------------
 
     /** Tune [inputId] to [channelUri] now, or as soon as the player box gives a view. */
@@ -75,11 +94,20 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         _encrypted.value = null
         _audioCount.value = 0
         _subCount.value = 0
+        lastReason = -1
+        chosenSubId = null
+        armNoPicture()
         view?.let { tuneView(it) }
+    }
+
+    private fun armNoPicture() {
+        main.removeCallbacks(noPicture)
+        main.postDelayed(noPicture, NO_PICTURE_MS)
     }
 
     /** Stop and let the TV input go (the decoder and the tuner are freed for IPTV or the Philips app). */
     fun reset() {
+        main.removeCallbacks(noPicture)
         inputId = null
         channelUri = null
         _isPlaying.value = false
@@ -129,6 +157,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
     private val callback = object : TvView.TvInputCallback() {
         override fun onVideoAvailable(inputId: String) {
+            main.removeCallbacks(noPicture)
             _buffering.value = false
             _error.value = null
             _isPlaying.value = true
@@ -137,6 +166,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
         override fun onVideoUnavailable(inputId: String, reason: Int) {
             Log.i(TAG, "video unavailable reason=$reason")
+            lastReason = reason
             when (reason) {
                 REASON_TUNING, REASON_BUFFERING -> {
                     _buffering.value = true
@@ -144,6 +174,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
                 }
                 REASON_AUDIO_ONLY -> {
                     // A radio channel: playing, with sound only.
+                    main.removeCallbacks(noPicture)
                     _buffering.value = false
                     _isPlaying.value = true
                     _audioOnlyMedia.value = true
@@ -183,6 +214,11 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
             tracks.firstOrNull { it.type == TvTrackInfo.TYPE_VIDEO }?.let { video ->
                 _videoRes.value = classifyResolution(video.videoWidth, video.videoHeight)
             }
+            // The chosen subtitle language again, on this channel's tracks.
+            val lang = chosenSubLang ?: return
+            val subs = tracks.filter { it.type == TvTrackInfo.TYPE_SUBTITLE }
+            val pick = subs.firstOrNull { it.id == chosenSubId } ?: subs.firstOrNull { it.language.orEmpty() == lang }
+            if (pick != null && pick.id != chosenSubId) applySubtitle(pick)
         }
 
         override fun onVideoSizeChanged(inputId: String, width: Int, height: Int) {
@@ -242,7 +278,20 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
     override fun audioTracks(): List<TrackOption> = optionsOf(TvTrackInfo.TYPE_AUDIO, TrackLabelKind.AUDIO)
 
-    override fun textTracks(): List<TrackOption> = optionsOf(TvTrackInfo.TYPE_SUBTITLE, TrackLabelKind.SUBTITLE)
+    /** Subtitles: the one shown as selected is the one the user chose, not what the input reports. */
+    override fun textTracks(): List<TrackOption> =
+        optionsOf(TvTrackInfo.TYPE_SUBTITLE, TrackLabelKind.SUBTITLE).let { list ->
+            val tracks = tracksOf(TvTrackInfo.TYPE_SUBTITLE)
+            list.mapIndexed { i, o -> o.copy(selected = chosenSubId != null && tracks.getOrNull(i)?.id == chosenSubId) }
+        }
+
+    private fun applySubtitle(track: TvTrackInfo) {
+        chosenSubId = track.id
+        runCatching {
+            view?.setCaptionEnabled(true)
+            view?.selectTrack(TvTrackInfo.TYPE_SUBTITLE, track.id)
+        }.onFailure { Log.w(TAG, "subtitle select failed: ${it.message}") }
+    }
 
     override fun selectAudio(id: Int) {
         val track = tracksOf(TvTrackInfo.TYPE_AUDIO).getOrNull(id) ?: return
@@ -251,13 +300,13 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
     override fun selectSubtitle(id: Int) {
         val track = tracksOf(TvTrackInfo.TYPE_SUBTITLE).getOrNull(id) ?: return
-        runCatching {
-            view?.setCaptionEnabled(true)
-            view?.selectTrack(TvTrackInfo.TYPE_SUBTITLE, track.id)
-        }
+        chosenSubLang = track.language.orEmpty()
+        applySubtitle(track)
     }
 
     override fun disableSubtitles() {
+        chosenSubLang = null
+        chosenSubId = null
         runCatching {
             view?.selectTrack(TvTrackInfo.TYPE_SUBTITLE, null)
             view?.setCaptionEnabled(false)
@@ -266,6 +315,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
     private companion object {
         const val TAG = "TunerEngine"
+        const val NO_PICTURE_MS = 10_000L
 
         // TvInputManager.VIDEO_UNAVAILABLE_REASON_*, by value: several are newer than this module's minSdk.
         const val REASON_TUNING = 1

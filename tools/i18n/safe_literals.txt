@@ -8073,6 +8073,8 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	TunerEngine
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	connection failed
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	disconnected
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	no picture after ${NO_PICTURE_MS}ms, last reason=$lastReason
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	subtitle select failed: ${it.message}
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tune $input $uri
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tune failed: ${it.message}
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video unavailable reason=$reason
