@@ -115,8 +115,10 @@ fun SourceTestResult.detailLines(
     val expiryMs = ok?.expiryMs ?: (this as? SourceTestResult.Expired)?.expiryMs
     return buildList {
         ok?.status?.takeIf { it.isNotBlank() }?.let { add(res.getString(R.string.settings_sources_test_status, it)) }
+        ok?.tunerKeyed?.let { (keyed, total) -> add(res.getString(R.string.fork_tuner_dvb_keys, keyed, total)) }
         if (ok?.trial == true) add(res.getString(R.string.settings_sources_test_trial))
-        if (this@detailLines !is SourceTestResult.Unreachable && this@detailLines !== SourceTestResult.AuthFailed) {
+        // The TV's tuner has no subscription to expire.
+        if (this@detailLines !is SourceTestResult.Unreachable && this@detailLines !== SourceTestResult.AuthFailed && ok?.tunerKeyed == null) {
             // A portal's own wording first, then a timestamp, then "none reported".
             val expiry = ok?.expiryText?.takeIf { it.isNotBlank() }
                 ?: expiryMs?.let { formatTestDate(it) }

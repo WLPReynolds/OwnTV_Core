@@ -36,6 +36,11 @@ sealed interface SourceTestResult {
         val activeConnections: Int = -1,
         /** Streams the account may open at once; 0 when the provider doesn't say. */
         val maxConnections: Int = 0,
+        /**
+         * The TV's tuner (satellite): how many of its channels are keyed by their DVB ids, and how many
+         * there are. Those keep their favourites and history after a rescan; null for every other type.
+         */
+        val tunerKeyed: Pair<Int, Int>? = null,
     ) : SourceTestResult
 
     /** The host answered and rejected the credentials (bad login, MAC not authorised, 401/403). */
@@ -65,6 +70,8 @@ class SourceTester(
     private val xtreamClient: XtreamClient,
     private val stalkerAuth: StalkerAuthManager,
     private val jellyfin: tv.own.owntv.core.jellyfin.JellyfinClient,
+    /** For the satellite playlist's Info line; null in tests. */
+    private val channelDao: tv.own.owntv.core.database.dao.ChannelDao? = null,
 ) {
 
     suspend fun test(source: SourceEntity): SourceTestResult = withContext(Dispatchers.IO) {
@@ -77,7 +84,11 @@ class SourceTester(
             SourceType.LOCAL_BACKUP -> SourceTestResult.Ok()
             // The TV's own tuner: no host either. Whether the input and the permission are there is
             // checked when the source is added, where the user can be told what is missing.
-            SourceType.TUNER -> SourceTestResult.Ok()
+            SourceType.TUNER -> SourceTestResult.Ok(
+                tunerKeyed = channelDao?.remoteIdsForSource(source.id)?.let { ids ->
+                    ids.count { it.startsWith(tv.own.owntv.core.tuner.TunerChannelMapping.DVB_PREFIX) } to ids.size
+                },
+            )
         }
         Log.i(TAG, "test sourceId=${source.id} type=${source.type} -> ${result::class.simpleName}")
         result

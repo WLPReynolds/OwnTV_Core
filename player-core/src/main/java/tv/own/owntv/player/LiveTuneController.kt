@@ -52,6 +52,8 @@ class LiveTuneController(
     private val scope: CoroutineScope,
     private val engines: LiveEngines,
     private val host: Host,
+    /** The TV's built-in tuner (a satellite playlist's channels); null where there is none (the phone, tests). */
+    private val tuner: TunerEngine? = null,
 ) {
 
     /** What the controller needs from outside the engines. [CoreHost] is the one both apps use. */
@@ -105,6 +107,39 @@ class LiveTuneController(
      * an automatic handover leaves a channel on mpv while still unpinned.
      */
     val liveOnExo: StateFlow<Boolean> = _liveOnExo.asStateFlow()
+
+    private val _liveOnTuner = MutableStateFlow(false)
+
+    /** Whether the full-screen channel is on the TV's own tuner ([tuner]) rather than mpv or ExoPlayer. */
+    val liveOnTuner: StateFlow<Boolean> = _liveOnTuner.asStateFlow()
+
+    /** A channel of the TV's own tuner (a satellite playlist), when this controller has the tuner. */
+    private fun isTuner(source: SourceEntity?): Boolean =
+        tuner != null && source?.type == tv.own.owntv.core.model.SourceType.TUNER
+
+    /** Let the TV input go, if it holds anything. */
+    private fun stopTuner() {
+        if (_liveOnTuner.value || tuner?.isLiveContent == true) tuner?.reset()
+        _liveOnTuner.value = false
+    }
+
+    /**
+     * Play [channel] on the TV's tuner. No routing, no ladder, no saved copy, no connection probe: the
+     * TV input does all of that itself. mpv and ExoPlayer let go of their decoders first — the
+     * Philips has 2 GB of memory and few decoders.
+     */
+    private suspend fun startOnTuner(channel: ChannelEntity, source: SourceEntity, token: Int) {
+        val t = tuner ?: return
+        parkTimeshift()
+        stopExoEngine()
+        if (engines.mpvHasStream) engines.mpvStopAndAwaitRelease()
+        if (token != tuneToken) return // a newer tune took over while mpv let go
+        _liveOnExo.value = false
+        _liveOnTuner.value = true
+        engineLog("tune '${channel.name}' -> the TV's tuner")
+        t.tune(source.url, channel.streamUrl, host.meta(channel))
+        host.onEngineStarted()
+    }
 
     private val _previewBlocked = MutableStateFlow(false)
 
@@ -250,6 +285,12 @@ class LiveTuneController(
         }
         recall.onWatched(channel)
         _previewBlocked.value = false
+        if (isTuner(source)) {
+            startOnTuner(channel, source!!, token)
+            return
+        }
+        // An IPTV channel after a satellite one: the TV input lets go before an engine opens.
+        stopTuner()
         // What earlier runs learned about the panels decides the route; a tune at launch waits for it.
         LiveStreamQuirks.awaitPersisted()
         val setting = source?.liveEnginePreference
@@ -361,6 +402,8 @@ class LiveTuneController(
         previewJob = scope.launch {
             LiveStreamQuirks.awaitPersisted()
             val source = host.sourceOf(channel.sourceId)
+            // The TV's tuner has one picture, the full-screen one: no preview pane.
+            if (isTuner(source)) return@launch
             if (host.needsResolve(source)) {
                 if (exoStalkerCmd == channel.streamUrl && exoHolds(channel)) {
                     engines.exoSetMuted(muted)
@@ -397,6 +440,10 @@ class LiveTuneController(
     suspend fun playTile(engine: LivePreviewEngine, channel: ChannelEntity, muted: Boolean) {
         LiveStreamQuirks.awaitPersisted()
         val source = host.sourceOf(channel.sourceId)
+        if (isTuner(source)) {
+            engine.abandon("'${channel.name}': satellite channels play full screen only")
+            return
+        }
         val url = if (host.needsResolve(source)) {
             host.resolve(source!!, channel.streamUrl) ?: run {
                 engine.abandon("'${channel.name}': the portal gave no link for it")
@@ -419,6 +466,8 @@ class LiveTuneController(
         tuneToken++
         current = null
         _liveOnExo.value = false
+        // The TV's tuner has no preview to fall back to: leaving full screen stops it.
+        stopTuner()
     }
 
     /** Stop ExoPlayer (the preview, or a detached stream) without touching mpv. */
@@ -452,6 +501,7 @@ class LiveTuneController(
         tuneToken++
         current = null
         _liveOnExo.value = false
+        stopTuner()
         stopExo()
     }
 
@@ -478,6 +528,8 @@ class LiveTuneController(
             cancelLadderJobs()
             tuneToken++
             retuneOnVisible = current
+            // The TV input goes too; [onVisible] tunes it again.
+            stopTuner()
             current?.let { channel ->
                 parkTimeshift()
                 engineLog("app hidden — '${channel.name}' stopped, it opens again on return")

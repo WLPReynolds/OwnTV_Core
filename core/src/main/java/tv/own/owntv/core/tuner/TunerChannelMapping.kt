@@ -56,6 +56,9 @@ data class TunerMappingReport(
 
 object TunerChannelMapping {
 
+    /** The start of a channel key built from DVB ids (see [dvbKey]). */
+    const val DVB_PREFIX = "dvb:"
+
     const val SERVICE_TYPE_AUDIO = "SERVICE_TYPE_AUDIO"
     const val SERVICE_TYPE_OTHER = "SERVICE_TYPE_OTHER"
 

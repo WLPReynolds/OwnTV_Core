@@ -8,4 +8,13 @@
     <string name="fork_tuner_error_permission" translatable="false">Slightly Good TV isn\'t allowed to read the TV\'s channel list, so the satellite channels can\'t be added. Try again and choose Allow. If the TV doesn\'t ask, allow it under Settings › Apps › Slightly Good TV › Permissions.</string>
     <string name="fork_tuner_error_no_channels" translatable="false">The TV\'s tuner has no channels yet. Scan for satellite channels in the Philips TV menu, then add this playlist again.</string>
     <string name="fork_tuner_error_nothing_to_show" translatable="false">The TV lists no satellite channels this app can show. Scan for channels in the Philips TV menu, then refresh this playlist.</string>
+    <string name="fork_tuner_err_encrypted" translatable="false">This channel is encrypted, so it can't be watched without a viewing card. It has been hidden from your channel lists; Settings › Customize categories &amp; items brings it back.</string>
+    <string name="fork_tuner_err_weak_signal" translatable="false">Weak or no satellite signal on this channel.</string>
+    <string name="fork_tuner_err_taken" translatable="false">The TV's tuner is in use by another app, such as the Philips TV app. Choose Retry to take it back.</string>
+    <string name="fork_tuner_err_no_picture" translatable="false">No picture from the TV's tuner (reason %1$d).</string>
+    <string name="fork_tuner_err_blocked" translatable="false">This channel is blocked by the TV's parental rating.</string>
+    <string name="fork_tuner_err_connect" translatable="false">Couldn't connect to the TV's tuner. Choose Retry to try again.</string>
+    <string name="fork_tuner_engine_chip" translatable="false">TV</string>
+    <string name="fork_tuner_track" translatable="false">Track %1$d</string>
+    <string name="fork_tuner_dvb_keys" translatable="false">%1$d of %2$d channels keep their favourites after a rescan.</string>
 </resources>

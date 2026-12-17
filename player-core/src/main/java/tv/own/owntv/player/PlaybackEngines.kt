@@ -32,6 +32,8 @@ class PlaybackEngines(
     private val livePreview: LivePreviewEngine,
     private val pool: LiveEnginePool,
     private val heroPreview: HeroPreviewEngine? = null,
+    /** The TV's built-in tuner (satellite); null on a device without one in use. */
+    val tuner: TunerEngine? = null,
 ) {
 
     /** How hard the OS is squeezing, from an `onTrimMemory` level. */
@@ -103,6 +105,9 @@ class PlaybackEngines(
         if (tunerReturns) livePreview.discardBackgroundRestore()
         pool.onAppBackgrounded()
         heroPreview?.stop()
+        // The TV input lets go too (the controller above has already stood its tune down); the
+        // controller tunes it again on return.
+        tuner?.reset()
     }
 
     /** Television: back in front. Paired with [onAppBackgrounded]; a no-op on a fresh launch. */

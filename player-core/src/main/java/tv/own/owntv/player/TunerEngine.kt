@@ -1,0 +1,281 @@
+package tv.own.owntv.player
+
+import android.content.Context
+import android.media.tv.TvContentRating
+import android.media.tv.TvTrackInfo
+import android.media.tv.TvView
+import android.net.Uri
+import android.util.Log
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import tv.own.owntv.core.R
+
+/**
+ * The TV's built-in tuner (satellite on the Philips 50PUS9005) as a [PlaybackEngine], over
+ * [android.media.tv.TvView].
+ *
+ * The TV input decodes and draws the picture itself, on its own video layer; this engine only says
+ * what to tune and reports what the input says back. There is no stream URL, no buffer and no seeking:
+ * [tune] takes the TV input id and a channel's `content://android.media.tv/channel/<_id>` address.
+ *
+ * The [TvView] lives in the player box ([attach] / [detach]); a tune asked for before the view exists
+ * is applied when it arrives. Everything is main-thread, like the other engines.
+ */
+class TunerEngine(private val context: Context) : PlaybackEngine {
+
+    private var view: TvView? = null
+    private var inputId: String? = null
+    private var channelUri: String? = null
+
+    /** The address of the channel the input last called encrypted, once per tune (see [LiveTuneController]). */
+    private val _encrypted = MutableStateFlow<String?>(null)
+    val encrypted: StateFlow<String?> = _encrypted.asStateFlow()
+
+    private val _isPlaying = MutableStateFlow(false)
+    override val isPlaying: StateFlow<Boolean> = _isPlaying.asStateFlow()
+    private val _buffering = MutableStateFlow(false)
+    override val buffering: StateFlow<Boolean> = _buffering.asStateFlow()
+    private val _error = MutableStateFlow<PlaybackFailure?>(null)
+    override val error: StateFlow<PlaybackFailure?> = _error.asStateFlow()
+    private val _videoRes = MutableStateFlow<String?>(null)
+    override val videoRes: StateFlow<String?> = _videoRes.asStateFlow()
+    private val _volume = MutableStateFlow(100)
+    override val volume: StateFlow<Int> = _volume.asStateFlow()
+    private val _zoom = MutableStateFlow(ZoomMode.FIT)
+    override val zoomMode: StateFlow<ZoomMode> = _zoom.asStateFlow()
+    private val _audioCount = MutableStateFlow(0)
+    override val audioCount: StateFlow<Int> = _audioCount.asStateFlow()
+    private val _subCount = MutableStateFlow(0)
+    override val subCount: StateFlow<Int> = _subCount.asStateFlow()
+    private val _meta = MutableStateFlow(MediaMeta())
+    override val currentMeta: StateFlow<MediaMeta> = _meta.asStateFlow()
+    private val _audioOnlyMedia = MutableStateFlow(false)
+    override val audioOnlyMedia: StateFlow<Boolean> = _audioOnlyMedia.asStateFlow()
+    override val engineChip: StateFlow<String?> = MutableStateFlow(context.getString(R.string.fork_tuner_engine_chip))
+    override val isLiveContent: Boolean get() = channelUri != null
+
+    /** The picture's shape, for picture-in-picture; satellite channels are 16:9 or letterboxed into it. */
+    val videoAspect: StateFlow<Float?> = MutableStateFlow(16f / 9f)
+
+    private var muted = false
+
+    // --- What the app and the controller call ------------------------------------------------
+
+    /** Tune [inputId] to [channelUri] now, or as soon as the player box gives a view. */
+    fun tune(inputId: String, channelUri: String, meta: MediaMeta = MediaMeta()) {
+        this.inputId = inputId
+        this.channelUri = channelUri
+        _meta.value = meta
+        _error.value = null
+        _isPlaying.value = false
+        _buffering.value = true
+        _audioOnlyMedia.value = false
+        _videoRes.value = null
+        _encrypted.value = null
+        _audioCount.value = 0
+        _subCount.value = 0
+        view?.let { tuneView(it) }
+    }
+
+    /** Stop and let the TV input go (the decoder and the tuner are freed for IPTV or the Philips app). */
+    fun reset() {
+        inputId = null
+        channelUri = null
+        _isPlaying.value = false
+        _buffering.value = false
+        _error.value = null
+        _audioOnlyMedia.value = false
+        _videoRes.value = null
+        runCatching { view?.reset() }
+    }
+
+    /** The player box's [TvView] arrived: it gets the callback, and the tune waiting for it. */
+    fun attach(tvView: TvView) {
+        if (view === tvView) return
+        view?.let { old -> runCatching { old.setCallback(null); old.reset() } }
+        view = tvView
+        tvView.setCallback(callback)
+        applyVolume(tvView)
+        tuneView(tvView)
+    }
+
+    /** The player box left the screen: release the input with it. */
+    fun detach(tvView: TvView) {
+        if (view !== tvView) return
+        runCatching { tvView.setCallback(null); tvView.reset() }
+        view = null
+        _isPlaying.value = false
+    }
+
+    private fun tuneView(tvView: TvView) {
+        val input = inputId ?: return
+        val uri = channelUri ?: return
+        Log.i(TAG, "tune $input $uri")
+        runCatching { tvView.tune(input, Uri.parse(uri)) }
+            .onFailure {
+                Log.w(TAG, "tune failed: ${it.message}")
+                fail(context.getString(R.string.fork_tuner_err_connect))
+            }
+    }
+
+    private fun fail(message: String) {
+        _buffering.value = false
+        _isPlaying.value = false
+        _error.value = PlaybackFailure.Raw(message)
+    }
+
+    // --- What the TV input says -------------------------------------------------------------
+
+    private val callback = object : TvView.TvInputCallback() {
+        override fun onVideoAvailable(inputId: String) {
+            _buffering.value = false
+            _error.value = null
+            _isPlaying.value = true
+            _audioOnlyMedia.value = false
+        }
+
+        override fun onVideoUnavailable(inputId: String, reason: Int) {
+            Log.i(TAG, "video unavailable reason=$reason")
+            when (reason) {
+                REASON_TUNING, REASON_BUFFERING -> {
+                    _buffering.value = true
+                    _isPlaying.value = false
+                }
+                REASON_AUDIO_ONLY -> {
+                    // A radio channel: playing, with sound only.
+                    _buffering.value = false
+                    _isPlaying.value = true
+                    _audioOnlyMedia.value = true
+                }
+                REASON_WEAK_SIGNAL -> fail(context.getString(R.string.fork_tuner_err_weak_signal))
+                REASON_NOT_CONNECTED, REASON_INSUFFICIENT_RESOURCE -> fail(context.getString(R.string.fork_tuner_err_taken))
+                in REASON_CAS_FIRST..REASON_CAS_LAST -> {
+                    fail(context.getString(R.string.fork_tuner_err_encrypted))
+                    _encrypted.value = channelUri
+                }
+                else -> fail(context.getString(R.string.fork_tuner_err_no_picture, reason))
+            }
+        }
+
+        override fun onConnectionFailed(inputId: String) {
+            Log.w(TAG, "connection failed")
+            fail(context.getString(R.string.fork_tuner_err_connect))
+        }
+
+        override fun onDisconnected(inputId: String) {
+            // The Philips TV app (or another) took the tuner back.
+            Log.w(TAG, "disconnected")
+            fail(context.getString(R.string.fork_tuner_err_taken))
+        }
+
+        override fun onContentBlocked(inputId: String, rating: TvContentRating) {
+            fail(context.getString(R.string.fork_tuner_err_blocked))
+        }
+
+        override fun onContentAllowed(inputId: String) {
+            if (_error.value != null) _error.value = null
+        }
+
+        override fun onTracksChanged(inputId: String, tracks: MutableList<TvTrackInfo>) {
+            _audioCount.value = tracks.count { it.type == TvTrackInfo.TYPE_AUDIO }
+            _subCount.value = tracks.count { it.type == TvTrackInfo.TYPE_SUBTITLE }
+            tracks.firstOrNull { it.type == TvTrackInfo.TYPE_VIDEO }?.let { video ->
+                _videoRes.value = classifyResolution(video.videoWidth, video.videoHeight)
+            }
+        }
+
+        override fun onVideoSizeChanged(inputId: String, width: Int, height: Int) {
+            _videoRes.value = classifyResolution(width, height)
+        }
+    }
+
+    // --- PlaybackEngine ---------------------------------------------------------------------
+
+    /** Live from an aerial-style tuner: there is no pause. */
+    override fun togglePlayPause() {}
+
+    /** The input scales the picture itself; zoom is not offered. */
+    override fun setZoomMode(mode: ZoomMode) {}
+
+    override fun adjustVolume(delta: Int) {
+        _volume.value = (_volume.value + delta).coerceIn(0, 100)
+        muted = false
+        view?.let(::applyVolume)
+    }
+
+    override fun toggleMute() {
+        muted = !muted
+        view?.let(::applyVolume)
+    }
+
+    private fun applyVolume(tvView: TvView) {
+        runCatching { tvView.setStreamVolume(if (muted) 0f else _volume.value / 100f) }
+    }
+
+    /** Tune the same channel again — after the Philips app took the tuner back, or a failed tune. */
+    override fun retry() {
+        val v = view ?: return
+        _error.value = null
+        _buffering.value = true
+        tuneView(v)
+    }
+
+    private fun tracksOf(type: Int): List<TvTrackInfo> = runCatching { view?.getTracks(type) }.getOrNull().orEmpty()
+
+    private fun optionsOf(type: Int, kind: TrackLabelKind): List<TrackOption> {
+        val selected = runCatching { view?.getSelectedTrack(type) }.getOrNull()
+        return tracksOf(type).mapIndexed { i, t ->
+            val lang = t.language?.takeIf { it.isNotBlank() }
+            TrackOption(
+                label = t.description?.toString()?.takeIf { it.isNotBlank() }
+                    ?: lang
+                    ?: context.getString(R.string.fork_tuner_track, i + 1),
+                mpvId = i,
+                selected = t.id == selected,
+                lang = lang,
+                typeIndex = i,
+                labelKind = kind,
+            )
+        }
+    }
+
+    override fun audioTracks(): List<TrackOption> = optionsOf(TvTrackInfo.TYPE_AUDIO, TrackLabelKind.AUDIO)
+
+    override fun textTracks(): List<TrackOption> = optionsOf(TvTrackInfo.TYPE_SUBTITLE, TrackLabelKind.SUBTITLE)
+
+    override fun selectAudio(id: Int) {
+        val track = tracksOf(TvTrackInfo.TYPE_AUDIO).getOrNull(id) ?: return
+        runCatching { view?.selectTrack(TvTrackInfo.TYPE_AUDIO, track.id) }
+    }
+
+    override fun selectSubtitle(id: Int) {
+        val track = tracksOf(TvTrackInfo.TYPE_SUBTITLE).getOrNull(id) ?: return
+        runCatching {
+            view?.setCaptionEnabled(true)
+            view?.selectTrack(TvTrackInfo.TYPE_SUBTITLE, track.id)
+        }
+    }
+
+    override fun disableSubtitles() {
+        runCatching {
+            view?.selectTrack(TvTrackInfo.TYPE_SUBTITLE, null)
+            view?.setCaptionEnabled(false)
+        }
+    }
+
+    private companion object {
+        const val TAG = "TunerEngine"
+
+        // TvInputManager.VIDEO_UNAVAILABLE_REASON_*, by value: several are newer than this module's minSdk.
+        const val REASON_TUNING = 1
+        const val REASON_WEAK_SIGNAL = 2
+        const val REASON_BUFFERING = 3
+        const val REASON_AUDIO_ONLY = 4
+        const val REASON_NOT_CONNECTED = 5
+        const val REASON_INSUFFICIENT_RESOURCE = 6
+        // CAS_UNKNOWN (18) and CAS_NO_LICENSE … CAS_REBOOTING (7–17): the channel is scrambled.
+        const val REASON_CAS_FIRST = 7
+        const val REASON_CAS_LAST = 18
+    }
+}
