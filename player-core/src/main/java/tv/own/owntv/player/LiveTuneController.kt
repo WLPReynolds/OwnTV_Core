@@ -119,7 +119,10 @@ class LiveTuneController(
 
     /** Let the TV input go, if it holds anything. */
     private fun stopTuner() {
-        if (_liveOnTuner.value || tuner?.isLiveContent == true) tuner?.reset()
+        if (_liveOnTuner.value || tuner?.isLiveContent == true) {
+            tuner?.note("controller: stop (${current?.name ?: "no channel"})")
+            tuner?.reset()
+        }
         _liveOnTuner.value = false
     }
 
@@ -521,6 +524,7 @@ class LiveTuneController(
      * Resume). Returns whether there is such a channel: its engine then needs no restore of its own.
      */
     fun onHidden(): Boolean {
+        tuner?.note("controller: app hidden (playing ${current?.name})")
         if (!hidden) {
             hidden = true
             tuneJob?.cancel()
@@ -544,6 +548,7 @@ class LiveTuneController(
      * or its saved copy.
      */
     fun onVisible() {
+        tuner?.note("controller: visible again (hidden=$hidden, retune=${retuneOnVisible?.name})")
         if (!hidden) return
         hidden = false
         val channel = retuneOnVisible ?: return

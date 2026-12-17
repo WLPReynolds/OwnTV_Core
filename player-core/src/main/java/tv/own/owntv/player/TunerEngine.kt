@@ -67,6 +67,20 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
     private var chosenSubLang: String? = null
     private var chosenSubId: String? = null
 
+    /** Until when [note] writes: five minutes after each satellite tune. */
+    private var noteUntilMs = 0L
+
+    /**
+     * A line for the app's Error log (Settings › Error log), so what the TV input and the app did around
+     * a satellite channel can be read off the screen: no adb on this TV. Only within five minutes of a
+     * satellite tune, and only for rare events (tunes, the input's reports, the app leaving and returning).
+     */
+    fun note(line: String) {
+        if (android.os.SystemClock.elapsedRealtime() > noteUntilMs) return
+        Log.i(TAG, line)
+        runCatching { PlaybackErrorLog.report(context, DIAG_ENGINE, true, DIAG_TITLE, line) }
+    }
+
     /** The input's last reason for having no picture, for the "no picture" message; -1 = none yet. */
     private var lastReason = -1
     private val main = Handler(Looper.getMainLooper())
@@ -74,7 +88,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
     /** No picture and no word from the input after [NO_PICTURE_MS]: say so, with the input's last reason. */
     private val noPicture = Runnable {
         if (channelUri != null && !_isPlaying.value && _error.value == null) {
-            Log.w(TAG, "no picture after ${NO_PICTURE_MS}ms, last reason=$lastReason")
+            note("no picture after ${NO_PICTURE_MS}ms, last reason=$lastReason")
             fail(context.getString(R.string.fork_tuner_err_no_picture, lastReason))
         }
     }
@@ -96,6 +110,8 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         _subCount.value = 0
         lastReason = -1
         chosenSubId = null
+        noteUntilMs = android.os.SystemClock.elapsedRealtime() + NOTE_WINDOW_MS
+        note("tune $channelUri (view ${if (view != null) "ready" else "not yet"})")
         armNoPicture()
         view?.let { tuneView(it) }
     }
@@ -107,6 +123,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
     /** Stop and let the TV input go (the decoder and the tuner are freed for IPTV or the Philips app). */
     fun reset() {
+        if (channelUri != null) note("reset (input released)")
         main.removeCallbacks(noPicture)
         inputId = null
         channelUri = null
@@ -157,6 +174,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
     private val callback = object : TvView.TvInputCallback() {
         override fun onVideoAvailable(inputId: String) {
+            note("video available")
             main.removeCallbacks(noPicture)
             _buffering.value = false
             _error.value = null
@@ -165,7 +183,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         }
 
         override fun onVideoUnavailable(inputId: String, reason: Int) {
-            Log.i(TAG, "video unavailable reason=$reason")
+            note("video unavailable reason=$reason")
             lastReason = reason
             when (reason) {
                 REASON_TUNING, REASON_BUFFERING -> {
@@ -190,17 +208,23 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         }
 
         override fun onConnectionFailed(inputId: String) {
-            Log.w(TAG, "connection failed")
+            note("connection failed")
             fail(context.getString(R.string.fork_tuner_err_connect))
         }
 
         override fun onDisconnected(inputId: String) {
             // The Philips TV app (or another) took the tuner back.
-            Log.w(TAG, "disconnected")
+            note("disconnected")
             fail(context.getString(R.string.fork_tuner_err_taken))
         }
 
+        override fun onChannelRetuned(inputId: String, channelUri: Uri) {
+            // The input moved to another channel by itself (its own key handling, for one).
+            note("input retuned itself to $channelUri")
+        }
+
         override fun onContentBlocked(inputId: String, rating: TvContentRating) {
+            note("content blocked")
             fail(context.getString(R.string.fork_tuner_err_blocked))
         }
 
@@ -316,6 +340,9 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
     private companion object {
         const val TAG = "TunerEngine"
         const val NO_PICTURE_MS = 10_000L
+        const val NOTE_WINDOW_MS = 5 * 60_000L
+        const val DIAG_ENGINE = "TV"
+        const val DIAG_TITLE = "Satellite diagnostics"
 
         // TvInputManager.VIDEO_UNAVAILABLE_REASON_*, by value: several are newer than this module's minSdk.
         const val REASON_TUNING = 1

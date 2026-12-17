@@ -21,7 +21,7 @@ import java.util.concurrent.Executors
  * path never blocks. Timestamps are wall-clock (for display), unlike the monotonic diagnostics.
  */
 object PlaybackErrorLog {
-    private const val MAX = 25
+    private const val MAX = 60
     private const val FILE_NAME = "playback_errors.json"
     private const val EXPORT_NAME = "owntv-playback-report.txt"
 
