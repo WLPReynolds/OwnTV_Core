@@ -78,8 +78,18 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
     fun note(line: String) {
         if (android.os.SystemClock.elapsedRealtime() > noteUntilMs) return
         Log.i(TAG, line)
-        runCatching { PlaybackErrorLog.report(context, DIAG_ENGINE, true, DIAG_TITLE, line) }
+        val stamp = java.text.SimpleDateFormat(DIAG_TIME, java.util.Locale.UK).format(java.util.Date())
+        main.post { _diagLines.value = (listOf("$stamp  $line") + _diagLines.value).take(DIAG_LINES) }
     }
+
+    private val _diagLines = MutableStateFlow<List<String>>(emptyList())
+
+    /**
+     * The newest diagnostics lines, newest first, for a temporary on-screen panel (the Error log showed
+     * one line per photo). Empty again once the five-minute window after a satellite tune has passed.
+     */
+    val diagLines: StateFlow<List<String>> = _diagLines.asStateFlow()
+    private val clearDiag = Runnable { _diagLines.value = emptyList() }
 
     /** The input's last reason for having no picture, for the "no picture" message; -1 = none yet. */
     private var lastReason = -1
@@ -111,6 +121,8 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         lastReason = -1
         chosenSubId = null
         noteUntilMs = android.os.SystemClock.elapsedRealtime() + NOTE_WINDOW_MS
+        main.removeCallbacks(clearDiag)
+        main.postDelayed(clearDiag, NOTE_WINDOW_MS)
         note("tune $channelUri (view ${if (view != null) "ready" else "not yet"})")
         armNoPicture()
         view?.let { tuneView(it) }
@@ -220,7 +232,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
         override fun onChannelRetuned(inputId: String, channelUri: Uri) {
             // The input moved to another channel by itself (its own key handling, for one).
-            note("input retuned itself to $channelUri")
+            note("input retuned itself to $channelUri (asked ${this@TunerEngine.channelUri})")
         }
 
         override fun onContentBlocked(inputId: String, rating: TvContentRating) {
@@ -235,6 +247,11 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         override fun onTracksChanged(inputId: String, tracks: MutableList<TvTrackInfo>) {
             _audioCount.value = tracks.count { it.type == TvTrackInfo.TYPE_AUDIO }
             _subCount.value = tracks.count { it.type == TvTrackInfo.TYPE_SUBTITLE }
+            val video = tracks.firstOrNull { it.type == TvTrackInfo.TYPE_VIDEO }
+            note(
+                "tracks video=${video?.let { "${it.videoWidth}x${it.videoHeight}" } ?: "none"} " +
+                    "audio=${_audioCount.value} subs=${_subCount.value}",
+            )
             tracks.firstOrNull { it.type == TvTrackInfo.TYPE_VIDEO }?.let { video ->
                 _videoRes.value = classifyResolution(video.videoWidth, video.videoHeight)
             }
@@ -246,6 +263,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         }
 
         override fun onVideoSizeChanged(inputId: String, width: Int, height: Int) {
+            note("video size ${width}x$height")
             _videoRes.value = classifyResolution(width, height)
         }
     }
@@ -341,8 +359,8 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         const val TAG = "TunerEngine"
         const val NO_PICTURE_MS = 10_000L
         const val NOTE_WINDOW_MS = 5 * 60_000L
-        const val DIAG_ENGINE = "TV"
-        const val DIAG_TITLE = "Satellite diagnostics"
+        const val DIAG_TIME = "HH:mm:ss"
+        const val DIAG_LINES = 18
 
         // TvInputManager.VIDEO_UNAVAILABLE_REASON_*, by value: several are newer than this module's minSdk.
         const val REASON_TUNING = 1

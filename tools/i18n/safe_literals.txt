@@ -8074,22 +8074,27 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	vtt
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	webvtt
 2	technical	player-core/src/main/java/tv/own/owntv/player/SurfaceFrameRate.kt	DEPRECATION
-1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	Satellite diagnostics
-1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	TV
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	$stamp $line
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	${it.videoWidth}x${it.videoHeight}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	HH:mm:ss
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	TunerEngine
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	audio=${_audioCount.value} subs=${_subCount.value}
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	connection failed
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	content blocked
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	disconnected
-1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	input retuned itself to $channelUri
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	input retuned itself to $channelUri (asked ${this@TunerEngine.channelUri})
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	no picture after ${NO_PICTURE_MS}ms, last reason=$lastReason
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	none
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	not yet
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	ready
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	reset (input released)
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	subtitle select failed: ${it.message}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tracks video=${video?.let { "${it.videoWidth}x${it.videoHeight}" } ?: "none"}
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tune $channelUri (view ${if (view != null) "ready" else "not yet"})
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tune $input $uri
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tune failed: ${it.message}
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video available
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video size ${width}x$height
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video unavailable reason=$reason
 1	technical	player-core/src/main/java/tv/own/owntv/player/VideoQuality.kt	video/
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost failed: ${it.javaClass.simpleName}
