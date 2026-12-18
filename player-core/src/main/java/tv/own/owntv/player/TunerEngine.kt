@@ -365,8 +365,19 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
     }
 
     private fun applyVolume(tvView: TvView) {
-        runCatching { tvView.setStreamVolume(if (muted) 0f else _volume.value / 100f) }
+        runCatching { tvView.setStreamVolume(if (muted || previewMuted) 0f else _volume.value / 100f) }
     }
+
+    /** The guide's preview pane: silent unless "preview audio" is on. Full screen clears it. */
+    private var previewMuted = false
+
+    fun setPreviewMuted(on: Boolean) {
+        previewMuted = on
+        view?.let(::applyVolume)
+    }
+
+    /** The channel the input is tuned (or tuning) to; null when it holds nothing. */
+    val tunedUri: String? get() = channelUri
 
     /** Tune the same channel again — after the Philips app took the tuner back, or a failed tune. */
     override fun retry() {

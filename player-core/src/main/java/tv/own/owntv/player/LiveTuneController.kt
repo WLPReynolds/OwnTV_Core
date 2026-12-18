@@ -117,13 +117,33 @@ class LiveTuneController(
     private fun isTuner(source: SourceEntity?): Boolean =
         tuner != null && source?.type == tv.own.owntv.core.model.SourceType.TUNER
 
-    /** Let the TV input go, if it holds anything. */
+    private val _previewOnTuner = MutableStateFlow(false)
+
+    /** Whether the guide's preview pane shows a satellite channel (the TV's tuner, not ExoPlayer). */
+    val previewOnTuner: StateFlow<Boolean> = _previewOnTuner.asStateFlow()
+
+    /** Let the TV input go, if it holds anything (full screen or the preview pane). */
     private fun stopTuner() {
-        if (_liveOnTuner.value || tuner?.isLiveContent == true) {
+        if (_liveOnTuner.value || _previewOnTuner.value || tuner?.isLiveContent == true) {
             tuner?.note("controller: stop (${current?.name ?: "no channel"})")
             tuner?.reset()
         }
         _liveOnTuner.value = false
+        _previewOnTuner.value = false
+    }
+
+    /**
+     * The preview pane on a satellite channel: the one tuner plays it, muted or not. The pane's own
+     * TvView shows it; going full screen tunes the full-screen one.
+     */
+    private fun previewOnTuner(channel: ChannelEntity, source: SourceEntity, muted: Boolean) {
+        val t = tuner ?: return
+        stopExoEngine()
+        t.setPreviewMuted(muted)
+        _previewOnTuner.value = true
+        if (t.tunedUri == channel.streamUrl) return // a re-focus: only the mute changes
+        engineLog("preview '${channel.name}' -> the TV's tuner")
+        t.tune(source.url, channel.streamUrl, host.meta(channel))
     }
 
     /**
@@ -138,9 +158,13 @@ class LiveTuneController(
         if (engines.mpvHasStream) engines.mpvStopAndAwaitRelease()
         if (token != tuneToken) return // a newer tune took over while mpv let go
         _liveOnExo.value = false
+        _previewOnTuner.value = false
         _liveOnTuner.value = true
+        t.setPreviewMuted(false)
         engineLog("tune '${channel.name}' -> the TV's tuner")
-        t.tune(source.url, channel.streamUrl, host.meta(channel))
+        // From the preview pane: the input already has the channel, and the full-screen view tunes it
+        // as it arrives — a second tune here would only flash the picture.
+        if (t.tunedUri != channel.streamUrl) t.tune(source.url, channel.streamUrl, host.meta(channel))
         host.onEngineStarted()
     }
 
@@ -405,8 +429,12 @@ class LiveTuneController(
         previewJob = scope.launch {
             LiveStreamQuirks.awaitPersisted()
             val source = host.sourceOf(channel.sourceId)
-            // The TV's tuner has one picture, the full-screen one: no preview pane.
-            if (isTuner(source)) return@launch
+            // A satellite channel previews on the TV's tuner; an IPTV one lets the tuner go first.
+            if (isTuner(source)) {
+                previewOnTuner(channel, source!!, muted)
+                return@launch
+            }
+            if (_previewOnTuner.value) stopTuner()
             if (host.needsResolve(source)) {
                 if (exoStalkerCmd == channel.streamUrl && exoHolds(channel)) {
                     engines.exoSetMuted(muted)
@@ -469,8 +497,18 @@ class LiveTuneController(
         tuneToken++
         current = null
         _liveOnExo.value = false
-        // The TV's tuner has no preview to fall back to: leaving full screen stops it.
-        stopTuner()
+        // A satellite channel carries on in the preview pane, as an IPTV one does on ExoPlayer.
+        if (_liveOnTuner.value && tuner?.isLiveContent == true) {
+            _liveOnTuner.value = false
+            _previewOnTuner.value = true
+        } else {
+            stopTuner()
+        }
+    }
+
+    /** Let the satellite preview go (preview switched off: nothing will re-take the pane). */
+    fun stopTunerPreview() {
+        if (_previewOnTuner.value) stopTuner()
     }
 
     /** Stop ExoPlayer (the preview, or a detached stream) without touching mpv. */
