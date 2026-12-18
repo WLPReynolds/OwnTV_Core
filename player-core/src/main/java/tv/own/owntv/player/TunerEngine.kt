@@ -82,6 +82,13 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         main.post { _diagLines.value = (listOf("$stamp  $line") + _diagLines.value).take(DIAG_LINES) }
     }
 
+    /** Turn the diagnostics on for [NOTE_WINDOW_MS] — at every app start, as well as at a satellite tune. */
+    fun armNotes() {
+        noteUntilMs = android.os.SystemClock.elapsedRealtime() + NOTE_WINDOW_MS
+        main.removeCallbacks(clearDiag)
+        main.postDelayed(clearDiag, NOTE_WINDOW_MS)
+    }
+
     private val _diagLines = MutableStateFlow<List<String>>(emptyList())
 
     /**
