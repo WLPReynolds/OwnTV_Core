@@ -62,6 +62,8 @@ data class TunerMappingReport(
     val scrambledKnown: Int,
     /** Channels the TV's description marks scrambled (put in the hidden Encrypted category). */
     val encrypted: Int = 0,
+    /** Kept channels the TV gave any description for. */
+    val described: Int = 0,
 )
 
 object TunerChannelMapping {
@@ -129,6 +131,7 @@ object TunerChannelMapping {
             dvbKeyed = dvbKeyed,
             scrambledKnown = rows.count { it.inputId == inputId && it.scrambled != null },
             encrypted = channels.count { it.category == TunerCategory.ENCRYPTED },
+            described = kept.count { !it.description.isNullOrEmpty() },
         )
     }
 

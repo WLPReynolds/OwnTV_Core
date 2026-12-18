@@ -125,7 +125,7 @@ val dataModule = module {
     // The portal's own guide — the only EPG a Stalker portal that publishes no XMLTV has.
     single { tv.own.owntv.core.stalker.StalkerEpgLoader(get(), get()) }
     // http, xtreamClient, stalkerAuth — the Test button behind each saved playlist row.
-    single { tv.own.owntv.core.repository.SourceTester(get(), get(), get(), get(), channelDao = get()) }
+    single { tv.own.owntv.core.repository.SourceTester(get(), get(), get(), get(), channelDao = get(), tunerNotes = tv.own.owntv.core.tuner.TunerSyncNotes(androidContext())) }
     // Measuring how many streams a provider really allows, for the ones that never say.
     single { tv.own.owntv.core.live.ConnectionProbe(get()) }
     single { tv.own.owntv.core.live.ProbeChannelSource(get(), get(), get(), get(), get()) }

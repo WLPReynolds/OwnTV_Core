@@ -41,6 +41,8 @@ sealed interface SourceTestResult {
          * there are. Those keep their favourites and history after a rescan; null for every other type.
          */
         val tunerKeyed: Pair<Int, Int>? = null,
+        /** Satellite only: the last sync's encrypted count and how many channels the TV described. */
+        val tunerNote: tv.own.owntv.core.tuner.TunerSyncNotes.Note? = null,
     ) : SourceTestResult
 
     /** The host answered and rejected the credentials (bad login, MAC not authorised, 401/403). */
@@ -72,6 +74,7 @@ class SourceTester(
     private val jellyfin: tv.own.owntv.core.jellyfin.JellyfinClient,
     /** For the satellite playlist's Info line; null in tests. */
     private val channelDao: tv.own.owntv.core.database.dao.ChannelDao? = null,
+    private val tunerNotes: tv.own.owntv.core.tuner.TunerSyncNotes? = null,
 ) {
 
     suspend fun test(source: SourceEntity): SourceTestResult = withContext(Dispatchers.IO) {
@@ -88,6 +91,7 @@ class SourceTester(
                 tunerKeyed = channelDao?.remoteIdsForSource(source.id)?.let { ids ->
                     ids.count { it.startsWith(tv.own.owntv.core.tuner.TunerChannelMapping.DVB_PREFIX) } to ids.size
                 },
+                tunerNote = tunerNotes?.get(source.id),
             )
         }
         Log.i(TAG, "test sourceId=${source.id} type=${source.type} -> ${result::class.simpleName}")

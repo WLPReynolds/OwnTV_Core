@@ -5972,7 +5972,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/sync/SyncSupport.kt	totalSkipped=$skippedDuplicates totalUnique=${total[0]} filterMs=$filterMs elapsedMs=${SystemClock.elapsedRealtime() - chunkRunStart}
 2	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	Satellite
 1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	TunerSyncer
-1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	nameless=${report.nameless} dvbKeyed=${report.dvbKeyed} scrambledKnown=${report.scrambledKnown} encrypted=${report.encrypted}
+1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	nameless=${report.nameless} dvbKeyed=${report.dvbKeyed} scrambledKnown=${report.scrambledKnown} encrypted=${report.encrypted} described=${report.described}
 1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	otherInput=${report.otherInput} notBrowsable=${report.notBrowsable} scrambled=${report.scrambled}
 1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	tuner read sourceId=${s.id} input=${s.url} rows=${report.read} kept=${channels.size}
 1	log	core/src/main/java/tv/own/owntv/core/sync/TunerSyncer.kt	tuner upsert sourceId=${s.id} inserted=${upsert.inserted} updated=${upsert.updated} skipped=${upsert.skippedUnchanged}
@@ -6473,6 +6473,10 @@
 1	log	core/src/main/java/tv/own/owntv/core/tuner/TunerNumbers.kt	$id$SEP$n
 1	log	core/src/main/java/tv/own/owntv/core/tuner/TunerNumbers.kt	fork_tuner_numbers
 1	log	core/src/main/java/tv/own/owntv/core/tuner/TunerNumbers.kt	own_numbers_$sourceId
+3	log	core/src/main/java/tv/own/owntv/core/tuner/TunerSyncNotes.kt	all_$sourceId
+2	log	core/src/main/java/tv/own/owntv/core/tuner/TunerSyncNotes.kt	desc_$sourceId
+2	log	core/src/main/java/tv/own/owntv/core/tuner/TunerSyncNotes.kt	enc_$sourceId
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TunerSyncNotes.kt	fork_tuner_sync
 1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	${it.id}=${it.channelCount}
 1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	TvTuner
 1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	android.permission.READ_TV_LISTINGS

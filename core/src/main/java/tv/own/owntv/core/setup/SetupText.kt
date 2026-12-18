@@ -116,6 +116,7 @@ fun SourceTestResult.detailLines(
     return buildList {
         ok?.status?.takeIf { it.isNotBlank() }?.let { add(res.getString(R.string.settings_sources_test_status, it)) }
         ok?.tunerKeyed?.let { (keyed, total) -> add(res.getString(R.string.fork_tuner_dvb_keys, keyed, total)) }
+        ok?.tunerNote?.let { n -> add(res.getString(R.string.fork_tuner_encrypted_note, n.encrypted, n.described, n.channels)) }
         if (ok?.trial == true) add(res.getString(R.string.settings_sources_test_trial))
         // The TV's tuner has no subscription to expire.
         if (this@detailLines !is SourceTestResult.Unreachable && this@detailLines !== SourceTestResult.AuthFailed && ok?.tunerKeyed == null) {

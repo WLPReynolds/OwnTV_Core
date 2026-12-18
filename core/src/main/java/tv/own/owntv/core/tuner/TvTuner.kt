@@ -82,8 +82,25 @@ object TvTuner {
         if (rows.isEmpty()) {
             throw Unavailable(context.getString(R.string.fork_tuner_error_no_channels))
         }
+        // The description marks a pay channel ("Scrambled;0"). The whole-list query may leave it out
+        // (one channel's own row has it): read it from each channel's row when the list gave none.
+        if (rows.none { it.inputId == inputId && !it.description.isNullOrEmpty() }) {
+            return rows.map { row ->
+                if (row.inputId != inputId) row
+                else row.copy(description = runCatching { describe(context, row.id) }.getOrNull())
+            }
+        }
         return rows
     }
+
+    /** One channel's description, read from its own row. */
+    private fun describe(context: Context, id: Long): String? =
+        context.contentResolver.query(
+            android.net.Uri.parse(TunerChannelMapping.channelUri(id)), null, null, null, null,
+        )?.use { c ->
+            val i = c.getColumnIndex(TvContract.Channels.COLUMN_DESCRIPTION)
+            if (i >= 0 && c.moveToFirst() && !c.isNull(i)) c.getString(i) else null
+        }
 
     /** Column indexes looked up once; -1 for a column this TV's provider does not have. */
     private class Columns(c: Cursor) {

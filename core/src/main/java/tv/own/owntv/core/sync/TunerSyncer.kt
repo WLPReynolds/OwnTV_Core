@@ -14,6 +14,7 @@ import tv.own.owntv.core.parser.XtCategory
 import tv.own.owntv.core.tuner.TunerCategory
 import tv.own.owntv.core.tuner.TunerChannelMapping
 import tv.own.owntv.core.tuner.TunerNumbers
+import tv.own.owntv.core.tuner.TunerSyncNotes
 import tv.own.owntv.core.tuner.TvTuner
 
 /**
@@ -34,13 +35,14 @@ internal class TunerSyncer(
         progress.update(SyncPhase.LIVE, 0)
         val rows = TvTuner.readChannels(context, s.url)
         val (mapped, report) = TunerChannelMapping.map(s.url, rows)
+        TunerSyncNotes(context).save(s.id, TunerSyncNotes.Note(report.encrypted, report.described, mapped.size))
         // The user's own numbers (Set number), over the TV's, and the order with them.
         val channels = TunerChannelMapping.applyOwnNumbers(mapped, TunerNumbers(context).get(s.id))
         Log.i(
             TAG,
             "tuner read sourceId=${s.id} input=${s.url} rows=${report.read} kept=${channels.size} " +
                 "otherInput=${report.otherInput} notBrowsable=${report.notBrowsable} scrambled=${report.scrambled} " +
-                "nameless=${report.nameless} dvbKeyed=${report.dvbKeyed} scrambledKnown=${report.scrambledKnown} encrypted=${report.encrypted}",
+                "nameless=${report.nameless} dvbKeyed=${report.dvbKeyed} scrambledKnown=${report.scrambledKnown} encrypted=${report.encrypted} described=${report.described}",
         )
         if (channels.isEmpty()) {
             throw TvTuner.Unavailable(context.getString(R.string.fork_tuner_error_nothing_to_show))
