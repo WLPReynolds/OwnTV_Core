@@ -18,6 +18,11 @@ data class TunerChannelRow(
     val browsable: Boolean,
     /** The `scrambled` column: null when the TV does not fill it. */
     val scrambled: Boolean?,
+    /**
+     * The `description` column. This TV's input (MediaTek) writes `Scrambled;0` there for a pay
+     * channel and `;0` for a free one, while leaving `scrambled` at 0 for both.
+     */
+    val description: String? = null,
 )
 
 /** What a [TunerChannelRow] becomes in the app's channel list. */
@@ -39,6 +44,9 @@ enum class TunerCategory(val remoteId: String) {
     TV("tv"),
     RADIO("radio"),
     OTHER("other"),
+
+    /** Pay channels the TV marks scrambled (no viewing card in the TV): hidden by default. */
+    ENCRYPTED("encrypted"),
 }
 
 /** How many rows were left out, and why — logged after every satellite sync. */
@@ -52,6 +60,8 @@ data class TunerMappingReport(
     val dvbKeyed: Int,
     /** How many rows the TV gave a `scrambled` value for (0 = the TV does not fill the column). */
     val scrambledKnown: Int,
+    /** Channels the TV's description marks scrambled (put in the hidden Encrypted category). */
+    val encrypted: Int = 0,
 )
 
 object TunerChannelMapping {
@@ -61,6 +71,7 @@ object TunerChannelMapping {
 
     const val SERVICE_TYPE_AUDIO = "SERVICE_TYPE_AUDIO"
     const val SERVICE_TYPE_OTHER = "SERVICE_TYPE_OTHER"
+    const val SCRAMBLED_MARK = "Scrambled"
 
     /** The provider's channel address, which `TvView.tune` takes. */
     fun channelUri(id: Long): String = "content://android.media.tv/channel/$id"
@@ -105,7 +116,7 @@ object TunerChannelMapping {
                 name = name,
                 number = parseNumber(row.displayNumber),
                 streamUrl = channelUri(row.id),
-                category = categoryOf(row.serviceType, name),
+                category = if (isEncrypted(row)) TunerCategory.ENCRYPTED else categoryOf(row.serviceType, name),
                 sortOrder = index,
             )
         }
@@ -117,8 +128,13 @@ object TunerChannelMapping {
             otherInput = otherInput,
             dvbKeyed = dvbKeyed,
             scrambledKnown = rows.count { it.inputId == inputId && it.scrambled != null },
+            encrypted = channels.count { it.category == TunerCategory.ENCRYPTED },
         )
     }
+
+    /** Whether the TV's description marks the channel scrambled ("Scrambled;0"; a free one has ";0"). */
+    fun isEncrypted(row: TunerChannelRow): Boolean =
+        row.description?.substringBefore(';')?.trim().equals(SCRAMBLED_MARK, ignoreCase = true)
 
     /** `dvb:<onid>.<tsid>.<sid>` when the TV filled all three (a service id of 0 is not a real service). */
     fun dvbKey(row: TunerChannelRow): String? {

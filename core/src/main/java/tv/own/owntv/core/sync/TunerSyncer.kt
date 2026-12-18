@@ -40,7 +40,7 @@ internal class TunerSyncer(
             TAG,
             "tuner read sourceId=${s.id} input=${s.url} rows=${report.read} kept=${channels.size} " +
                 "otherInput=${report.otherInput} notBrowsable=${report.notBrowsable} scrambled=${report.scrambled} " +
-                "nameless=${report.nameless} dvbKeyed=${report.dvbKeyed} scrambledKnown=${report.scrambledKnown}",
+                "nameless=${report.nameless} dvbKeyed=${report.dvbKeyed} scrambledKnown=${report.scrambledKnown} encrypted=${report.encrypted}",
         )
         if (channels.isEmpty()) {
             throw TvTuner.Unavailable(context.getString(R.string.fork_tuner_error_nothing_to_show))
@@ -50,7 +50,9 @@ internal class TunerSyncer(
         // Categories: the three fixed ones that have channels, in a fixed order. "Other services"
         // (numeric names, data services) starts hidden the first time it appears.
         val used = channels.map { it.category }.toSet()
-        val hadOther = TunerCategory.OTHER.remoteId in support.categoryRemoteIds(s.id, MediaType.LIVE)
+        val known = support.categoryRemoteIds(s.id, MediaType.LIVE)
+        val hadOther = TunerCategory.OTHER.remoteId in known
+        val hadEncrypted = TunerCategory.ENCRYPTED.remoteId in known
         val categories = support.refreshCategories(
             s,
             MediaType.LIVE,
@@ -59,6 +61,10 @@ internal class TunerSyncer(
         )
         if (!hadOther && TunerCategory.OTHER in used) {
             support.hideCategoryEverywhere(s.id, MediaType.LIVE, TunerCategory.OTHER.remoteId)
+        }
+        // Pay channels start hidden too; Customise shows them again if one turns out to be free.
+        if (!hadEncrypted && TunerCategory.ENCRYPTED in used) {
+            support.hideCategoryEverywhere(s.id, MediaType.LIVE, TunerCategory.ENCRYPTED.remoteId)
         }
 
         val entities = channels.map { ch ->
@@ -100,6 +106,7 @@ internal class TunerSyncer(
         TunerCategory.TV -> R.string.fork_tuner_category_tv
         TunerCategory.RADIO -> R.string.fork_tuner_category_radio
         TunerCategory.OTHER -> R.string.fork_tuner_category_other
+        TunerCategory.ENCRYPTED -> R.string.fork_tuner_category_encrypted
     }
 
     private companion object {

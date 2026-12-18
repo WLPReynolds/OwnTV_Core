@@ -70,6 +70,9 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
     /** Until when [note] writes: five minutes after each satellite tune. */
     private var noteUntilMs = 0L
 
+    /** The last track list noted, so repeats of it are skipped. */
+    private var lastTracksNote: String? = null
+
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val _diagnostics = MutableStateFlow(prefs.getBoolean(KEY_DIAG, false))
 
@@ -143,6 +146,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         noteUntilMs = android.os.SystemClock.elapsedRealtime() + NOTE_WINDOW_MS
         main.removeCallbacks(clearDiag)
         main.postDelayed(clearDiag, NOTE_WINDOW_MS)
+        lastTracksNote = null
         note("tune $channelUri (view ${if (view != null) "ready" else "not yet"})")
         if (_diagnostics.value) readChannelRow(channelUri)
         armNoPicture()
@@ -306,12 +310,14 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
             _audioCount.value = tracks.count { it.type == TvTrackInfo.TYPE_AUDIO }
             _subCount.value = tracks.count { it.type == TvTrackInfo.TYPE_SUBTITLE }
             val video = tracks.firstOrNull { it.type == TvTrackInfo.TYPE_VIDEO }
-            note(
-                "tracks video=${video?.let { "${it.videoWidth}x${it.videoHeight}" } ?: "none"} " +
-                    "audio=${_audioCount.value} subs=${_subCount.value}",
-            )
-            tracks.filter { it.type == TvTrackInfo.TYPE_SUBTITLE }.take(4).forEach {
-                note("  sub id=${it.id} lang=${it.language} desc=${it.description}")
+            // The TV repeats the same track list several times a second: note it only when it changes.
+            val summary = "tracks video=${video?.let { "${it.videoWidth}x${it.videoHeight}" } ?: "none"} " +
+                "audio=${_audioCount.value} subs=${_subCount.value} " +
+                tracks.filter { it.type == TvTrackInfo.TYPE_SUBTITLE }.take(4)
+                    .joinToString(" ") { "[${it.id}:${it.language.orEmpty()}]" }
+            if (summary != lastTracksNote) {
+                lastTracksNote = summary
+                note(summary)
             }
             tracks.firstOrNull { it.type == TvTrackInfo.TYPE_VIDEO }?.let { video ->
                 _videoRes.value = classifyResolution(video.videoWidth, video.videoHeight)

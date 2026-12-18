@@ -99,6 +99,7 @@ object TvTuner {
 
         // By name: the constant is newer than this module's minSdk, and older providers lack the column.
         val scrambled = c.getColumnIndex("scrambled")
+        val description = c.getColumnIndex(TvContract.Channels.COLUMN_DESCRIPTION)
 
         fun read(c: Cursor) = TunerChannelRow(
             id = c.getLong(id),
@@ -112,6 +113,7 @@ object TvTuner {
             // A provider without the column lists every channel as browsable.
             browsable = int(c, browsable)?.let { it != 0 } ?: true,
             scrambled = int(c, scrambled)?.let { it != 0 },
+            description = str(c, description),
         )
 
         private fun str(c: Cursor, i: Int): String? = if (i < 0 || c.isNull(i)) null else c.getString(i)

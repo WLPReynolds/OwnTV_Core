@@ -19,7 +19,8 @@ class TunerChannelMappingTest {
         browsable: Boolean = true,
         scrambled: Boolean? = false,
         input: String? = hw0,
-    ) = TunerChannelRow(id, input, name, number, onid, tsid, sid, type, browsable, scrambled)
+        description: String? = null,
+    ) = TunerChannelRow(id, input, name, number, onid, tsid, sid, type, browsable, scrambled, description)
 
     @Test
     fun `the DVB triplet keys a channel, so a rescan's new _id keeps it`() {
@@ -99,5 +100,19 @@ class TunerChannelMappingTest {
         assertEquals(listOf(1, 2, 3, 104, 105), out.map { it.number })
         assertEquals(listOf(0, 1, 2, 3, 4), out.map { it.sortOrder })
         assertEquals(list, TunerChannelMapping.applyOwnNumbers(list, emptyMap()))
+    }
+
+    @Test
+    fun `a description of Scrambled puts the channel in Encrypted, a free one stays in TV`() {
+        val (channels, report) = TunerChannelMapping.map(
+            hw0,
+            listOf(
+                row(1, "BBC One NW HD", "51", description = ";0"),
+                row(2, "Sky Atlantic", "314", description = "Scrambled;0"),
+                row(3, "ITV1 HD", "53"),
+            ),
+        )
+        assertEquals(listOf(TunerCategory.TV, TunerCategory.TV, TunerCategory.ENCRYPTED), channels.map { it.category })
+        assertEquals(1, report.encrypted)
     }
 }
