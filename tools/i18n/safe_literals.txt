@@ -6468,6 +6468,9 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	other
 1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	radio
 1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TunerChannelMapping.kt	tv
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TunerNumbers.kt	$id$SEP$n
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TunerNumbers.kt	fork_tuner_numbers
+1	log	core/src/main/java/tv/own/owntv/core/tuner/TunerNumbers.kt	own_numbers_$sourceId
 1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	${it.id}=${it.channelCount}
 1	log	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	TvTuner
 1	protocol	core/src/main/java/tv/own/owntv/core/tuner/TvTuner.kt	android.permission.READ_TV_LISTINGS
@@ -8074,28 +8077,71 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	vtt
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	webvtt
 2	technical	player-core/src/main/java/tv/own/owntv/player/SurfaceFrameRate.kt	DEPRECATION
+2	empty	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	\0
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	$n=${it.take(24)}
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	$stamp $line
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	${b.size}b:
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	${it.videoWidth}x${it.videoHeight}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	%02x
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	,
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	HH:mm:ss
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	TunerEngine
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	_id
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	app_link_intent_uri
+1	protocol	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	audio
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	audio=${_audioCount.value} subs=${_subCount.value}
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	browsable
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	connection failed
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	content blocked
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	diagnostics
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	disconnected
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	display_name
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	display_number
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	fork_tuner
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	input retuned itself to $channelUri (asked ${this@TunerEngine.channelUri})
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	input selected $kind=$trackId
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	internal_provider_data
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	internal_provider_flag$it
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	internal_provider_flag1
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	internal_provider_flag2
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	internal_provider_flag3
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	internal_provider_flag4
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	internal_provider_id
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	locked
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	no picture after ${NO_PICTURE_MS}ms, last reason=$lastReason
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	none
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	not yet
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	null
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	package_name
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	ready
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	reset (input released)
-1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	subtitle select failed: ${it.message}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	row ${col("display_number")} ${col("display_name")} type=${col("type")} service=${col("service_type")} fmt=${col("video_format")}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	row data=${col("internal_provider_data")}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	row flags=${(1..4).joinToString(",") { col("internal_provider_flag$it").toString() }} scrambled=${col("scrambled")} locked=${col("locked")} browsable=${col("browsable")}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	row ids=${col("internal_provider_id")} pkg=${col("package_name")} app=${col("app_link_intent_uri")}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	row+
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	row: ${it.javaClass.simpleName} ${it.message}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	row: none
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	row: query gave nothing
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	scrambled
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	service_type
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	sub id=${it.id} lang=${it.language} desc=${it.description}
+1	protocol	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	subs
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	subs: ask id=${track.id} lang=${track.language} desc=${track.description} view=${view != null}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	subs: now selected=${runCatching { view?.getSelectedTrack(TvTrackInfo.TYPE_SUBTITLE) }.getOrNull()}
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	subs: off
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	subs: select failed ${it.javaClass.simpleName} ${it.message}
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tracks video=${video?.let { "${it.videoWidth}x${it.videoHeight}" } ?: "none"}
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tune $channelUri (view ${if (view != null) "ready" else "not yet"})
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tune $input $uri
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	tune failed: ${it.message}
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	type
+1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	type$type
+1	protocol	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video available
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video size ${width}x$height
 1	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video unavailable reason=$reason
+2	log	player-core/src/main/java/tv/own/owntv/player/TunerEngine.kt	video_format
 1	technical	player-core/src/main/java/tv/own/owntv/player/VideoQuality.kt	video/
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost failed: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost unavailable: ${it.javaClass.simpleName}

@@ -43,6 +43,8 @@ data class ActiveProfileSources(val profileId: Long, val sources: List<SourceEnt
 fun activeProfileSources(
     settings: SettingsRepository,
     sourceDao: SourceDao,
+    /** Also the satellite playlist (Customise, which edits every playlist's lists). */
+    includeTuner: Boolean = false,
 ): Flow<ActiveProfileSources> =
     settings.activeProfileId
         .flatMapLatest { pid ->
@@ -50,11 +52,8 @@ fun activeProfileSources(
                 flowOf(ActiveProfileSources(pid, emptyList()))
             } else {
                 combine(sourceDao.observeForProfile(pid), settings.defaultSourceId) { srcs, defaultId ->
-                    val filtered = if (defaultId > 0 && srcs.any { it.id == defaultId }) {
-                        srcs.filter { it.id == defaultId }
-                    } else {
-                        srcs
-                    }
+                    val filtered = iptvScoped(srcs, defaultId) +
+                        if (includeTuner) srcs.filter { it.type == tv.own.owntv.core.model.SourceType.TUNER } else emptyList()
                     filtered.forEach(::seedSessionLimit)
                     ActiveProfileSources(pid, filtered)
                 }
@@ -94,11 +93,7 @@ suspend fun activeSourceIds(
 ): List<Long> {
     val all = sourceDao.observeForProfile(profileId).first()
     val defaultId = settings.defaultSourceId.first()
-    val filtered = if (defaultId > 0 && all.any { it.id == defaultId }) {
-        all.filter { it.id == defaultId }
-    } else {
-        all
-    }
+    val filtered = iptvScoped(all, defaultId)
     val scoped = when (section) {
         MediaType.LIVE -> filtered.filter { it.syncLive }
         MediaType.MOVIE -> filtered.filter { it.syncMovies }
@@ -107,3 +102,19 @@ suspend fun activeSourceIds(
     }
     return scoped.map { it.id }
 }
+
+/**
+ * The playlists the ordinary sections show: never the TV's own tuner (the satellite playlist has its own
+ * Satellite section), narrowed to the chosen playlist when that is one of the others. A choice that
+ * points at the satellite playlist (from before it had its own section) counts as All playlists.
+ */
+fun iptvScoped(sources: List<SourceEntity>, defaultId: Long): List<SourceEntity> {
+    val iptv = sources.filter { it.type != tv.own.owntv.core.model.SourceType.TUNER }
+    return if (defaultId > 0 && iptv.any { it.id == defaultId }) iptv.filter { it.id == defaultId } else iptv
+}
+
+/** The profile's satellite (TV tuner) playlists, for the Satellite section and combined Favourites. */
+suspend fun tunerSourceIds(sourceDao: SourceDao, profileId: Long): List<Long> =
+    sourceDao.observeForProfile(profileId).first()
+        .filter { it.type == tv.own.owntv.core.model.SourceType.TUNER }
+        .map { it.id }

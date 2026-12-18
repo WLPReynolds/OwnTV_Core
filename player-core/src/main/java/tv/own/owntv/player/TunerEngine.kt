@@ -70,13 +70,26 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
     /** Until when [note] writes: five minutes after each satellite tune. */
     private var noteUntilMs = 0L
 
+    private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private val _diagnostics = MutableStateFlow(prefs.getBoolean(KEY_DIAG, false))
+
+    /** The on-screen satellite diagnostics: off unless switched on (the Satellite playlist's menu). */
+    val diagnostics: StateFlow<Boolean> = _diagnostics.asStateFlow()
+
+    fun setDiagnostics(on: Boolean) {
+        prefs.edit().putBoolean(KEY_DIAG, on).apply()
+        _diagnostics.value = on
+        if (!on) { main.removeCallbacks(clearDiag); _diagLines.value = emptyList() }
+        else channelUri?.let { armNotes(); readChannelRow(it) }
+    }
+
     /**
      * A line for the app's Error log (Settings › Error log), so what the TV input and the app did around
      * a satellite channel can be read off the screen: no adb on this TV. Only within five minutes of a
      * satellite tune, and only for rare events (tunes, the input's reports, the app leaving and returning).
      */
     fun note(line: String) {
-        if (android.os.SystemClock.elapsedRealtime() > noteUntilMs) return
+        if (!_diagnostics.value || android.os.SystemClock.elapsedRealtime() > noteUntilMs) return
         Log.i(TAG, line)
         val stamp = java.text.SimpleDateFormat(DIAG_TIME, java.util.Locale.UK).format(java.util.Date())
         main.post { _diagLines.value = (listOf("$stamp  $line") + _diagLines.value).take(DIAG_LINES) }
@@ -131,8 +144,46 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         main.removeCallbacks(clearDiag)
         main.postDelayed(clearDiag, NOTE_WINDOW_MS)
         note("tune $channelUri (view ${if (view != null) "ready" else "not yet"})")
+        if (_diagnostics.value) readChannelRow(channelUri)
         armNoPicture()
         view?.let { tuneView(it) }
+    }
+
+    /**
+     * The TV's own row for the channel, read off the screen: the provider's hidden fields are where an
+     * input marks a pay (scrambled) channel when it says nothing about it while playing.
+     */
+    private fun readChannelRow(uri: String) {
+        Thread {
+            runCatching {
+                context.contentResolver.query(Uri.parse(uri), null, null, null, null)?.use { c ->
+                    if (!c.moveToFirst()) { note("row: none"); return@use }
+                    fun col(name: String): String? {
+                        val i = c.getColumnIndex(name)
+                        if (i < 0) return null
+                        return when (c.getType(i)) {
+                            android.database.Cursor.FIELD_TYPE_NULL -> "null"
+                            android.database.Cursor.FIELD_TYPE_BLOB -> c.getBlob(i).let { b -> "${b.size}b:" + b.take(24).joinToString("") { "%02x".format(it) } }
+                            else -> c.getString(i)
+                        }
+                    }
+                    note("row ${col("display_number")} ${col("display_name")} type=${col("type")} service=${col("service_type")} fmt=${col("video_format")}")
+                    note("row flags=${(1..4).joinToString(",") { col("internal_provider_flag$it").toString() }} scrambled=${col("scrambled")} locked=${col("locked")} browsable=${col("browsable")}")
+                    note("row data=${col("internal_provider_data")}")
+                    note("row ids=${col("internal_provider_id")} pkg=${col("package_name")} app=${col("app_link_intent_uri")}")
+                    // Anything else this TV's provider adds (its own CA or service columns).
+                    val known = setOf(
+                        "_id", "display_number", "display_name", "type", "service_type", "video_format",
+                        "internal_provider_flag1", "internal_provider_flag2", "internal_provider_flag3",
+                        "internal_provider_flag4", "internal_provider_data", "internal_provider_id",
+                        "scrambled", "locked", "browsable", "package_name", "app_link_intent_uri",
+                    )
+                    val extra = c.columnNames.filter { it !in known }
+                        .mapNotNull { n -> col(n)?.takeIf { it != "null" && it.isNotEmpty() }?.let { "$n=${it.take(24)}" } }
+                    extra.chunked(4).take(4).forEach { note("row+ " + it.joinToString(" ")) }
+                } ?: note("row: query gave nothing")
+            }.onFailure { note("row: ${it.javaClass.simpleName} ${it.message}") }
+        }.start()
     }
 
     private fun armNoPicture() {
@@ -259,6 +310,9 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
                 "tracks video=${video?.let { "${it.videoWidth}x${it.videoHeight}" } ?: "none"} " +
                     "audio=${_audioCount.value} subs=${_subCount.value}",
             )
+            tracks.filter { it.type == TvTrackInfo.TYPE_SUBTITLE }.take(4).forEach {
+                note("  sub id=${it.id} lang=${it.language} desc=${it.description}")
+            }
             tracks.firstOrNull { it.type == TvTrackInfo.TYPE_VIDEO }?.let { video ->
                 _videoRes.value = classifyResolution(video.videoWidth, video.videoHeight)
             }
@@ -267,6 +321,16 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
             val subs = tracks.filter { it.type == TvTrackInfo.TYPE_SUBTITLE }
             val pick = subs.firstOrNull { it.id == chosenSubId } ?: subs.firstOrNull { it.language.orEmpty() == lang }
             if (pick != null && pick.id != chosenSubId) applySubtitle(pick)
+        }
+
+        override fun onTrackSelected(inputId: String, type: Int, trackId: String?) {
+            val kind = when (type) {
+                TvTrackInfo.TYPE_AUDIO -> "audio"
+                TvTrackInfo.TYPE_VIDEO -> "video"
+                TvTrackInfo.TYPE_SUBTITLE -> "subs"
+                else -> "type$type"
+            }
+            note("input selected $kind=$trackId")
         }
 
         override fun onVideoSizeChanged(inputId: String, width: Int, height: Int) {
@@ -336,10 +400,12 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
 
     private fun applySubtitle(track: TvTrackInfo) {
         chosenSubId = track.id
+        note("subs: ask id=${track.id} lang=${track.language} desc=${track.description} view=${view != null}")
         runCatching {
             view?.setCaptionEnabled(true)
             view?.selectTrack(TvTrackInfo.TYPE_SUBTITLE, track.id)
-        }.onFailure { Log.w(TAG, "subtitle select failed: ${it.message}") }
+        }.onFailure { note("subs: select failed ${it.javaClass.simpleName} ${it.message}") }
+        note("subs: now selected=${runCatching { view?.getSelectedTrack(TvTrackInfo.TYPE_SUBTITLE) }.getOrNull()}")
     }
 
     override fun selectAudio(id: Int) {
@@ -354,6 +420,7 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
     }
 
     override fun disableSubtitles() {
+        note("subs: off")
         chosenSubLang = null
         chosenSubId = null
         runCatching {
@@ -367,7 +434,9 @@ class TunerEngine(private val context: Context) : PlaybackEngine {
         const val NO_PICTURE_MS = 10_000L
         const val NOTE_WINDOW_MS = 5 * 60_000L
         const val DIAG_TIME = "HH:mm:ss"
-        const val DIAG_LINES = 18
+        const val DIAG_LINES = 24
+        const val PREFS = "fork_tuner"
+        const val KEY_DIAG = "diagnostics"
 
         // TvInputManager.VIDEO_UNAVAILABLE_REASON_*, by value: several are newer than this module's minSdk.
         const val REASON_TUNING = 1

@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import tv.own.owntv.core.database.dao.ChannelDao
 import tv.own.owntv.core.database.dao.MovieDao
 import tv.own.owntv.core.database.dao.SeriesDao
@@ -37,12 +38,24 @@ class NavVisibility(
     /** What the nav shows right now, honouring the user's mode and hidden set. */
     fun visibleSections(): Flow<Set<MainSection>> = settings.navMenuMode
         .flatMapLatest { mode ->
-            combine(dynamicCaps(), settings.navMenuHidden) { contentBased, hidden ->
-                when (mode) {
+            combine(dynamicCaps(), settings.navMenuHidden, hasTuner()) { contentBased, hidden, tuner ->
+                val shown = when (mode) {
                     SettingsRepository.NavMenuMode.STATIC -> MainSection.staticVisible(hidden)
-                    SettingsRepository.NavMenuMode.DYNAMIC -> contentBased
+                    // Favourites is combined (IPTV and satellite), so a satellite playlist brings it too.
+                    SettingsRepository.NavMenuMode.DYNAMIC ->
+                        contentBased + if (tuner) setOf(MainSection.SATELLITE, MainSection.FAVOURITES) else emptySet()
                 }
+                // Satellite only with a satellite playlist (and not hidden by the user in STATIC).
+                if (tuner) shown else shown - MainSection.SATELLITE
             }
+        }
+        .distinctUntilChanged()
+
+    /** Whether the profile has the TV's own tuner as a playlist. */
+    private fun hasTuner(): Flow<Boolean> = settings.activeProfileId
+        .flatMapLatest { pid ->
+            if (pid < 0) flowOf(false)
+            else sourceRepository.observeSources(pid).map { list -> list.any { it.type == tv.own.owntv.core.model.SourceType.TUNER } }
         }
         .distinctUntilChanged()
 
@@ -57,7 +70,8 @@ class NavVisibility(
         }
 
     private fun capsFlow(sources: List<SourceEntity>, defaultId: Long): Flow<Set<MainSection>> {
-        val scoped = if (defaultId > 0) sources.filter { it.id == defaultId } else sources
+        // The satellite playlist has its own section; the rest of the nav follows the other playlists.
+        val scoped = tv.own.owntv.core.repository.iptvScoped(sources, defaultId)
         if (scoped.isEmpty()) return flowOf(MainSection.dynamicVisible(hasLive = false, hasMovies = false, hasSeries = false))
         val liveIds = scoped.filter { it.syncLive }.map { it.id }
         val movieIds = scoped.filter { it.syncMovies }.map { it.id }

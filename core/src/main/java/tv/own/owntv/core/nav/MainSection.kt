@@ -26,6 +26,10 @@ enum class MainSection(@param:StringRes val labelRes: Int) {
     DOWNLOADS(R.string.common_nav_downloads),
     FILES(R.string.files_title),
     EPG(R.string.common_nav_guide),
+
+    /** The fork's Satellite: the TV Guide over the TV's own tuner (satellite) playlist only. Shown only
+     *  when the profile has one; the other sections never show it. */
+    SATELLITE(R.string.fork_nav_satellite),
     SETTINGS(R.string.common_nav_settings), // pinned, not part of the browse set
 
     /**
@@ -43,7 +47,7 @@ enum class MainSection(@param:StringRes val labelRes: Int) {
 
     companion object {
         /** Fixed order of the browse items (Settings is pinned separately). */
-        val browseOrder: List<MainSection> = listOf(HOME, FAVOURITES, LIVE_TV, EPG, MOVIES, SPORTS, SERIES, DOWNLOADS, FILES)
+        val browseOrder: List<MainSection> = listOf(HOME, FAVOURITES, LIVE_TV, EPG, SATELLITE, MOVIES, SPORTS, SERIES, DOWNLOADS, FILES)
 
         /** All the browse items — the default value, so a cold start shows a full nav rather than
          *  flickering through an empty one before the first real emission lands. */

@@ -88,4 +88,16 @@ class TunerChannelMappingTest {
         val channels = TunerChannelMapping.map(hw0, listOf(row(1, "A", "1", sid = 9), row(2, "A", "2", sid = 9))).first
         assertEquals(listOf("dvb:2.2041.9", "dvb:2.2041.9#2"), channels.map { it.remoteId })
     }
+
+    @Test
+    fun `own numbers win, a clashing TV number moves after the highest, and the order follows`() {
+        fun ch(id: String, name: String, n: Int?) =
+            TunerChannel(id, name, n, "content://android.media.tv/channel/1", TunerCategory.TV, 0)
+        val list = listOf(ch("a", "Sky News", 1), ch("b", "BBC One", 101), ch("c", "BBC Two", 102), ch("d", "ITV1", 103), ch("e", "Data", null))
+        val out = TunerChannelMapping.applyOwnNumbers(list, mapOf("b" to 1, "c" to 2, "d" to 3))
+        assertEquals(listOf("BBC One", "BBC Two", "ITV1", "Sky News", "Data"), out.map { it.name })
+        assertEquals(listOf(1, 2, 3, 104, 105), out.map { it.number })
+        assertEquals(listOf(0, 1, 2, 3, 4), out.map { it.sortOrder })
+        assertEquals(list, TunerChannelMapping.applyOwnNumbers(list, emptyMap()))
+    }
 }

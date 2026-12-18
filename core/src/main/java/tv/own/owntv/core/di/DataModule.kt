@@ -297,6 +297,8 @@ val dataModule = module {
     single { tv.own.owntv.core.repository.SourceEditor(get(), get(), get(), get(), get()) }
     // settings, sourceRepository, channelDao, movieDao, seriesDao
     single { tv.own.owntv.core.nav.NavVisibility(get(), get(), get(), get(), get()) }
+    // The user's own satellite channel numbers (Set number).
+    single { tv.own.owntv.core.tuner.TunerNumbers(androidContext()) }
     single {
         SyncManager(
             context = androidContext(),

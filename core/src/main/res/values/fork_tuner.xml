@@ -17,4 +17,5 @@
     <string name="fork_tuner_engine_chip" translatable="false">TV</string>
     <string name="fork_tuner_track" translatable="false">Track %1$d</string>
     <string name="fork_tuner_dvb_keys" translatable="false">%1$d of %2$d channels keep their favourites after a rescan.</string>
+    <string name="fork_nav_satellite" translatable="false">Satellite</string>
 </resources>

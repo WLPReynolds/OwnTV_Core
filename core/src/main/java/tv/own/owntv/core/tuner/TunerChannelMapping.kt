@@ -136,6 +136,29 @@ object TunerChannelMapping {
         else -> TunerCategory.TV
     }
 
+
+    /**
+     * The user's own numbers ([own], by remoteId) over the TV's: an own-numbered channel takes its
+     * number; any other channel keeps the TV's unless an own number already uses it (or it has none),
+     * and then goes after the highest number. The list is ordered by the result, then by name.
+     */
+    fun applyOwnNumbers(channels: List<TunerChannel>, own: Map<String, Int>): List<TunerChannel> {
+        if (own.isEmpty()) return channels
+        val taken = own.values.toHashSet()
+        var next = maxOf(channels.maxOfOrNull { it.number ?: 0 } ?: 0, taken.maxOrNull() ?: 0)
+        return channels
+            .map { ch ->
+                val mine = own[ch.remoteId]
+                when {
+                    mine != null -> ch.copy(number = mine)
+                    ch.number != null && ch.number !in taken -> ch
+                    else -> ch.copy(number = ++next)
+                }
+            }
+            .sortedWith(compareBy<TunerChannel> { it.number ?: Int.MAX_VALUE }.thenBy { it.name.lowercase() })
+            .mapIndexed { i, ch -> ch.copy(sortOrder = i) }
+    }
+
     /** "101" → 101. Anything else ("1-1", blank) has no whole-number position. */
     fun parseNumber(displayNumber: String?): Int? = displayNumber?.trim()?.toIntOrNull()?.takeIf { it >= 0 }
 }
