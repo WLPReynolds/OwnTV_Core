@@ -536,13 +536,15 @@ class LiveTuneController(
      * which is what cancels a live tune still resolving, so it cannot start over the archive. A caller
      * outside [launch] uses [cancelTune] first.
      */
-    fun releaseForArchive() {
+    fun releaseForArchive(keepTunerPreview: Boolean = false) {
         parkTimeshift()
         cancelLadderJobs()
         tuneToken++
         current = null
         _liveOnExo.value = false
-        stopTuner()
+        // Leaving full screen into a guide hands a satellite channel to the preview pane ([detach]):
+        // stopping the tuner there would only tune it again a moment later.
+        if (!(keepTunerPreview && _previewOnTuner.value)) stopTuner()
         stopExo()
     }
 
