@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">প্লেলিস্ট ফাইলটি খোলা যায়নি। আবার বেছে নিন; ফাইলটি হয়তো সরানো হয়েছে।</string>
     <string name="setup_playlist_path_unsupported">এই স্থানীয় প্লেলিস্টের পাথ সমর্থিত নয়।</string>
+    <string name="setup_invalid_address">এই ঠিকানাটি সঠিক নয়। এটি http:// বা https:// দিয়ে শুরু হতে হবে।</string>
     <string name="setup_local_file_choose">একটি স্থানীয় .m3u / .m3u8 ফাইল বেছে নিন…</string>
     <string name="setup_local_file_prefix">স্থানীয় ফাইল: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">পোর্টালের URL</string>
@@ -178,6 +179,7 @@
     <string name="companion_saved_page_title">OwnTV — পাঠানো হয়েছে</string>
     <string name="companion_saved_heading">আপনার TV-তে পাঠানো হয়েছে ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> এখন TV-র উৎস যোগ করুন স্ক্রিনে রয়েছে। সেখানে তথ্যগুলো পরীক্ষা করে রিমোট দিয়ে ইমপোর্ট শুরু করুন চাপুন।</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> এখন TV-র উৎস যোগ করুন স্ক্রিনে রয়েছে। সেখানে তথ্যগুলো পরীক্ষা করে রিমোট দিয়ে সংরক্ষণ করুন চাপুন।</string>
     <string name="companion_saved_send_another">আরেকটি উৎস পাঠান</string>
     <string name="companion_edit_page_title">OwnTV — উৎস সম্পাদনা করুন</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> সম্পাদনা করুন</string>

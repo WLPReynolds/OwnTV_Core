@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">A lejátszásilista-fájlt nem sikerült megnyitni. Válaszd ki újra; lehet, hogy áthelyezték.</string>
     <string name="setup_playlist_path_unsupported">Ez a helyi lejátszásilista-útvonal nem támogatott.</string>
+    <string name="setup_invalid_address">Ez a cím érvénytelen. http:// vagy https:// előtaggal kell kezdődnie.</string>
     <string name="setup_local_file_choose">Válassz helyi .m3u / .m3u8 fájlt…</string>
     <string name="setup_local_file_prefix">Helyi fájl: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">Portál URL-je</string>
@@ -183,6 +184,7 @@
     <string name="companion_saved_page_title">OwnTV — Elküldve</string>
     <string name="companion_saved_heading">Elküldve a TV-dre ✓</string>
     <string name="companion_saved_source_body">A(z) <xliff:g id="name">%1$s</xliff:g> már a TV Forrás hozzáadása képernyőjén van. Ellenőrizd ott az adatokat, és nyomd meg a távirányítón az Importálás indítása gombot.</string>
+    <string name="companion_saved_server_body">A(z) <xliff:g id="name">%1$s</xliff:g> már a TV Forrás hozzáadása képernyőjén van. Ellenőrizd ott az adatokat, és nyomd meg a távirányítón az Mentés gombot.</string>
     <string name="companion_saved_send_another">Másik forrás küldése</string>
     <string name="companion_edit_page_title">OwnTV — Forrás szerkesztése</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> szerkesztése</string>

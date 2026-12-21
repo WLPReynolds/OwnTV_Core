@@ -71,6 +71,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · وێنە</string>
     <string name="player_av_sync">هاوکاتکردنی A/V</string>
     <string name="player_av_sync_remember">ئەم دواخستنە لەبیر بهێڵە</string>
+    <string name="player_av_sync_tunneled">کاتێک تونێلکردن چالاکە، دواکەوتنی دەنگی <xliff:g id="delay">%1$s</xliff:g> جێبەجێ ناکرێت.</string>
     <string name="player_no_offset">بێ جیاوازیی کات</string>
     <string name="player_subtitles_later">ژێرنووس دواتر پیشان دەدرێت</string>
     <string name="player_subtitles_earlier">ژێرنووس زووتر پیشان دەدرێت</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">ئەم ئامێرە ڕێگە بە ئەپەکان نادات شاشەکە بکوژێننەوە.</string>
     <string name="player_pip_expand">گەورە بکە</string>
     <string name="player_error_cast_unsupported">ئەو ئامێرەی\' پەخشەکەی بۆ دەنێریت ناتوانێت\' ئەم ستریمە پەخش بکات. زۆر کەناڵی ڕاستەوخۆ فۆرماتێک بەکاردەهێنن کە پشتگیری\' ناکات — لەبری ئەوە لە مۆبایلەکەت پەخشی بکە.</string>
+    <string name="player_error_cast_connection_lost">پەیوەندی بەو ئامێرەوە پچڕا کە پەخشەکەی بۆ دەنێریت. دڵنیابە کە هەڵکراوە و لەسەر هەمان Wi-Fi ـە، پاشان دووبارە هەوڵ بدەوە.</string>
+    <string name="player_error_file_gone">ئەم فایلە ئیتر لەسەر ڕاژەکار نییە. لەوانەیە گوازرابێتەوە یان سڕابێتەوە.</string>
     <string name="player_cast_playing_on">پەخش دەکرێت لەسەر <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">فرەبینین</string>
     <string name="multiview_add_channel">کەناڵ زیاد بکە</string>

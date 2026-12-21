@@ -245,7 +245,7 @@
     <string name="settings_mini_player_root_description">Rozmiar i położenie zadokowanego miniodtwarzacza</string>
     <string name="settings_pip_on_leave">Obraz w obrazie po wyjściu z aplikacji</string>
     <string name="settings_pip_on_leave_description">Wideo gra dalej w małym oknie po naciśnięciu przycisku ekranu głównego</string>
-    <string name="settings_prefer_sdr_description">Gdy strumień oferuje obraz SDR i HDR, odtwarzany jest SDR: dla telewizora, na którym HDR wygląda na wyblakły lub zbyt ciemny. Strumień tylko z HDR pozostaje w HDR. Tylko ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Gdy strumień oferuje obraz SDR i HDR, odtwarzany jest SDR: dla telewizora, na którym HDR wygląda na wyblakły lub zbyt ciemny. Strumień tylko z HDR pozostaje w HDR. Działa z ExoPlayer i mpv.</string>
     <string name="settings_auto_frame_rate_films">Automatyczne dopasowanie klatek dla filmów i seriali</string>
     <string name="settings_auto_frame_rate_films_description">Dopasuj częstotliwość odświeżania telewizora do filmu lub odcinka (24/25/50/60 kl./s) na pełnym ekranie, a po zakończeniu przywróć poprzednią wartość.</string>
     <string name="settings_auto_frame_rate_live">Automatyczne dopasowanie klatek dla telewizji na żywo</string>
@@ -254,6 +254,8 @@
     <string name="settings_afr_pause_description">Tylko filmy. Gdy telewizor musi ponownie zsynchronizować się z nowym trybem ekranu, film czeka tyle czasu, aby jego początek nie przepadł w czarnym obrazie. Płynne przełączenie nigdy nie wstrzymuje.</string>
     <string name="settings_afr_resolution">Dopasuj rozdzielczość</string>
     <string name="settings_afr_resolution_description">Tylko filmy. Gdy tryb ekranu zmienia się dla filmu, telewizor przełącza się też na jego rozdzielczość — 1080p dla filmu HD na telewizorze 4K — nigdy powyżej rozdzielczości początkowej. Wyłączone pozostawia rozdzielczość bez zmian, a telewizor skaluje obraz, zwykle z lepszym efektem.</string>
+    <string name="settings_free_frame_timing">Swobodne tempo klatek</string>
+    <string name="settings_free_frame_timing_description">Na obraz, który w ExoPlayer klatkuje, a w mpv jest płynny. ExoPlayer zwykle dopasowuje każdą klatkę do częstotliwości odświeżania, którą Android podaje dla ekranu. Niektóre telewizory wyświetlają wideo z inną częstotliwością — 50 Hz, gdy Android podaje 60 Hz — i tam klatki zostają na ekranie przez nierówny czas, więc ruch się zacina. Włączone: ExoPlayer pokazuje każdą klatkę w jej własnym czasie. Jeśli nic się nie zmienia, zostaw wyłączone. Działa od następnego kanału lub filmu.</string>
     <string name="settings_surround_sound">Dźwięk przestrzenny</string>
     <string name="settings_surround_description_mobile">Dekoduj Dolby/DTS do dźwięku przestrzennego (5.1/7.1) dla prawdziwego amplitunera 5.1/7.1 podłączonego do tego urządzenia. Pozostaw WYŁĄCZONE w przypadku wbudowanego głośnika, słuchawek lub stereofonicznego soundbara — dźwięk wielokanałowy może być opóźniony względem obrazu. Jeśli synchronizacja się rozjeżdża, skoryguj ją w menu Dźwięk odtwarzacza → Synchronizacja A/V.</string>
     <string name="settings_audio_passthrough">Passthrough Dolby i DTS</string>
@@ -476,9 +478,9 @@
     <string name="settings_reset_saved_volume_confirm">Zresetować zapisaną głośność?</string>
     <string name="settings_reset_saved_volume_confirm_description">Każdy kanał, film i odcinek wróci do domyślnej głośności. Zapisane ustawienia powiększenia zostaną zachowane. Pojedynczą pozycję zawsze możesz ustawić ponownie w odtwarzaczu.</string>
     <string name="settings_reset_saved_audio_delay">Resetuj zapisaną synchronizację A/V</string>
-    <string name="settings_reset_saved_audio_delay_description">Wybranie „Zapamiętaj to opóźnienie” w odtwarzaczu zapisuje synchronizację dźwięku dla tego kanału, filmu lub odcinka. Reset sprawia, że wszystko znów podąża za ustawieniem powyżej.</string>
+    <string name="settings_reset_saved_audio_delay_description">Wspólne dla wszystkich profili. Wybranie „Zapamiętaj to opóźnienie” w odtwarzaczu zapisuje synchronizację dźwięku dla tego kanału, filmu lub odcinka. Reset sprawia, że wszystko znów podąża za ustawieniem powyżej.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Zresetować zapisaną synchronizację A/V?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Każdy kanał, film i odcinek wraca do synchronizacji dźwięku powyżej. Zapisane powiększenie i głośność zostają zachowane. Pojedynczą wartość zawsze możesz ustawić ponownie z odtwarzacza.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Wspólne dla wszystkich profili. Każdy kanał, film i odcinek wraca do synchronizacji dźwięku powyżej. Zapisane powiększenie i głośność zostają zachowane. Pojedynczą wartość zawsze możesz ustawić ponownie z odtwarzacza.</string>
     <string name="settings_seek_step">Krok przewijania</string>
     <string name="settings_seek_step_description">O ile przewijanie do tyłu i do przodu przeskakuje w filmie lub odcinku.</string>
     <string name="settings_vod_buffer">Bufor filmów</string>
@@ -1038,7 +1040,7 @@
     <string name="settings_move_category_keep">Pozostaw również w „<xliff:g id="name">%1$s</xliff:g>”</string>
     <string name="settings_move_category_action">Przenieś</string>
     <string name="settings_dns_description">Używaj niestandardowego serwera DNS do rozpoznawania domen</string>
-    <string name="settings_dns_toggle_description">Wykonuj wszystkie zapytania DNS aplikacji OwnTV za pośrednictwem niestandardowego serwera DNS.</string>
+    <string name="settings_dns_toggle_description">Użyj własnego DNS dla OwnTV i ExoPlayer. mpv korzysta z systemowego DNS.</string>
     <string name="settings_dns_use_custom">Używaj niestandardowego DNS</string>
     <string name="settings_dns_server_missing">Niestandardowy DNS jest włączony, ale nie skonfigurowano serwera. Wpisz adres serwera i wybierz „Zapisz” albo wyłącz tę opcję.</string>
     <string name="settings_dns_server">Serwer DNS</string>
@@ -1565,6 +1567,7 @@
     <string name="settings_line_zoom">Proporcje i powiększenie na starcie odtwarzania</string>
     <string name="settings_line_saved_zoom">Powiększenie zmienione w odtwarzaczu</string>
     <string name="settings_line_films_only">Tylko filmy</string>
+    <string name="settings_line_free_frame_timing">Gdy ExoPlayer klatkuje, a mpv nie</string>
     <string name="settings_line_volume">Powyżej 100%% ciche strumienie są wzmacniane</string>
     <string name="settings_line_saved_volume">Głośność zmieniona w odtwarzaczu</string>
     <string name="settings_line_surround">5.1 i 7.1 tak, jak otrzymuje je telewizor</string>
@@ -1573,7 +1576,7 @@
     <string name="settings_line_leveling">Każdy kanał tak samo głośno</string>
     <string name="settings_line_audio_sync">Przesuń dźwięk wcześniej lub później</string>
     <string name="settings_line_output_audio_delay">Dodatkowe opóźnienie dla bieżącego wyjścia</string>
-    <string name="settings_line_saved_audio_sync">Opóźnienia zapamiętane w odtwarzaczu</string>
+    <string name="settings_line_saved_audio_sync">Wspólne dla wszystkich profili</string>
     <string name="settings_line_audio_lang">Odtwarza tę ścieżkę, gdy strumień ją ma</string>
     <string name="settings_line_sub_lang">Włącz napisy w tym języku</string>
     <string name="settings_line_sub_style">Rozmiar, kolor, położenie, tło</string>
@@ -1742,7 +1745,7 @@
     <string name="settings_help_edit_from_phone">Otwiera tę playlistę w przeglądarce na telefonie, tablecie lub komputerze w tej samej sieci Wi-Fi. Hasła, adresy MAC i adresy playlist M3U nigdy nie są tam pokazywane: zostaw je puste, aby je zachować. To, co wyślesz, wypełni ten ekran, a nic się nie zmieni, dopóki nie naciśniesz Zapisz.</string>
     <string name="settings_key_stop_back">Zatrzymaj i wróć</string>
     <string name="settings_source_type">Typ</string>
-    <string name="settings_line_source_type">Xtream, M3U, portal Stalker lub Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, portal Stalker, Jellyfin, WebDAV lub SMB</string>
     <string name="settings_choose_local_file">Wybierz plik lokalny…</string>
     <string name="settings_line_local_file">.m3u lub .m3u8 na tym telewizorze</string>
     <string name="settings_form_optional">Opcjonalne</string>
@@ -1901,4 +1904,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Pomijanie czołówki, streszczenia i napisów</string>
     <string name="settings_theintrodb_contribute">TheIntroDB nie ma wszystkich filmów i seriali: czasy dodają widzowie. Jeśli czegoś brakuje, możesz to dodać sam – zaloguj się na theintrodb.org i prześlij czasy, a wszyscy dostaną przycisk pomijania.</string>
+    <string name="settings_verify_mpv_certificates">Sprawdzaj certyfikaty w mpv</string>
 </resources>

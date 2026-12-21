@@ -242,7 +242,7 @@
     <string name="settings_mini_player_root_description">已停靠迷你播放器的大小和位置</string>
     <string name="settings_pip_on_leave">离开应用时使用画中画</string>
     <string name="settings_pip_on_leave_description">按主页键时，视频会在小窗口中继续播放</string>
-    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。仅限 ExoPlayer。</string>
+    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。适用于 ExoPlayer 和 mpv。</string>
     <string name="settings_auto_frame_rate_films">电影和剧集自动匹配帧率</string>
     <string name="settings_auto_frame_rate_films_description">在全屏播放电影或剧集时，使电视刷新率与视频匹配（24/25/50/60 fps），并在退出时恢复。</string>
     <string name="settings_auto_frame_rate_live">直播电视自动匹配帧率</string>
@@ -251,6 +251,8 @@
     <string name="settings_afr_pause_description">仅限电影。电视需要重新同步到新的显示模式时，电影会等待这段时间，以免开头在黑屏中错过。无缝切换不会暂停。</string>
     <string name="settings_afr_resolution">匹配分辨率</string>
     <string name="settings_afr_resolution_description">仅限电影。为电影切换显示模式时，电视也会切换到电影的分辨率（在 4K 电视上播放高清电影时为 1080p），但不会高于开始时的分辨率。关闭时保持分辨率不变，由电视放大画面，通常画质更好。</string>
+    <string name="settings_free_frame_timing">自由帧时序</string>
+    <string name="settings_free_frame_timing_description">适用于在 ExoPlayer 中卡顿、在 mpv 中流畅的画面。ExoPlayer 通常会让每一帧对齐 Android 为屏幕报告的刷新率。有些电视以另一种刷新率显示视频（Android 报告 60 Hz，实际为 50 Hz），这时各帧在屏幕上停留的时间不均匀，动作就会卡顿。开启：ExoPlayer 改为按每一帧自己的时间显示。如果没有变化，请保持关闭。从下一个频道或电影起生效。</string>
     <string name="settings_surround_sound">环绕声</string>
     <string name="settings_surround_description_mobile">为连接到此设备的真正 5.1/7.1 接收器将 Dolby/DTS 解码为环绕声（5.1/7.1）。使用内置扬声器、耳机或立体声音箱时请保持关闭 — 多声道可能导致音频滞后于视频。如果出现不同步，请在播放器的“音频”菜单 →“音视频同步”中进行微调。</string>
     <string name="settings_audio_passthrough">Dolby/DTS 直通</string>
@@ -470,9 +472,9 @@
     <string name="settings_reset_saved_volume_confirm">要重置已保存的音量吗？</string>
     <string name="settings_reset_saved_volume_confirm_description">所有频道、电影和剧集将恢复为默认音量。已保存的缩放设置会保留。你随时可以在播放器中再次单独设置某一项。</string>
     <string name="settings_reset_saved_audio_delay">重置已保存的音视频同步</string>
-    <string name="settings_reset_saved_audio_delay_description">在播放器中选择“记住此延迟”会为该频道、电影或剧集保存音频同步。重置后所有内容将重新遵循上面的设置。</string>
+    <string name="settings_reset_saved_audio_delay_description">所有个人资料共用。在播放器中选择“记住此延迟”会为该频道、电影或剧集保存音频同步。重置后所有内容将重新遵循上面的设置。</string>
     <string name="settings_reset_saved_audio_delay_confirm">要重置已保存的音视频同步吗？</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">每个频道、电影和剧集都会回到上面的音频同步。已保存的缩放和音量会保留。你随时可以在播放器中重新单独设置。</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">所有个人资料共用。每个频道、电影和剧集都会回到上面的音频同步。已保存的缩放和音量会保留。你随时可以在播放器中重新单独设置。</string>
     <string name="settings_seek_step">快进步长</string>
     <string name="settings_seek_step_description">在电影或剧集中，快退和快进一次移动的时长。</string>
     <string name="settings_vod_buffer">电影缓冲</string>
@@ -984,7 +986,7 @@
     <string name="settings_move_category_keep">同时保留在“<xliff:g id="name">%1$s</xliff:g>”中</string>
     <string name="settings_move_category_action">移动</string>
     <string name="settings_dns_description">使用自定义 DNS 服务器进行域名查询</string>
-    <string name="settings_dns_toggle_description">通过自定义 DNS 服务器解析 OwnTV 的所有域名查询。</string>
+    <string name="settings_dns_toggle_description">OwnTV 和 ExoPlayer 使用自定义 DNS。mpv 使用系统 DNS。</string>
     <string name="settings_dns_use_custom">使用自定义 DNS</string>
     <string name="settings_dns_server_missing">自定义 DNS 已启用，但尚未配置服务器。请输入服务器地址并选择“保存”，或关闭此选项。</string>
     <string name="settings_dns_server">DNS 服务器</string>
@@ -1481,6 +1483,7 @@
     <string name="settings_line_zoom">开始播放时的画面比例和缩放</string>
     <string name="settings_line_saved_zoom">你在播放器里改过的缩放</string>
     <string name="settings_line_films_only">仅电影</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer 卡顿而 mpv 流畅时使用</string>
     <string name="settings_line_volume">超过 100%% 时放大音量小的流</string>
     <string name="settings_line_saved_volume">你在播放器里改过的音量</string>
     <string name="settings_line_surround">按电视收到的样子输出 5.1 和 7.1</string>
@@ -1489,7 +1492,7 @@
     <string name="settings_line_leveling">所有频道音量一致</string>
     <string name="settings_line_audio_sync">让音频提前或延后</string>
     <string name="settings_line_output_audio_delay">当前输出的额外延迟</string>
-    <string name="settings_line_saved_audio_sync">你在播放器里记住的延迟</string>
+    <string name="settings_line_saved_audio_sync">所有个人资料共用</string>
     <string name="settings_line_audio_lang">流里有这条音轨时就播放它</string>
     <string name="settings_line_sub_lang">开启此语言的字幕</string>
     <string name="settings_line_sub_style">大小、颜色、位置、背景</string>
@@ -1640,7 +1643,7 @@
     <string name="settings_help_edit_from_phone">在同一 Wi-Fi 下的手机、平板或电脑浏览器中打开此播放列表。密码、MAC 地址和 M3U 播放列表地址绝不会显示在那里：留空即可保留。你发送的内容会填入此界面，在你按“保存”之前不会有任何更改。</string>
     <string name="settings_key_stop_back">停止并返回</string>
     <string name="settings_source_type">类型</string>
-    <string name="settings_line_source_type">Xtream、M3U、Stalker 门户或 Jellyfin</string>
+    <string name="settings_line_source_type">Xtream、M3U、Stalker 门户、Jellyfin、WebDAV 或 SMB</string>
     <string name="settings_choose_local_file">选择本地文件…</string>
     <string name="settings_line_local_file">此电视上的 .m3u 或 .m3u8</string>
     <string name="settings_form_optional">可选</string>
@@ -1781,4 +1784,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">跳过片头、前情提要和片尾</string>
     <string name="settings_theintrodb_contribute">TheIntroDB 并未收录所有电影和剧集：时间由观众添加。如有缺失，你也可以自己添加——登录 theintrodb.org 并提交时间，所有人都能用上跳过按钮。</string>
+    <string name="settings_verify_mpv_certificates">在 mpv 中验证证书</string>
 </resources>

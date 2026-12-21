@@ -208,6 +208,8 @@ class LivePreviewEngine(
     private var outputAudioDelayMs = 0 // extra for the current output (HDMI, Bluetooth, …); never shown in the HUD
     private val _audioDelayMs = MutableStateFlow(0)
     override val audioDelayMs: StateFlow<Int> = _audioDelayMs.asStateFlow()
+    private val _audioDelayTunneled = MutableStateFlow(false)
+    override val audioDelayTunneled = _audioDelayTunneled.asStateFlow()
     private val _audioDelayRemembered = MutableStateFlow(false)
     override val audioDelayRemembered: StateFlow<Boolean> = _audioDelayRemembered.asStateFlow()
     private val _zoomMode = MutableStateFlow(ZoomMode.FIT)
@@ -260,6 +262,9 @@ class LivePreviewEngine(
     @Volatile private var preferSdr = false
     /** What the current player's decoder order was built with; [play] drops a player built otherwise. */
     @Volatile private var builtHwDecoding = true
+    /** Settings → free frame timing, and what the current player was built with; see [ownTVRenderers]. */
+    @Volatile private var freeFrameTiming = false
+    @Volatile private var builtFreeFrameTiming = false
 
     /** Settings → Sound & subtitles → Preferred audio / subtitle language (ISO code, blank = no preference). */
     @Volatile private var prefAudioLang: String = ""
@@ -338,6 +343,10 @@ class LivePreviewEngine(
             tunneledSetting = on
             if (player != null && builtTunneled != wantTunneling()) currentUrl?.let { rebuildForSettingChange() }
         }.launchIn(settingsScope)
+        playbackSettings.field { it.exoFreeFrameTiming }.onEach { on ->
+            freeFrameTiming = on
+            if (player != null && builtFreeFrameTiming != on) currentUrl?.let { rebuildForSettingChange() }
+        }.launchIn(settingsScope)
         // "Hardware decoding = Off" used to reach mpv only, which left Live TV — whose default engine is
         // this one — on the hardware decoder the user was trying to avoid. Rebuild so the new selector
         // takes effect; the factory is fixed at construction.
@@ -399,6 +408,12 @@ class LivePreviewEngine(
     private val audioWatchdog = AudioWatchdog()
     /** "Dropping more frames than it shows", also polled from [progressWatchdog]. */
     private val dropWatch = FrameDropWatch()
+    /**
+     * Asked when [dropWatch] calls the picture a slideshow: whether another engine is left to take the
+     * channel. Null (no live tuner assigned it) answers yes. With nothing left, giving up would swap a
+     * picture that still moves for an error screen, so the channel keeps playing instead.
+     */
+    @Volatile var slideshowHandOff: (() -> Boolean)? = null
     private val smoothWatch = SmoothnessWatch()
     private val _smoothnessHint = MutableStateFlow(false)
     override val smoothnessHint: StateFlow<Boolean> = _smoothnessHint.asStateFlow()
@@ -486,6 +501,16 @@ class LivePreviewEngine(
             LiveDiagnosticsLog.event(
                 "audio format: ${format.sampleMimeType} ${format.sampleRate}Hz ${format.channelCount}ch" +
                     format.language?.let { " lang=$it" }.orEmpty(),
+            )
+        }
+
+        /** Where the sound starts against the picture: frames before this position are late and dropped, so
+         *  a tune that drops a burst at its start shows here how far into its data the clock began. */
+        override fun onAudioPositionAdvancing(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, playoutStartSystemTimeMs: Long) {
+            LiveDiagnosticsLog.event(
+                "audio clock started at pos=${eventTime.currentPlaybackPositionMs}ms " +
+                    "buffered=${eventTime.totalBufferedDurationMs}ms dropped=${currentDroppedFrames(player)} " +
+                    "audio=${player?.audioDecoderCounters?.let { "q${it.queuedInputBufferCount}/si${it.skippedInputBufferCount}/so${it.skippedOutputBufferCount}/r${it.renderedOutputBufferCount}" }}",
             )
         }
 
@@ -970,8 +995,12 @@ class LivePreviewEngine(
                 if (!tunneledNow && !_audioOnly.value && tune.everRendered && hasVideo) {
                     val dropped = (currentDroppedFrames(p) - dropsBaseline).coerceAtLeast(0).toLong()
                     if (dropWatch.poll(frames.toLong(), dropped)) {
-                        LiveDiagnosticsLog.event("progressWatchdog: dropping more frames than it shows (frames=$frames dropped=$dropped) — giving up on ExoPlayer for this stream")
-                        failLoad("frames dropped faster than shown"); return
+                        if (slideshowHandOff?.invoke() != false) {
+                            LiveDiagnosticsLog.event("progressWatchdog: dropping more frames than it shows (frames=$frames dropped=$dropped) — giving up on ExoPlayer for this stream")
+                            failLoad("frames dropped faster than shown"); return
+                        }
+                        LiveDiagnosticsLog.event("progressWatchdog: dropping more frames than it shows (frames=$frames dropped=$dropped) — no other engine left, keeping the picture")
+                        dropWatch.reset()
                     }
                     if (smoothWatch.poll(frames.toLong(), dropped) &&
                         smoothnessHinted.add(_currentMeta.value.contentKey ?: currentUrl.orEmpty())
@@ -1260,6 +1289,10 @@ class LivePreviewEngine(
     }
 
     private val listener = object : Player.Listener {
+        override fun onEvents(player: Player, events: Player.Events) {
+            _audioDelayTunneled.value = tunneledNow
+        }
+
         override fun onPlaybackStateChanged(playbackState: Int) {
             logStateChange(playbackState)
             when (playbackState) {
@@ -1753,7 +1786,7 @@ class LivePreviewEngine(
             // does nothing" report). Drop the player whenever the numbers it was built with no longer match.
             val wanted = LiveBuffer.loadControlFor(effectiveLiveBufferSecs(), effectivePrerollSecs())
             if (player != null && (builtLoadControl != wanted || (memoryPressure && !builtLowRam) || builtTunneled != wantTunneling() ||
-                    builtHwDecoding != hwDecodingEnabled)) {
+                    builtHwDecoding != hwDecodingEnabled || builtFreeFrameTiming != freeFrameTiming)) {
                 LiveDiagnosticsLog.event("player stale (load_control was=$builtLoadControl want=$wanted, hw decoding was=$builtHwDecoding want=$hwDecodingEnabled) — rebuilding player")
                 player?.run { removeListener(listener); release() }
                 player = null
@@ -2015,6 +2048,7 @@ class LivePreviewEngine(
     /** Stop playback and free the decoder/connection (e.g. before mpv takes over for fullscreen). Keeps the
      *  ExoPlayer instance alive for the next preview. */
     fun stop() {
+        _audioDelayTunneled.value = false
         LiveDiagnosticsLog.event("stop() — intentional")
         tune.stoppingIntentionally = true
         currentUrl = null
@@ -2061,6 +2095,7 @@ class LivePreviewEngine(
     private fun releaseHttpConnections() = HttpEvictor.evict(streamingHttp)
 
     fun release() {
+        _audioDelayTunneled.value = false
         LiveDiagnosticsLog.event("release() — intentional")
         releaseLoudness()
         tune.stoppingIntentionally = true
@@ -3502,6 +3537,7 @@ class LivePreviewEngine(
             audioDelay = audioDelayClock,
             passthrough = passthroughAllowed,
             onSurfaceOnly = true,
+            freeFrameTiming = freeFrameTiming.also { builtFreeFrameTiming = it },
         )
         val tunneled = wantTunneling().also { builtTunneled = it }
         if (tunneled) LiveDiagnosticsLog.event("building tunneled player (N19)")

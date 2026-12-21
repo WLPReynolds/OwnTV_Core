@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · Bild</string>
     <string name="player_av_sync">A/V-Synchronisierung</string>
     <string name="player_av_sync_remember">Diese Verzögerung merken</string>
+    <string name="player_av_sync_tunneled">Bei aktivem Tunneling bleibt die Audioverzögerung von <xliff:g id="delay">%1$s</xliff:g> ohne Wirkung.</string>
     <string name="player_no_offset">Keine Verschiebung</string>
     <string name="player_subtitles_later">Untertitel werden später angezeigt</string>
     <string name="player_subtitles_earlier">Untertitel werden früher angezeigt</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Dieses Gerät erlaubt Apps nicht, den Bildschirm auszuschalten.</string>
     <string name="player_pip_expand">Vergrößern</string>
     <string name="player_error_cast_unsupported">Das Gerät, auf das du überträgst, kann diesen Stream nicht abspielen. Viele Live-Kanäle nutzen ein Format, das es nicht unterstützt – spiele ihn stattdessen auf dem Telefon ab.</string>
+    <string name="player_error_cast_connection_lost">Die Verbindung zum Gerät, auf das du überträgst, wurde unterbrochen. Prüfe, ob es eingeschaltet und im selben WLAN ist, und versuche es erneut.</string>
+    <string name="player_error_file_gone">Diese Datei ist nicht mehr auf dem Server. Sie wurde möglicherweise verschoben oder gelöscht.</string>
     <string name="player_cast_playing_on">Wird auf <xliff:g id="device">%1$s</xliff:g> abgespielt</string>
     <string name="multiview_button">Multiview</string>
     <string name="multiview_add_channel">Sender hinzufügen</string>
