@@ -115,6 +115,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">Impossible d’ouvrir le fichier de la liste de lecture. Choisissez-le de nouveau ; il a peut-être été déplacé.</string>
     <string name="setup_playlist_path_unsupported">Ce chemin de liste de lecture locale n’est pas pris en charge.</string>
+    <string name="setup_invalid_address">Cette adresse n\'est pas valide. Elle doit commencer par http:// ou https://.</string>
     <string name="setup_local_file_choose">Choisir un fichier .m3u / .m3u8 local…</string>
     <string name="setup_local_file_prefix">Fichier local : <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">URL du portail</string>
@@ -181,6 +182,7 @@
     <string name="companion_saved_page_title">OwnTV — Envoyé</string>
     <string name="companion_saved_heading">Envoyé vers votre TV ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> se trouve maintenant sur l’écran Ajouter une source de la TV. Vérifiez les informations qui y figurent et appuyez sur Démarrer l’importation avec la télécommande.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> se trouve maintenant sur l’écran Ajouter une source de la TV. Vérifiez les informations qui y figurent et appuyez sur Enregistrer avec la télécommande.</string>
     <string name="companion_saved_send_another">Envoyer une autre source</string>
     <string name="companion_edit_page_title">OwnTV — Modifier la source</string>
     <string name="companion_edit_heading">Modifier <xliff:g id="name">%1$s</xliff:g></string>

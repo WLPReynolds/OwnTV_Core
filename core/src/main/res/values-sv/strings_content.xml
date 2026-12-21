@@ -89,9 +89,9 @@
     <string name="content_episodes">Avsnitt</string>
     <string name="content_oldest_first">Äldsta först</string>
     <string name="content_newest_first">Nyaste först</string>
-    <string name="content_delete_subtitles">Ta bort OpenSub-undertexter</string>
+    <string name="content_delete_subtitles">Ta bort undertexter från OpenSubtitles</string>
     <string name="content_play_trailer">Spela upp trailer</string>
-    <string name="content_refetch_tmdb">Hämta TMDB-detaljer igen</string>
+    <string name="content_refetch_tmdb">Uppdatera detaljer</string>
     <string name="content_set_tmdb_name">Ange TMDB-namn</string>
     <string name="content_close">Stäng</string>
     <string name="content_rename_hint">Gäller endast den här profilen. Lämna tomt för att återställa det ursprungliga namnet.</string>
@@ -193,6 +193,7 @@
     <string name="content_downloads_file_missing">Filen saknas: den finns inte längre på enheten</string>
     <string name="content_downloads_delete_title">Ta bort ”<xliff:g id="name">%1$s</xliff:g>”?</string>
     <string name="content_downloads_delete_message">Tar bort filen från den här enheten. Den kan laddas ned igen senare.</string>
+    <string name="content_downloads_delete_message_server">Tar bort den från dina nedladdningar. Filen ligger kvar på servern.</string>
     <string name="content_downloads_reason_account_busy">Kontot är upptaget: en annan ström använder anslutningen</string>
     <string name="content_downloads_reason_refused">Servern nekade länken</string>
     <string name="content_downloads_reason_not_found">Servern har inte längre den här filen</string>

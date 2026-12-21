@@ -115,6 +115,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">Impossibile aprire il file della playlist. Sceglilo di nuovo: potrebbe essere stato spostato.</string>
     <string name="setup_playlist_path_unsupported">Il percorso di questa playlist locale non è supportato.</string>
+    <string name="setup_invalid_address">Questo indirizzo non è valido. Deve iniziare con http:// o https://.</string>
     <string name="setup_local_file_choose">Scegli un file .m3u / .m3u8 locale…</string>
     <string name="setup_local_file_prefix">File locale: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">URL del portale</string>
@@ -181,6 +182,7 @@
     <string name="companion_saved_page_title">OwnTV — Inviato</string>
     <string name="companion_saved_heading">Inviato alla tua TV ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> è ora nella schermata Aggiungi fonte della TV. Controlla lì i dettagli e premi Avvia importazione con il telecomando.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> è ora nella schermata Aggiungi fonte della TV. Controlla lì i dettagli e premi Salva con il telecomando.</string>
     <string name="companion_saved_send_another">Invia un\'altra fonte</string>
     <string name="companion_edit_page_title">OwnTV — Modifica fonte</string>
     <string name="companion_edit_heading">Modifica <xliff:g id="name">%1$s</xliff:g></string>

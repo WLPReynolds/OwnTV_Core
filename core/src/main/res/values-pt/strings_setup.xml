@@ -115,6 +115,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">Não foi possível abrir o arquivo da lista de reprodução. Escolha-o novamente; talvez ele tenha sido movido.</string>
     <string name="setup_playlist_path_unsupported">Este caminho de lista de reprodução local não é compatível.</string>
+    <string name="setup_invalid_address">Este endereço não é válido. Ele deve começar com http:// ou https://.</string>
     <string name="setup_local_file_choose">Escolher um arquivo .m3u / .m3u8 local…</string>
     <string name="setup_local_file_prefix">Arquivo local: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">URL do portal</string>
@@ -181,6 +182,7 @@
     <string name="companion_saved_page_title">OwnTV — Enviado</string>
     <string name="companion_saved_heading">Enviado para sua TV ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> agora está na tela Adicionar fonte da TV. Confira os dados e pressione Iniciar importação no controle remoto.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> agora está na tela Adicionar fonte da TV. Confira os dados e pressione Salvar no controle remoto.</string>
     <string name="companion_saved_send_another">Enviar outra fonte</string>
     <string name="companion_edit_page_title">OwnTV — Editar fonte</string>
     <string name="companion_edit_heading">Editar <xliff:g id="name">%1$s</xliff:g></string>

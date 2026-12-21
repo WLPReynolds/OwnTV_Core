@@ -92,6 +92,8 @@ class LiveTuneControllerTest {
         override suspend fun awaitMpvFailure(): String =
             CompletableDeferred<String>().also { mpvLaterFailure = it }.await()
         override fun setReconnectProvider(provider: ReconnectUrlProvider?) {}
+        var handOffCheck: (() -> Boolean)? = null
+        override fun setSlideshowHandOff(check: () -> Boolean) { handOffCheck = check }
     }
 
     private class FakeHost(private val scope: TestScope) : LiveTuneController.Host {
@@ -136,6 +138,23 @@ class LiveTuneControllerTest {
 
     private fun TestScope.controller(engines: FakeEngines, host: FakeHost) =
         LiveTuneController(backgroundScope, engines, host)
+
+    @Test
+    fun `remote takeover stops both engines and waits for the remaining Exo release time`() = runTest {
+        val engines = FakeEngines().apply { exoUrl = "live"; mpvHasStream = true }
+        val controller = controller(engines, FakeHost(this))
+        controller.stopForHandoff()
+        assertEquals(null, engines.exoUrl)
+        assertEquals(listOf("mpv-released"), engines.order)
+        assertEquals(OwnTVPlayer.SURFACE_HANDOFF_MS, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `remote takeover does not wait forever for a stuck mpv stop`() = runTest {
+        val engines = FakeEngines().apply { mpvReleaseTimesOut = true; mpvHasStream = true }
+        controller(engines, FakeHost(this)).stopForHandoff()
+        assertEquals(1_500L, testScheduler.currentTime)
+    }
 
     @Test
     fun `a newer tune supersedes one still waiting out the decoder release`() = runTest {
@@ -213,6 +232,34 @@ class LiveTuneControllerTest {
         later.complete("played, then stalled for 18s without recovering")
         advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
         return host
+    }
+
+    @Test
+    fun `a slideshow on ExoPlayer may go to mpv while mpv is untried`() = runTest {
+        val engines = FakeEngines()
+        controller(engines, FakeHost(this)).tune(channel(61))
+        runCurrent()
+        engines.exoWatch!!.complete(null)
+        runCurrent()
+        assertTrue(engines.handOffCheck!!())
+    }
+
+    @Test
+    fun `a slideshow on ExoPlayer only keeps its picture`() = runTest {
+        val engines = FakeEngines()
+        controller(engines, FakeHost(this).apply { preference = EnginePreference.EXO_ONLY }).tune(channel(62))
+        runCurrent()
+        engines.exoWatch!!.complete(null)
+        runCurrent()
+        assertFalse(engines.handOffCheck!!())
+    }
+
+    @Test
+    fun `a slideshow keeps its picture once mpv has had the channel`() = runTest {
+        val engines = FakeEngines().apply { exoStillReconnecting = true }
+        stallAfterPlaying(engines)
+        assertTrue(engines.log.contains("mpv:${channel(6).streamUrl}"))
+        assertFalse(engines.handOffCheck!!())
     }
 
     @Test

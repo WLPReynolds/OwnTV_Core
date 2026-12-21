@@ -144,6 +144,15 @@ class LiveTuneController(
     private var current: ChannelEntity? = null
 
     private val ladder = LiveLadder()
+
+    init {
+        // A slideshow on ExoPlayer goes to mpv while this tune still has an mpv rung; with none ("ExoPlayer
+        // only", or mpv already tried) the moving picture is kept rather than replaced by an error.
+        engines.setSlideshowHandOff {
+            current?.let { !ladder.owns(it.streamUrl) || ladder.hasUntried(onMpv = true) } ?: true
+        }
+    }
+
     private var armedBudgetMs: Long = LiveLadder.NO_BUDGET
 
     /**
@@ -453,6 +462,15 @@ class LiveTuneController(
         current = null
         _liveOnExo.value = false
         stopExo()
+    }
+
+    /** Stop before a remote player opens the same account. Both release waits are bounded. */
+    suspend fun stopForHandoff() {
+        cancelTune()
+        releaseForArchive()
+        host.timeshift?.watching(null)
+        engines.mpvStopAndAwaitRelease()
+        awaitExoRelease()
     }
 
     /** Stop everything: both engines, every watcher. */
