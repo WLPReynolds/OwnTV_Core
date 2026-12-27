@@ -34,6 +34,9 @@ object TvTuner {
     /** Whether this device has a built-in tuner at all (any TYPE_TUNER input). Needs no permission. */
     fun hasTuner(context: Context): Boolean = tunerInputIds(context).isNotEmpty()
 
+    /** Whether this device has the tuner input [inputId] (a satellite playlist's `url`). Needs no permission. */
+    fun hasInput(context: Context, inputId: String): Boolean = tunerInputIds(context).any { it.first == inputId }
+
     private fun tunerInputIds(context: Context): List<Pair<String, String>> = runCatching {
         val manager = context.getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager ?: return emptyList()
         manager.tvInputList

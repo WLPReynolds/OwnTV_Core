@@ -52,6 +52,8 @@ class BackupManager(
     private val avatarStore: tv.own.owntv.core.profile.ProfileAvatarStore,
     private val downloadServerProfile: tv.own.owntv.core.download.DownloadServerProfileStore? = null,
     private val jellyfinProgress: tv.own.owntv.core.jellyfin.JellyfinProgress? = null,
+    /** Whether this device has the given TV tuner input: a satellite playlist for one it lacks is left out. */
+    private val hasTunerInput: (String) -> Boolean = { true },
 ) {
     /** What a backup can contain; the user multi-selects these for export and restore. Profiles are
      *  NOT a section: every backup is inherently profile-based — the export flow's first step picks
@@ -106,7 +108,11 @@ class BackupManager(
             val profiles = if (profileIds == null) allProfiles else allProfiles.filter { it.id in profileIds }
             val pids = profiles.map { it.id }.toSet()
             val pidKeys = pids.map { it.toString() }.toSet()
-            val allLinks = sourceDao.allLinks().filter { it.profileId in pids }
+            // A satellite playlist belongs to the television whose tuner it reads, so local sync never
+            // sends one. A backup file keeps it: restoring onto the same television brings it back.
+            val tunerIds = if (recordAsBackup) emptySet()
+                else sourceDao.getAllOnce().filter { it.type == SourceType.TUNER }.map { it.id }.toSet()
+            val allLinks = sourceDao.allLinks().filter { it.profileId in pids && it.sourceId !in tunerIds }
             val linkedSourceIds = allLinks.map { it.sourceId }.toSet()
             // Set up field encryption only if a passphrase was provided.
             val pass = backupPassword?.takeIf { it.isNotBlank() }
@@ -550,15 +556,40 @@ class BackupManager(
             BackupContainer.open(f, password).let { JSONObject(it.json) to it }
 
         val primary = runCatching { read(file) }
-        primary.getOrNull()?.let { return it }
+        primary.getOrNull()?.let { return it.also { (root, _) -> dropTunerSourcesIfNoTuner(root) } }
         (primary.exceptionOrNull() as? WrongPasswordException)?.let { throw it }
         // The kind only — never the message, which could quote file content.
         Log.w(TAG, "Backup unreadable: ${primary.exceptionOrNull()?.javaClass?.simpleName}")
         val bak = File(file.parentFile, "${file.name}$BAK_SUFFIX")
         if (bak.exists()) {
-            runCatching { read(bak) }.getOrNull()?.let { return it }
+            runCatching { read(bak) }.getOrNull()?.let { return it.also { (root, _) -> dropTunerSourcesIfNoTuner(root) } }
         }
         throw primary.exceptionOrNull() ?: IllegalStateException()
+    }
+
+    /**
+     * A satellite playlist in the file whose TV tuner input this device doesn't have (and its profile
+     * links) is taken out before anything reads it: it could never refresh here, and it would put
+     * Satellite in the menu. The same television, or one with the same input, keeps it.
+     */
+    private fun dropTunerSourcesIfNoTuner(root: JSONObject) {
+        val sources = root.optJSONArray("sources") ?: return
+        val tunerIds = (0 until sources.length()).mapNotNull { i ->
+            sources.optJSONObject(i)
+                ?.takeIf { it.optString("type") == SourceType.TUNER.name }
+                ?.takeIf { s -> !runCatching { hasTunerInput(s.optString("url")) }.getOrDefault(true) }
+                ?.optLong("id")
+        }.toSet()
+        if (tunerIds.isEmpty()) return
+        root.put("sources", JSONArray().apply {
+            for (i in 0 until sources.length()) sources.optJSONObject(i)?.takeIf { it.optLong("id") !in tunerIds }?.let { put(it) }
+        })
+        root.optJSONArray("links")?.let { links ->
+            root.put("links", JSONArray().apply {
+                for (i in 0 until links.length()) links.optJSONObject(i)?.takeIf { it.optLong("sourceId") !in tunerIds }?.let { put(it) }
+            })
+        }
+        Log.i(TAG, "Tuner input not on this device: left out ${tunerIds.size} satellite playlist(s)")
     }
 
     /**

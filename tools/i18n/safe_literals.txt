@@ -71,6 +71,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	Restore done items=$count skippedSources=$skippedSources invalidLocale=$invalidLocale
 1	log	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	Restore start file=${file.name} sections=${sections.joinToString(",") { it.name }}
 1	log	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	Restore: skipping source '${o.optString("name")}' — unknown type '${o.optString("type")}'
+1	log	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	Tuner input not on this device: left out ${tunerIds.size} satellite playlist(s)
 1	log	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	Wallpaper restore failed: ${it.message}
 4	technical	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	a
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	activeProfileId
@@ -119,7 +120,7 @@
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	hlsSupported
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	homeConfigs
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	httpReferer
-9	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	id
+11	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	id
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	ignoreConnectionLimit
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	importPortalEpg
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	isKids
@@ -132,7 +133,7 @@
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	lastCategories
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	lastSyncAt
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	lastUsedAt
-4	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	links
+6	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	links
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	liveEnginePreference
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	liveExoUrls
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	liveLatencyCustomSecs
@@ -183,8 +184,8 @@
 3	technical	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	sl
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	sort
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	source
-2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	sourceId
-7	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	sources
+3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	sourceId
+9	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	sources
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	sportsConfigs
 6	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	src
 4	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	stalkerDeviceId
@@ -203,9 +204,9 @@
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	tmdbOverrides
 4	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	tmdb_key_enc
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	tombstones
-3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	type
+4	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	type
 4	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	u
-2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	url
+3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	url
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	userAgent
 4	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	userData
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	username

@@ -449,6 +449,7 @@ val dataModule = module {
             get(),
             get(),
             get(),
+            hasTunerInput = { input -> tv.own.owntv.core.tuner.TvTuner.hasInput(androidContext(), input) },
         )
     }
     // sourceDao, categoryDao, channelDao, movieDao, seriesDao, customizationStore — one playlist's
