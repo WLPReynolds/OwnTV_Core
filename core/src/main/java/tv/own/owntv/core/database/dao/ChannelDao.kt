@@ -385,7 +385,7 @@ interface ChannelDao {
             "INNER JOIN favorites f ON f.itemId = c.id AND f.mediaType = 'LIVE' " +
             "LEFT JOIN content_order o ON o.itemId = c.id AND o.profileId = :profileId AND o.mediaType = 'LIVE' AND o.contextKey = :contextKey " +
             "WHERE f.profileId = :profileId AND c.sourceId IN (:sourceIds) " +
-            "ORDER BY (CASE WHEN o.position IS NULL THEN 1 ELSE 0 END), o.position, f.addedAt DESC",
+            "ORDER BY (CASE WHEN o.position IS NULL THEN 1 ELSE 0 END), o.position, f.addedAt ASC",
     )
     fun pagingFavoritesManual(profileId: Long, contextKey: String, sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
 
@@ -417,7 +417,7 @@ interface ChannelDao {
             "INNER JOIN favorites f ON f.itemId = c.id AND f.mediaType = 'LIVE' " +
             "LEFT JOIN content_order o ON o.itemId = c.id AND o.profileId = :profileId AND o.mediaType = 'LIVE' AND o.contextKey = :contextKey " +
             "WHERE f.profileId = :profileId AND c.sourceId IN (:sourceIds) " +
-            "ORDER BY (CASE WHEN o.position IS NULL THEN 1 ELSE 0 END), o.position, f.addedAt DESC LIMIT :limit",
+            "ORDER BY (CASE WHEN o.position IS NULL THEN 1 ELSE 0 END), o.position, f.addedAt ASC LIMIT :limit",
     )
     suspend fun snapshotFavoritesManual(profileId: Long, contextKey: String, sourceIds: List<Long>, limit: Int): List<ChannelEntity>
 
@@ -504,7 +504,7 @@ interface ChannelDao {
 
     @Query(
         "SELECT c.* FROM channels c INNER JOIN favorites f ON f.itemId = c.id AND f.mediaType = 'LIVE' " +
-            "WHERE f.profileId = :profileId AND c.sourceId IN (:sourceIds) AND c.nameKey LIKE '%' || :key || '%' ORDER BY f.addedAt DESC",
+            "WHERE f.profileId = :profileId AND c.sourceId IN (:sourceIds) AND c.nameKey LIKE '%' || :key || '%' ORDER BY f.addedAt ASC",
     )
     fun searchFavorites(key: String, profileId: Long, sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
 
@@ -515,10 +515,12 @@ interface ChannelDao {
     fun searchHistory(key: String, profileId: Long, sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
 
     // --- Favorites / History (profile-scoped) ---
+    // Favourite channels list in the order they were added, after any the user has placed with Move;
+    // favourite movies and series stay newest first.
     @Query(
         "SELECT c.* FROM channels c " +
             "INNER JOIN favorites f ON f.itemId = c.id AND f.mediaType = 'LIVE' " +
-            "WHERE f.profileId = :profileId ORDER BY f.addedAt DESC",
+            "WHERE f.profileId = :profileId ORDER BY f.addedAt ASC",
     )
     fun pagingFavorites(profileId: Long): PagingSource<Int, ChannelEntity>
 
